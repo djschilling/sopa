@@ -1,4 +1,3 @@
-import { track } from "../analytics";
 import catalog from "../../../ios/SOPA/levels/daily.json";
 import { dailyPuzzle, dayNumber, hint, intro, shift, starsFor, type Move, type Puzzle } from "./puzzle";
 import { renderer } from "./draw";
@@ -30,8 +29,6 @@ function bindBoard(root: HTMLElement, daily: boolean) {
   let puzzle: Puzzle, board: string;
   let cursor: number | null = null;
   let solved = false;
-  const mode = daily ? "daily" : "intro";
-  let started = false, completed = false;
 
   function render(move?: Move) {
     solved = draw(puzzle, board, cursor, move);
@@ -81,7 +78,6 @@ function bindBoard(root: HTMLElement, daily: boolean) {
     from = null;
     pending = undefined;
     confirmHint?.close();
-    started = completed = false;
     hinted.clear();
     puzzle = next;
     board = puzzle.board;
@@ -90,7 +86,7 @@ function bindBoard(root: HTMLElement, daily: boolean) {
     render();
   }
 
-  function play(move: Move, source: "manual" | "hint" | "demo" = "manual") {
+  function play(move: Move) {
     if (solved) return;
     const next = shift(board, move);
     if (next === board) {
@@ -101,35 +97,20 @@ function bindBoard(root: HTMLElement, daily: boolean) {
     board = next;
     cursor = null;
     render(move);
-    if (!started) {
-      started = true;
-      track("puzzle-start", { mode, source });
-    }
-    if (source === "hint") track("puzzle-hint", { mode });
-    if (solved && !completed) {
-      completed = true;
-      track("puzzle-solved", daily ? { mode, stars: starsFor(history.length, puzzle.target, hinted.size) } : { mode });
-    }
   }
 
   function back() {
-    track("puzzle-undo", { mode });
     board = history.pop() ?? puzzle.board;
     cursor = null;
     render();
   }
 
-  function restart() {
-    start(puzzle);
-    track("puzzle-restart", { mode });
-  }
-
   undo?.addEventListener("click", back);
-  reset?.addEventListener("click", restart);
+  reset?.addEventListener("click", () => start(puzzle));
   function useHint(move: Move) {
     // Undo preserves the penalty. Asking again on the same board is free.
     hinted.add(board);
-    play(move, "hint");
+    play(move);
   }
 
   confirmHint?.addEventListener("close", () => {
@@ -138,9 +119,9 @@ function bindBoard(root: HTMLElement, daily: boolean) {
   });
   help.onclick = () => {
     if (!daily) {
-      if (solved) restart();
+      if (solved) start(intro);
       else if (history.length) back();
-      else play({ line: 2, direction: 2 }, "demo");
+      else play({ line: 2, direction: 2 });
       return;
     }
     const next = hint(puzzle, board, puzzle.target - history.length);

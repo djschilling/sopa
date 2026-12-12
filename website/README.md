@@ -20,13 +20,13 @@ npm run preview
 
 German is the default at `/` and English is available at `/en/`. The original English URLs for privacy and terms remain valid for existing app links. Their German translations are under `/de/`. The route pairs in `src/routes.ts` drive the language switch and search metadata. Both versions use the same section IDs. After each build, `tests/languages.mjs` checks the generated links and sitemap.
 
-## Website analytics
+## Page counts
 
-Umami loads only on `sopaapp.com` after opt-in. The footer reopens the choice. The browser remembers it for 180 days. Do Not Track and Global Privacy Control disable the integration. No replay or heatmap script is installed. URL queries and fragments are excluded, and only the origin of the referrer is retained.
+A small script in `src/analytics.ts` sends one page view per document to the self-hosted Umami API. Only paths in `src/routes.ts` are accepted. Paths are generated when Astro builds the page, so query strings, hashes and referrers stay out of the report. The standard tracker, custom events, performance reporting and visitor IDs are disabled.
 
-- **Performance** shows the metrics supported by each browser (CLS, INP, LCP, FCP and TTFB).
-- **Events** include `section-open` (section and source), `language-switch` (destination), `theme-select` (theme) and `testflight-open` (invitation click, not installation). All custom events carry the page language as `lang`.
-- For a puzzle funnel, filter `puzzle-start` and `puzzle-solved` by `mode` (`intro` or `daily`). Each counts once per attempt, even after undo. A restart starts a new attempt on the next effective move. The start source is `manual`, `demo` or `hint`. Daily solutions include the star count. `puzzle-hint`, `puzzle-undo` and `puzzle-restart` count actual actions.
+Use **Views** by path in Umami. All page views use the same synthetic IP and user agent in the JSON body, so visitor, session, bounce, location, device and time metrics are not meaningful. As with other web requests the real IP and HTTP headers are still visible to the receiving infrastructure. Umami currently uses the supplied fields for session calculation. After an Umami upgrade, verify two different browsers still get the same session ID in the same rotation period. Do not retain response IDs.
+
+The counter is disabled on other hosts, with Do Not Track or Global Privacy Control, when local storage is unavailable or when the user has opted out. The only persisted setting is a voluntary opt-out (`sopa.analytics=no`). Old refusals are honoured. The footer can turn counting back on.
 
 ## Deployment
 

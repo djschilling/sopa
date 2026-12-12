@@ -28,7 +28,7 @@ const de = lang === "de";
           {de ? "Zwei Tore." : "Two gates."} <br/><span>{de ? "Ein Weg." : "One path."}</span>
         </h1>
         <p class="lead">{de ? "Schiebe ganze Reihen und Spalten, bis alle Rohre verbunden sind. Schaffst du es mit einem Zug?" : "Slide rows and columns to connect every pipe. Can you do it in one move?"}</p>
-        <div data-section-source="hero" class="actions flex flex-wrap gap-4">
+        <div class="actions flex flex-wrap gap-4">
           <a class="key primary" href="#tagesraetsel"><Play size={19}/> {de ? "Tagesrätsel" : "Daily puzzle"}</a>
           <a class="key light" href="#app"><Smartphone size={19}/> {de ? "iOS-Beta" : "iOS beta"}</a>
         </div>
@@ -39,7 +39,7 @@ const de = lang === "de";
         <button class="nudge" aria-live="polite"><ArrowLeft size={20}/><span>{de ? "Dritte Reihe nach links" : "Slide the third row left"}</span></button>
       </div>
     </section>
-    <nav data-section-source="modes" class="modes grid grid-cols-3" aria-label={de ? "Spielmodi" : "Game modes"}>
+    <nav class="modes grid grid-cols-3" aria-label={de ? "Spielmodi" : "Game modes"}>
       <a class="key" href="#level"><Blocks/> {de ? "100 Level" : "100 levels"} <ArrowUpRight/></a>
       <a class="key" href="#tagesraetsel"><CalendarDays/> {de ? "Tagesrätsel" : "Daily puzzle"} <ArrowUpRight/></a>
       <a class="key" href="#blitz"><Zap/> SOPA Blitz <ArrowUpRight/></a>

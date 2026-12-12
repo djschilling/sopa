@@ -17,14 +17,9 @@ for (const pair of pages) {
       has(`href="${target}" lang="${language}" hreflang="${language}"`);
     }
 
-    // Astro must keep the entire tracker inert until the visitor opts in.
-    const tracker = html.match(/<template id="analytics-script">([\s\S]*?)<\/template>/)?.[1];
-    assert.ok(tracker?.includes('src="https://umami.davidschilling.de/script.js"'), path);
-    assert.ok(tracker.includes('data-performance="true"'), path);
-    assert.ok(!html.replace(tracker, "").includes("umami.davidschilling.de/script.js"), path);
-    const choice = html.match(/<aside id="analytics-choice"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
-    assert.ok(choice?.includes('value="no"') && choice.includes('value="yes"'), path);
-    assert.ok(choice.includes(`href="${routes.privacy[lang]}#umami"`), path);
+    has(`data-path="${path}"`);
+    has('id="page-count"');
+    assert.doesNotMatch(html, /analytics-choice|umami\.davidschilling\.de\/script\.js|data-umami-event|data-performance=/);
     if (pair === routes.privacy) has('id="umami"');
 
     // Only the language switch should take visitors to the other language.
