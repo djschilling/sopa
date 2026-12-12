@@ -1,0 +1,63 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const year = new Date().getFullYear();
+const baseUrl = import.meta.env.BASE_URL;
+const normalizedBaseUrl = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
+const withBase = (path: string) => `${normalizedBaseUrl}${path}`;
+const homeHref = normalizedBaseUrl;
+const supportHref = withBase("support");
+const privacyHref = withBase("privacy");
+const termsHref = withBase("terms");
+const aboutUsHref = withBase("about-us");
+const faviconHref = withBase("images/sopa-logo.png");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={Astro.url.href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/png" href={faviconHref} />
+    <link rel="apple-touch-icon" href={faviconHref} />
+    <link rel="canonical" href={Astro.url.href} />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href={homeHref}>SOPA</a>
+        <nav aria-label="Main">
+          <a href={homeHref}>Home</a>
+          <a href={aboutUsHref}>About Us</a>
+          <a href={supportHref}>Support</a>
+          <a href={privacyHref}>Privacy</a>
+          <a href={termsHref}>Terms</a>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-wrap">
+        <p>© {year} SOPA Game</p>
+        <p>sopagame.com</p>
+      </div>
+    </footer>
+  </body>
+</html>
