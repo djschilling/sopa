@@ -53,6 +53,7 @@
 		ABC600FE123456789ABCDE01 /* GameInsights.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC600FE123456789ABCDE00 /* GameInsights.swift */; };
 		64BCCC54207F97A9008B145D /* LevelServiceImp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64BCCC53207F97A9008B145D /* LevelServiceImp.swift */; };
 		64CA8A581FA7BE3A009BDBC2 /* Baukasten.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A571FA7BE39009BDBC2 /* Baukasten.xcassets */; };
+		ABC700FE123456789ABCDE31 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = ABC700FE123456789ABCDE30 /* PrivacyInfo.xcprivacy */; };
 		ABC500FE123456789ABCDE31 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = ABC500FE123456789ABCDE30 /* Localizable.xcstrings */; };
 		64CA8A591FA7BE3A009BDBC2 /* Baukasten.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A571FA7BE39009BDBC2 /* Baukasten.xcassets */; };
 		64CA8A691FA7C569009BDBC2 /* levels in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A681FA7C568009BDBC2 /* levels */; };
@@ -139,6 +140,7 @@
 		ABC600FE123456789ABCDE00 /* GameInsights.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameInsights.swift; sourceTree = "<group>"; };
 		64BCCC53207F97A9008B145D /* LevelServiceImp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelServiceImp.swift; sourceTree = "<group>"; };
 		64CA8A571FA7BE39009BDBC2 /* Baukasten.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Baukasten.xcassets; sourceTree = "<group>"; };
+		ABC700FE123456789ABCDE30 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		ABC500FE123456789ABCDE30 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		64CA8A681FA7C568009BDBC2 /* levels */ = {isa = PBXFileReference; lastKnownFileType = folder; path = levels; sourceTree = "<group>"; };
 		64CA8A6B1FA7C605009BDBC2 /* FileHandlerTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileHandlerTest.swift; sourceTree = "<group>"; };
@@ -227,6 +229,7 @@
 				E1AA11112602000100ABCDEF /* SceneDelegate.swift */,
 				63F6612C1F9B346E0043ABCF /* Main.storyboard */,
 				64CA8A571FA7BE39009BDBC2 /* Baukasten.xcassets */,
+				ABC700FE123456789ABCDE30 /* PrivacyInfo.xcprivacy */,
 				ABC500FE123456789ABCDE30 /* Localizable.xcstrings */,
 				63F661311F9B346E0043ABCF /* LaunchScreen.storyboard */,
 				63F661341F9B346E0043ABCF /* Info.plist */,
@@ -476,6 +479,7 @@
 				63F6612E1F9B346E0043ABCF /* Main.storyboard in Resources */,
 				64CA8A691FA7C569009BDBC2 /* levels in Resources */,
 				64CA8A581FA7BE3A009BDBC2 /* Baukasten.xcassets in Resources */,
+				ABC700FE123456789ABCDE31 /* PrivacyInfo.xcprivacy in Resources */,
 				ABC500FE123456789ABCDE31 /* Localizable.xcstrings in Resources */,
 				63F661331F9B346E0043ABCF /* LaunchScreen.storyboard in Resources */,
 				64182B1D208DDC4E00CF639A /* Impact.ttf in Resources */,
@@ -715,14 +719,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = Baukasten;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = S8SS3476QC;
 				CODE_SIGN_ENTITLEMENTS = SOPA/SOPA.entitlements;
 				INFOPLIST_FILE = SOPA/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SOPA;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.0.1;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.davidschilling.SOPA;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
@@ -735,14 +739,14 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = Baukasten;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 3;
 				DEVELOPMENT_TEAM = S8SS3476QC;
 				CODE_SIGN_ENTITLEMENTS = SOPA/SOPA.entitlements;
 				INFOPLIST_FILE = SOPA/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = SOPA;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.puzzle-games";
 				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/Frameworks";
-				MARKETING_VERSION = 0.0.1;
+				MARKETING_VERSION = 1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = de.davidschilling.SOPA;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SWIFT_VERSION = 5.0;
