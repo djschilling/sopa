@@ -35,6 +35,13 @@ final class GameServiceImplTest: XCTestCase {
 }
 
 final class RoundTests: XCTestCase {
+    func testUsesSystemFontsWithoutLegacyFontFiles() {
+        for name in ["Impact", "progbot"] {
+            XCTAssertNil(Bundle.main.url(forResource: name, withExtension: "ttf"))
+        }
+        XCTAssertNil(Bundle.main.object(forInfoDictionaryKey: "UIAppFonts"))
+    }
+
     func testBaukastenResourcesAreBundled() {
         XCTAssertNotNil(UIImage(named: "Blocks"))
         XCTAssertNotNil(NSDataAsset(name: "Slide"))
