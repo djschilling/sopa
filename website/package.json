@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "postbuild": "node --experimental-strip-types tests/languages.mjs",
     "preview": "astro preview",
     "deploy": "wrangler deploy",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",

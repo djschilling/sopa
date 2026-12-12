@@ -308,3 +308,27 @@ footer { border-top: 1px solid #39243f52; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Language switch */
+.mast .language {
+  display: flex; gap: 0; padding: 3px; border-radius: 99px;
+  background: #39243f0e; font-size: 14px; font-weight: 950;
+}
+.language a { display: grid; place-items: center; min-width: 40px; min-height: 36px; border-radius: 99px; }
+.language [aria-current] { background: #fffaf0; box-shadow: 0 2px #d9b998; color: #17695f; }
+.prose h1, .prose h2 { hyphens: auto; overflow-wrap: anywhere; }
+@media (max-width: 880px) {
+  .mast > nav { display: none; }
+  .mobile-menu { display: block; }
+}
+@media (max-width: 450px) {
+  .mast .language { font-size: 12px; }
+  .language a { min-width: 33px; min-height: 32px; }
+  .mast .pill { padding-inline: .85em; min-height: 40px; }
+  .mast .pill svg { display: none; }
+}
+@media (max-width: 359px) {
+  .mast .brand { font-size: 16px; }
+  .mast .pill { font-size: 12px; }
+  .mobile-menu summary { width: 36px; }
+}

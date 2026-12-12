@@ -1,32 +1,36 @@
 ---
 import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
 import Check from "@lucide/astro/icons/check";
+import type { Language } from "../routes";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === "de";
 const themes = [
-  ["classic", "Baukasten", "#ffeacb", "#ff7849"],
-  ["pastel", "Pastell", "#ffabc2", "#b8a0ee"],
-  ["night", "Nacht", "#464481", "#5ee3d6"],
-  ["wood", "Holz", "#ffc484", "#8f4c27"],
-  ["transit", "Linienplan", "#f2f8ff", "#0a83d0"],
+  ["classic", de ? "Baukasten" : "Blocks", "#ffeacb", "#ff7849"],
+  ["pastel", de ? "Pastell" : "Pastel", "#ffabc2", "#b8a0ee"],
+  ["night", de ? "Nacht" : "Night", "#464481", "#5ee3d6"],
+  ["wood", de ? "Holz" : "Wood", "#ffc484", "#8f4c27"],
+  ["transit", de ? "Linienplan" : "Transit", "#f2f8ff", "#0a83d0"],
   ["gold", "Gold", "#895621", "#ffd057"],
 ];
 ---
 <section id="designs" class="studio" aria-labelledby="studio-title">
   <div class="wrap">
     <div class="studio-copy">
-      <p class="eyebrow">SOPA für iPhone</p>
-      <h2 id="studio-title">Ein Rätsel.<br/><em>Sechs Stile.</em></h2>
-      <p>Welcher Stil passt zu dir? Probier die Designs in Level 100 aus. In der App schaltest du sie mit deinen Sternen frei.</p>
-      <a class="pill" href="#app">Zur iOS-Beta <ArrowUpRight size={18}/></a>
+      <p class="eyebrow">{de ? "SOPA für iPhone" : "SOPA for iPhone"}</p>
+      <h2 id="studio-title">{de ? "Ein Rätsel." : "One puzzle."}<br/><em>{de ? "Sechs Stile." : "Six styles."}</em></h2>
+      <p>{de ? "Welcher Stil passt zu dir? Probier die Designs in Level 100 aus. In der App schaltest du sie mit deinen Sternen frei." : "Which style suits you? Preview each theme on level 100. In the app, you can unlock them with the stars you earn."}</p>
+      <a class="pill" href="#app">{de ? "Zur iOS-Beta" : "Try the iOS beta"} <ArrowUpRight size={18}/></a>
     </div>
     <div class="preview">
       <div class="phone" aria-live="polite">
         {themes.map(([id, name]) =>
-          <img width="402" height="874" src={'/images/' + id + '.webp'} fetchpriority="low"
-            alt={'SOPA, Level 100 im Design ' + name} hidden={id !== 'night'} data-screen={id} />
+          <img width="402" height="874" src={'/images/' + (de ? '' : 'en/') + id + '.webp'} fetchpriority="low"
+            alt={de ? "SOPA, Level 100 im Design " + name : "SOPA level 100 in the " + name + " theme"} hidden={id !== 'night'} data-screen={id} />
         )}
       </div>
     </div>
-    <div class="swatches" role="group" aria-label="Design auswählen">
+    <div class="swatches" role="group" aria-label={de ? "Design auswählen" : "Choose a theme"}>
       {themes.map(([id, name, a, b]) =>
         <button data-theme={id} data-color={b} aria-pressed={id === "night"}>
           <span style={{background: 'linear-gradient(135deg,' + a + ' 50%,' + b + ' 50%)'}}></span>

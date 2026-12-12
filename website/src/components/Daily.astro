@@ -5,6 +5,10 @@ import Lightbulb from "@lucide/astro/icons/lightbulb";
 import RotateCcw from "@lucide/astro/icons/rotate-ccw";
 import Star from "@lucide/astro/icons/star";
 import Undo2 from "@lucide/astro/icons/undo-2";
+import type { Language } from "../routes";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === "de";
 ---
 <section id="tagesraetsel" class="daily" aria-labelledby="daily-title">
   <div class="wrap daily-layout">
@@ -13,36 +17,36 @@ import Undo2 from "@lucide/astro/icons/undo-2";
         <span data-number></span>
         <time></time>
       </div>
-      <h2 id="daily-title">Rätsel <span>des Tages.</span></h2>
-      <p>Verbinde die beiden Tore mit allen Rohren. <span data-goal>Jeden Tag gibt es ein neues Schieberätsel.</span></p>
+      <h2 id="daily-title">{de ? "Rätsel" : "Daily"} <span>{de ? "des Tages." : "puzzle."}</span></h2>
+      <p>{de ? "Verbinde die beiden Tore mit allen Rohren." : "Connect the two gates using every pipe."} <span data-goal>{de ? "Jeden Tag gibt es ein neues Schieberätsel." : "Come back for a new puzzle every day."}</span></p>
     </div>
     <div class="daily-game">
-      <div class="stars" role="img" aria-label="Bis zu drei Sterne">
+      <div class="stars" role="img" aria-label={de ? "Bis zu drei Sterne" : "Up to three stars"}>
         {[1, 2, 3].map(() => <Star aria-hidden="true" />)}
       </div>
-      <Board daily />
+      <Board daily lang={lang} />
       <p class="message" aria-live="polite"></p>
     </div>
     <div class="metrics">
       <dl>
-        <div><dt>Züge</dt><dd data-moves>0</dd></div>
-        <div><dt>Ziel</dt><dd data-target></dd></div>
+        <div><dt>{de ? "Züge" : "Moves"}</dt><dd data-moves>0</dd></div>
+        <div><dt>{de ? "Ziel" : "Target"}</dt><dd data-target></dd></div>
       </dl>
-      <button class="key" data-hint><Lightbulb size={21}/> <span>Tipp</span></button>
-      <button class="key" data-undo><Undo2 size={21}/> Zurück</button>
-      <button class="key" data-reset><RotateCcw size={19}/> Neustart</button>
+      <button class="key" data-hint><Lightbulb size={21}/> <span>{de ? "Tipp" : "Hint"}</span></button>
+      <button class="key" data-undo><Undo2 size={21}/> {de ? "Zurück" : "Undo"}</button>
+      <button class="key" data-reset><RotateCcw size={19}/> {de ? "Neustart" : "Restart"}</button>
     </div>
     <div class="daily-next">
-      <span><CalendarDays size={20}/> Morgen gibt’s ein neues Rätsel.</span>
-      <a href="#designs">SOPA auf dem iPhone entdecken ↓</a>
+      <span><CalendarDays size={20}/> {de ? "Morgen gibt’s ein neues Rätsel." : "A new puzzle arrives tomorrow."}</span>
+      <a href="#designs">{de ? "SOPA auf dem iPhone entdecken ↓" : "Explore SOPA on iPhone ↓"}</a>
     </div>
   </div>
   <dialog class="hint-confirm" aria-labelledby="hint-title" aria-describedby="hint-description">
-    <h3 id="hint-title">Tipp nutzen?</h3>
-    <p id="hint-description">Der Tipp führt den nächsten Zug aus. Mit einem Tipp bekommst du höchstens zwei Sterne, ab dem zweiten nur noch einen. Nach einem Neustart sind wieder drei Sterne möglich.</p>
+    <h3 id="hint-title">{de ? "Tipp nutzen?" : "Use a hint?"}</h3>
+    <p id="hint-description">{de ? "Der Tipp führt den nächsten Zug aus. Mit einem Tipp bekommst du höchstens zwei Sterne, ab dem zweiten nur noch einen. Nach einem Neustart sind wieder drei Sterne möglich." : "A hint makes the next move for you. One hint limits your score to two stars. A second distinct hint reduces it to one. Restart to try for three stars again."}</p>
     <form method="dialog" class="flex flex-wrap gap-3">
-      <button class="key light" value="cancel">Abbrechen</button>
-      <button class="key primary" value="confirm">Tipp nutzen</button>
+      <button class="key light" value="cancel">{de ? "Abbrechen" : "Cancel"}</button>
+      <button class="key primary" value="confirm">{de ? "Tipp nutzen" : "Use hint"}</button>
     </form>
   </dialog>
 </section>

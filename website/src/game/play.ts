@@ -2,18 +2,23 @@ import catalog from "../../../ios/SOPA/levels/daily.json";
 import { dailyPuzzle, dayNumber, hint, intro, shift, starsFor, type Move, type Puzzle } from "./puzzle";
 import { renderer } from "./draw";
 
+const de = document.documentElement.lang === "de";
+const shapes: Record<string, string> = de
+  ? { a: "waagrecht", i: "senkrecht", o: "leer", c: "links unten", g: "links oben", u: "rechts unten", e: "rechts oben" }
+  : { a: "horizontal", i: "vertical", o: "empty", c: "left and down", g: "left and up", u: "right and down", e: "right and up" };
+const directions = de ? ["rechts", "unten", "links", "oben"] : ["right", "down", "left", "up"];
+function position(i: number) {
+  const row = Math.floor(i / 4) + 1, col = i % 4 + 1;
+  return de ? `Reihe ${row}, Spalte ${col}` : `Row ${row}, column ${col}`;
+}
+const gateName = ([x, y, d]: number[]) => position(y * 4 + x) + " " + directions[d];
+
 function bindBoard(root: HTMLElement, daily: boolean) {
   const canvas = root.querySelector("canvas")!;
   const draw = renderer(canvas);
   const controls = root.querySelector<HTMLElement>(".directions")!;
   const message = root.querySelector<HTMLElement>(daily ? ".message" : ".nudge span")!;
   const description = root.querySelector<HTMLElement>("[data-grid]")!;
-  const shapes: Record<string, string> = {
-    a: "waagrecht", i: "senkrecht", o: "leer", c: "links unten",
-    g: "links oben", u: "rechts unten", e: "rechts oben",
-  };
-  const position = (i: number) => "Reihe " + (Math.floor(i / 4) + 1) + ", Spalte " + (i % 4 + 1);
-  const gateName = ([x, y, d]: number[]) => position(y * 4 + x) + " " + ["rechts", "unten", "links", "oben"][d];
   const undo = root.querySelector<HTMLButtonElement>("[data-undo]");
   const reset = root.querySelector<HTMLButtonElement>("[data-reset]");
   const help = root.querySelector<HTMLButtonElement>(daily ? "[data-hint]" : ".nudge")!;
@@ -30,10 +35,12 @@ function bindBoard(root: HTMLElement, daily: boolean) {
     controls.hidden = cursor === null || solved;
     const count = history.length;
     description.textContent = board.split("").map((s, i) => position(i) + ": " + shapes[s]).join(". ");
-    description.textContent += ". Start: " + gateName(puzzle.start) + ". Ziel: " + gateName(puzzle.end);
+    description.textContent += ". Start: " + gateName(puzzle.start) + (de ? ". Ziel: " : ". Finish: ") + gateName(puzzle.end);
     if (!daily) {
       root.querySelector("[data-selection]")!.textContent = cursor === null ? "" : position(cursor) + " · " + shapes[board[cursor]];
-      message.textContent = solved ? "Verbunden! Nochmal spielen" : count ? "Letzten Zug zurück" : "Dritte Reihe nach links";
+      message.textContent = de
+        ? solved ? "Verbunden! Nochmal spielen" : count ? "Letzten Zug zurück" : "Dritte Reihe nach links"
+        : solved ? "Connected! Play again" : count ? "Undo last move" : "Slide the third row left";
       root.classList.toggle("won", solved);
       return;
     }
@@ -41,21 +48,30 @@ function bindBoard(root: HTMLElement, daily: boolean) {
     undo!.disabled = !count;
     reset!.disabled = !count && !hinted.size;
     help.disabled = solved;
-    help.querySelector("span")!.textContent = solved ? "Gelöst" : "Tipp";
+    help.querySelector("span")!.textContent = solved ? (de ? "Gelöst" : "Solved") : (de ? "Tipp" : "Hint");
 
     // An unfinished board needs at least one more move.
     const stars = starsFor(count + (solved ? 0 : 1), puzzle.target, hinted.size);
-    const label = stars === 1 ? "1 Stern" : stars + " Sterne";
+    const label = de
+      ? (stars === 1 ? "1 Stern" : stars + " Sterne")
+      : (stars === 1 ? "1 star" : stars + " stars");
     const rating = root.querySelector<HTMLElement>(".stars")!;
-    rating.setAttribute("aria-label", solved ? label : "Bis zu " + label);
+    rating.setAttribute("aria-label", solved ? label : (de ? "Bis zu " : "Up to ") + label);
     rating.querySelectorAll("svg").forEach((star, index) => {
       star.classList.toggle("earned", index < stars);
     });
     root.classList.toggle("won", solved);
-    message.textContent = solved ? (stars === 3 ? "Perfekt! " : "Verbunden! ") + label + " in " + count + " Zügen"
-      : cursor !== null ? position(cursor) + " · " + shapes[board[cursor]]
-      : hinted.size ? "Mit Tipps höchstens " + label
-      : "Wischen oder ein Feld antippen";
+    if (solved) {
+      message.textContent = de
+        ? (stars === 3 ? "Perfekt! " : "Verbunden! ") + label + (count === 1 ? " in 1 Zug" : ` in ${count} Zügen`)
+        : (stars === 3 ? "Perfect! " : "Connected! ") + label + (count === 1 ? " in 1 move" : ` in ${count} moves`);
+    } else if (cursor !== null) {
+      message.textContent = position(cursor) + " · " + shapes[board[cursor]];
+    } else if (hinted.size) {
+      message.textContent = (de ? "Mit Tipps höchstens " : "With hints, up to ") + label;
+    } else {
+      message.textContent = de ? "Wischen oder ein Feld antippen" : "Swipe or tap a tile";
+    }
   }
 
   function start(next: Puzzle) {
@@ -74,7 +90,7 @@ function bindBoard(root: HTMLElement, daily: boolean) {
     if (solved) return;
     const next = shift(board, move);
     if (next === board) {
-      if (daily) message.textContent = "Hier ändert sich nichts. Wähle eine andere Reihe oder Spalte.";
+      if (daily) message.textContent = de ? "Hier ändert sich nichts. Wähle eine andere Reihe oder Spalte." : "Nothing changed. Try another row or column.";
       return;
     }
     history.push(board);
@@ -110,7 +126,7 @@ function bindBoard(root: HTMLElement, daily: boolean) {
     }
     const next = hint(puzzle, board, puzzle.target - history.length);
     if (!next) {
-      message.textContent = "Kein Tipp im Zugziel möglich. Gehe zurück oder starte neu.";
+      message.textContent = de ? "Kein Tipp im Zugziel möglich. Gehe zurück oder starte neu." : "No hint can get you to the target. Undo a move or restart.";
     } else if (hinted.size) {
       useHint(next);
     } else {
@@ -195,10 +211,12 @@ function refresh() {
   const puzzle = dailyPuzzle(catalog, day);
   const time = daily.querySelector("time")!;
   time.dateTime = now.toISOString().slice(0, 10);
-  time.textContent = now.toLocaleDateString("de-DE", { dateStyle: "full", timeZone: "UTC" });
-  daily.querySelector("[data-number]")!.textContent = "Nr. " + day;
+  time.textContent = now.toLocaleDateString(de ? "de-DE" : "en-US", { dateStyle: "full", timeZone: "UTC" });
+  daily.querySelector("[data-number]")!.textContent = (de ? "Nr. " : "No. ") + day;
   daily.querySelector("[data-target]")!.textContent = String(puzzle.target);
-  daily.querySelector("[data-goal]")!.textContent = "Heute reichen " + puzzle.target + "\u00a0Züge.";
+  daily.querySelector("[data-goal]")!.textContent = de
+    ? (puzzle.target === 1 ? "Heute reicht ein Zug." : `Heute reichen ${puzzle.target}\u00a0Züge.`)
+    : (puzzle.target === 1 ? "Try it in one move." : `Try it in ${puzzle.target}\u00a0moves.`);
   loadPuzzle(puzzle);
 }
 refresh();

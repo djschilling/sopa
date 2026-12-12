@@ -1,0 +1,78 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import Board from "./Board.astro";
+import Daily from "./Daily.astro";
+import Designs from "./Designs.astro";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Blocks from "@lucide/astro/icons/blocks";
+import CalendarDays from "@lucide/astro/icons/calendar-days";
+import Play from "@lucide/astro/icons/play";
+import Smartphone from "@lucide/astro/icons/smartphone";
+import Zap from "@lucide/astro/icons/zap";
+import { routes, type Language } from "../routes";
+interface Props { lang: Language }
+const { lang } = Astro.props;
+const de = lang === "de";
+---
+<BaseLayout page="home" lang={lang}
+  title={de ? "SOPA – Jeden Tag ein neues Schieberätsel online spielen" : "SOPA – Play a new sliding pipe puzzle every day"}
+  description={de
+    ? "Verbinde in SOPA alle Rohre auf einem 4×4-Spielfeld. Spiele jeden Tag ein neues Schieberätsel direkt im Browser und teste die iPhone-Beta über TestFlight."
+    : "Connect every pipe on a 4×4 board. Play a new daily puzzle in your browser and try the SOPA iPhone beta on TestFlight."}>
+  <div class="hero wrap">
+    <section class="feature" id="anleitung">
+      <div class="copy">
+        <h1>
+          <span class="eyebrow flex items-center gap-3">{de ? "SOPA · Das Schieberätsel" : "SOPA · Sliding puzzle"}</span>
+          {de ? "Zwei Tore." : "Two gates."} <br/><span>{de ? "Ein Weg." : "One path."}</span>
+        </h1>
+        <p class="lead">{de ? "Schiebe ganze Reihen und Spalten, bis alle Rohre verbunden sind. Schaffst du es mit einem Zug?" : "Slide rows and columns to connect every pipe. Can you do it in one move?"}</p>
+        <div class="actions flex flex-wrap gap-4">
+          <a class="key primary" href="#tagesraetsel"><Play size={19}/> {de ? "Tagesrätsel" : "Daily puzzle"}</a>
+          <a class="key light" href="#app"><Smartphone size={19}/> {de ? "iOS-Beta" : "iOS beta"}</a>
+        </div>
+      </div>
+      <div class="toy">
+        <div class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <Board lang={lang} />
+        <button class="nudge" aria-live="polite"><ArrowLeft size={20}/><span>{de ? "Dritte Reihe nach links" : "Slide the third row left"}</span></button>
+      </div>
+    </section>
+    <nav class="modes grid grid-cols-3" aria-label={de ? "Spielmodi" : "Game modes"}>
+      <a class="key" href="#level"><Blocks/> {de ? "100 Level" : "100 levels"} <ArrowUpRight/></a>
+      <a class="key" href="#tagesraetsel"><CalendarDays/> {de ? "Tagesrätsel" : "Daily puzzle"} <ArrowUpRight/></a>
+      <a class="key" href="#blitz"><Zap/> SOPA Blitz <ArrowUpRight/></a>
+    </nav>
+  </div>
+  <noscript>
+    <style is:inline>.toy,.daily-date,.daily-game,.metrics,.swatches,.modes{display:none}
+      .feature,.daily-layout{grid-template-columns:1fr}
+      .daily-copy p{max-width:36em}</style>
+    {de ? <p class="wrap">Aktiviere JavaScript, um SOPA zu spielen und die Designs zu wechseln. Die <a class="underline" href="/support/">Spielanleitung</a> kannst du auch ohne JavaScript lesen.</p>
+      : <p class="wrap">Enable JavaScript to play SOPA and switch themes. You can still read the <a class="underline" href={routes.support[lang]}>instructions</a> without JavaScript.</p>}
+  </noscript>
+  <Daily lang={lang} />
+  <Designs lang={lang} />
+  <section class="wrap app" id="app">
+    <div>
+      <p class="eyebrow">{de ? "iPhone-Beta über TestFlight" : "iPhone beta on TestFlight"}</p>
+      <h2>{de ? "Teste SOPA." : "Try SOPA."}</h2>
+      <p>{de ? "Öffne die Einladung auf deinem iPhone. Wenn die Beta Plätze frei hat, kannst du SOPA mit Apples TestFlight-App installieren." : "Open the invitation on your iPhone. If there’s a spot available, you can install SOPA using Apple’s TestFlight app."}</p>
+      <a class="key primary" href="https://testflight.apple.com/join/RnCNyByZ">{de ? "Einladung öffnen" : "Open invitation"} <ArrowUpRight size={18}/></a>
+    </div>
+    <div class="game-info">
+      <article id="level">
+        <h3><Blocks/> {de ? "100 Level" : "100 levels"}</h3>
+        <p>{de ? "Vom ersten Knick bis zum langen Rohrsystem. Löse ein Level im Zugziel und ohne Tipp für drei Sterne." : "Start with a single bend and work your way up to winding paths. Beat a level within the move target without hints to earn three stars."}</p>
+      </article>
+      <article id="blitz">
+        <h3><Zap/> SOPA Blitz</h3>
+        <p>{de ? "Du startest mit 20 Sekunden. Jede Lösung bringt Zeit. Perfekte Lösungen in Folge vervielfachen deine Punkte." : "Start with 20 seconds. Each puzzle you solve adds time. Get a streak of perfect solutions to multiply your score."}</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  import "../game/play";
+</script>

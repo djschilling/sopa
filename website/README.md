@@ -12,9 +12,13 @@ npm run preview
 ```
 
 - The home page includes the introductory board, daily game and theme gallery. Support, about, privacy and terms remain separate static pages.
-- Astro components use Tailwind through Vite and shared product styles in `src/styles/global.css`. Fonts are served locally. The six WebP images in `public/images/` show the iOS app at level 100.
+- Astro components use Tailwind through Vite and shared product styles in `src/styles/global.css`. Fonts are served locally. The WebP images in `public/images/` and `public/images/en/` show level 100 in each language.
 - The daily game imports `../ios/SOPA/levels/daily.json` at build time. Day 1 is 2026-01-01 UTC. The catalog repeats in order. The browser computes hints locally and keeps moves in memory. The tests check every puzzle against its target.
-- Keep the TestFlight destination in `src/pages/index.astro` in sync with the public beta.
+- Keep the TestFlight destination in `src/components/Home.astro` in sync with the public beta.
+
+## Languages
+
+German is the default at `/` and English is available at `/en/`. The original English URLs for privacy and terms remain valid for existing app links. Their German translations are under `/de/`. The route pairs in `src/routes.ts` drive the language switch and search metadata. Both versions use the same section IDs. After each build, `tests/languages.mjs` checks the generated links and sitemap.
 
 ## Deployment
 

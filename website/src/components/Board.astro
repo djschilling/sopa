@@ -3,19 +3,22 @@ import ArrowLeft from "@lucide/astro/icons/arrow-left";
 import ArrowRight from "@lucide/astro/icons/arrow-right";
 import ArrowUp from "@lucide/astro/icons/arrow-up";
 import ArrowDown from "@lucide/astro/icons/arrow-down";
-const { daily = false } = Astro.props;
+import type { Language } from "../routes";
+interface Props { lang: Language; daily?: boolean }
+const { lang, daily = false } = Astro.props;
 const id = daily ? "daily" : "intro";
+const de = lang === "de";
 ---
 <div class="board">
   <canvas width="1260" height="1260" tabindex="0" role="application"
-    aria-label={daily ? "Tagesrätsel" : "Einstiegsrätsel"}
+    aria-label={daily ? (de ? "Tagesrätsel" : "Daily puzzle") : (de ? "Einstiegsrätsel" : "Intro puzzle")}
     aria-describedby={id + "-help " + id + "-grid"}></canvas>
-  <span class="sr-only" id={id + "-help"}>Mit Pfeiltasten ein Feld wählen. Mit Umschalt- und Pfeiltaste eine Reihe oder Spalte schieben.</span>
+  <span class="sr-only" id={id + "-help"}>{de ? "Mit Pfeiltasten ein Feld wählen. Mit Umschalt- und Pfeiltaste eine Reihe oder Spalte schieben." : "Use the arrow keys to select a tile. Hold Shift and press an arrow key to slide a row or column."}</span>
   <span class="sr-only" id={id + "-grid"} data-grid></span>
   {!daily && <span class="sr-only" aria-live="polite" data-selection></span>}
-  <div class="directions" role="group" aria-label="Gewählte Reihe oder Spalte verschieben" hidden>
+  <div class="directions" role="group" aria-label={de ? "Gewählte Reihe oder Spalte verschieben" : "Slide the selected row or column"} hidden>
     {[ArrowLeft, ArrowUp, ArrowDown, ArrowRight].map((Icon, index) =>
-      <button data-dir={[2, 3, 1, 0][index]} aria-label={["Links", "Oben", "Unten", "Rechts"][index]}><Icon size={20}/></button>
+      <button data-dir={[2, 3, 1, 0][index]} aria-label={(de ? ["Links", "Oben", "Unten", "Rechts"] : ["Left", "Up", "Down", "Right"])[index]}><Icon size={20}/></button>
     )}
   </div>
 </div>

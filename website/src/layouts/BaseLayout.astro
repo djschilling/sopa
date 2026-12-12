@@ -2,42 +2,48 @@
 import "../styles/global.css";
 import ArrowDownRight from "@lucide/astro/icons/arrow-down-right";
 import Menu from "@lucide/astro/icons/menu";
+import { routes, type Page, type Language } from "../routes";
+
 interface Props {
+  page: Page;
   title: string;
   description: string;
-  lang?: "de" | "en";
+  lang: Language;
 }
-const { title, description, lang = "de" } = Astro.props;
+const { title, description, lang, page } = Astro.props;
 const year = new Date().getFullYear();
-const canonical = new URL(Astro.url.pathname, Astro.site);
-const preview = new URL("/images/sopa-baukasten.png", Astro.site);
+const de = lang === "de";
+const pages = routes[page];
+const canonical = new URL(pages[lang], Astro.site);
+const start = routes.home[lang];
+const preview = new URL(de ? "/images/sopa-baukasten.png" : "/images/sopa-baukasten-en.png", Astro.site);
 const previewAlt = lang === "de"
   ? "SOPA – Zwei Tore. Ein Weg. Auf dem Spielfeld fehlt ein Zug, um alle Rohre zu verbinden."
   : "SOPA sliding puzzle with two gates and a pipe path one move away from completion.";
-const home = canonical.pathname === "/";
+
 const siteInfo = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   name: "SOPA",
-  url: Astro.site,
-  inLanguage: "de",
+  url: canonical,
+  inLanguage: lang,
   description,
   image: preview,
   about: {
     "@type": "VideoGame",
     name: "SOPA",
-    url: Astro.site,
+    url: canonical,
     description,
     image: preview,
-    genre: "Schieberätsel",
-    gamePlatform: ["Webbrowser", "iPhone"],
+    genre: de ? "Schieberätsel" : "Sliding puzzle",
+    gamePlatform: [de ? "Webbrowser" : "Web browser", "iPhone"],
   },
 };
 const links = [
-  ["/#anleitung", "So geht’s"],
-  ["/#tagesraetsel", "Tagesrätsel"],
-  ["/#designs", "Designs"],
-  ["/support/", "Hilfe"],
+  [start + "#anleitung", de ? "So geht’s" : "How to play"],
+  [start + "#tagesraetsel", de ? "Tagesrätsel" : "Daily puzzle"],
+  [start + "#designs", de ? "Designs" : "Themes"],
+  [routes.support[lang], de ? "Hilfe" : "Help"],
 ];
 ---
 
@@ -52,6 +58,7 @@ const links = [
     <meta name="robots" content="max-image-preview:large" />
     <meta property="og:site_name" content="SOPA" />
     <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
+    <meta property="og:locale:alternate" content={de ? "en_US" : "de_DE"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -67,23 +74,32 @@ const links = [
     <meta name="twitter:image" content={preview} />
     <meta name="twitter:image:alt" content={previewAlt} />
     <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-    {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(siteInfo).replaceAll("<", "\\u003c")} />}
+    {page === "home" && <script is:inline type="application/ld+json" set:html={JSON.stringify(siteInfo).replaceAll("<", "\\u003c")} />}
     <link rel="icon" type="image/svg+xml" href="/images/icon.svg" />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="de" href={new URL(pages.de, Astro.site)} />
+    <link rel="alternate" hreflang="en" href={new URL(pages.en, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(pages.de.startsWith("/de/") ? pages.en : pages.de, Astro.site)} />
   </head>
   <body>
-    <header class="wrap mast flex items-center justify-between" lang="de">
-      <a class="brand flex items-center" href="/" aria-label="SOPA – Startseite">
+    <header class="wrap mast flex items-center justify-between">
+      <a class="brand flex items-center" href={start} aria-label={de ? "SOPA – Startseite" : "SOPA – Home"}>
         {"SOPA".split("").map(letter => <b aria-hidden="true">{letter}</b>)}
       </a>
-      <nav class="hidden md:flex items-center gap-8" aria-label="Hauptnavigation">
+      <nav class="hidden md:flex items-center gap-8" aria-label={de ? "Hauptnavigation" : "Main navigation"}>
         {links.map(([href, label]) => <a href={href}>{label}</a>)}
       </nav>
       <div class="flex items-center gap-3">
-        <a class="pill" href="/#app">TestFlight <ArrowDownRight size={18}/></a>
+        <nav class="language" aria-label={de ? "Sprache" : "Language"}>
+          {(["de", "en"] as const).map(code => (
+            <a href={pages[code]} lang={code} hreflang={code} aria-current={lang === code ? "page" : undefined}
+              aria-label={code === "de" ? "Deutsch" : "English"}>{code.toUpperCase()}</a>
+          ))}
+        </nav>
+        <a class="pill" href={start + "#app"}>TestFlight <ArrowDownRight size={18}/></a>
         <details class="mobile-menu md:hidden">
           <summary aria-label="Navigation"><Menu size={23}/></summary>
-          <nav aria-label="Menü">
+          <nav aria-label={de ? "Menü" : "Menu"}>
             {links.map(([href, label]) => <a href={href}>{label}</a>)}
           </nav>
         </details>
@@ -92,16 +108,26 @@ const links = [
     <main>
       <slot />
     </main>
-    <footer class="wrap flex flex-wrap items-center justify-between gap-5 py-9" lang="de">
+    <footer class="wrap flex flex-wrap items-center justify-between gap-5 py-9">
       <span>© {year} SOPA</span>
-      <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Weitere Informationen">
-        <a href="/about-us/">Über uns</a>
-        <a href="/support/">Support</a>
-        <a href="/privacy/" lang="en">Privacy</a>
-        <a href="/terms/" lang="en">Terms</a>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label={de ? "Weitere Informationen" : "More information"}>
+        <a href={routes.about[lang]}>{de ? "Über uns" : "About us"}</a>
+        <a href={routes.support[lang]}>Support</a>
+        <a href={routes.privacy[lang]}>{de ? "Datenschutz" : "Privacy"}</a>
+        <a href={routes.terms[lang]}>{de ? "Nutzungsbedingungen" : "Terms"}</a>
       </nav>
     </footer>
     <script>
+      // Both languages use the same section IDs, including old shared puzzle links.
+      function updateLanguageLinks() {
+        document.querySelectorAll<HTMLAnchorElement>(".language a").forEach(link => {
+          link.hash = location.hash;
+        });
+      }
+      document.querySelector(".language [aria-current]")?.addEventListener("click", event => event.preventDefault());
+      updateLanguageLinks();
+      window.addEventListener("hashchange", updateLanguageLinks);
+
       const menu = document.querySelector<HTMLDetailsElement>(".mobile-menu")!;
       document.addEventListener("click", event => {
         if (!(event.target as Element).closest("summary")) menu.open = false;
