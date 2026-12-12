@@ -332,3 +332,24 @@ footer { border-top: 1px solid #39243f52; }
   .mast .pill { font-size: 12px; }
   .mobile-menu summary { width: 36px; }
 }
+
+/* Keep the optional analytics choice out of the game's layout and leave the footer reachable. */
+#analytics-choice:not([hidden]) {
+  position: sticky; bottom: max(12px, env(safe-area-inset-bottom)); z-index: 4;
+  display: flex; align-items: center; gap: 18px; width: min(94%, 760px);
+  margin: 0 auto 18px; padding: 16px 20px 20px;
+  background: #fffaf0; border: 2px solid var(--ink); border-radius: 22px;
+  box-shadow: 0 5px var(--ink), 0 8px 30px #39243f20;
+  font: 500 14px/1.4 var(--body);
+}
+#analytics-choice strong { font: 900 17px/1.35 "Nunito Variable", sans-serif; }
+#analytics-choice a, #analytics-settings { text-decoration: underline; text-underline-offset: .2em; }
+#analytics-choice .choices { display: flex; gap: 12px; }
+#analytics-choice .key { flex: 1; background: var(--cream); padding: .65em 1em; font-size: 15px; }
+@media (max-width: 680px) {
+  #analytics-choice:not([hidden]) { display: block; padding: 12px 15px 16px; }
+  #analytics-choice .choices { margin-top: 10px; }
+}
+@media (max-height: 440px) {
+  #analytics-choice:not([hidden]) { position: static; }
+}

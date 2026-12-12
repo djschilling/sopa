@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import ArrowDownRight from "@lucide/astro/icons/arrow-down-right";
+import Analytics from "../components/Analytics.astro";
 import Menu from "@lucide/astro/icons/menu";
 import { routes, type Page, type Language } from "../routes";
 
@@ -82,7 +83,7 @@ const links = [
     <link rel="alternate" hreflang="x-default" href={new URL(pages.de.startsWith("/de/") ? pages.en : pages.de, Astro.site)} />
   </head>
   <body>
-    <header class="wrap mast flex items-center justify-between">
+    <header data-section-source="header" class="wrap mast flex items-center justify-between">
       <a class="brand flex items-center" href={start} aria-label={de ? "SOPA – Startseite" : "SOPA – Home"}>
         {"SOPA".split("").map(letter => <b aria-hidden="true">{letter}</b>)}
       </a>
@@ -115,8 +116,12 @@ const links = [
         <a href={routes.support[lang]}>Support</a>
         <a href={routes.privacy[lang]}>{de ? "Datenschutz" : "Privacy"}</a>
         <a href={routes.terms[lang]}>{de ? "Nutzungsbedingungen" : "Terms"}</a>
+        <button id="analytics-settings" aria-controls="analytics-choice" hidden
+          data-on={de ? "Webanalyse an" : "Analytics on"}
+          data-off={de ? "Webanalyse aus" : "Analytics off"}></button>
       </nav>
     </footer>
+    <Analytics lang={lang} />
     <script>
       // Both languages use the same section IDs, including old shared puzzle links.
       function updateLanguageLinks() {

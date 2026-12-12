@@ -14,7 +14,7 @@ const themes = [
   ["gold", "Gold", "#895621", "#ffd057"],
 ];
 ---
-<section id="designs" class="studio" aria-labelledby="studio-title">
+<section data-section-source="themes" id="designs" class="studio" aria-labelledby="studio-title">
   <div class="wrap">
     <div class="studio-copy">
       <p class="eyebrow">{de ? "SOPA für iPhone" : "SOPA for iPhone"}</p>
@@ -41,10 +41,13 @@ const themes = [
   </div>
 </section>
 <script>
+  import { track } from "../analytics";
   const studio = document.querySelector<HTMLElement>(".studio")!;
   const buttons = studio.querySelectorAll<HTMLButtonElement>("[data-theme]");
   const screens = studio.querySelectorAll<HTMLImageElement>("[data-screen]");
   buttons.forEach(button => button.addEventListener("click", () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    track("theme-select", { theme: button.dataset.theme! });
     buttons.forEach(other => other.setAttribute("aria-pressed", String(button === other)));
     screens.forEach(screen => screen.hidden = screen.dataset.screen !== button.dataset.theme);
     studio.style.setProperty("--glow", button.dataset.color!);

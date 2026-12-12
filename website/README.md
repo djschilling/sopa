@@ -20,6 +20,14 @@ npm run preview
 
 German is the default at `/` and English is available at `/en/`. The original English URLs for privacy and terms remain valid for existing app links. Their German translations are under `/de/`. The route pairs in `src/routes.ts` drive the language switch and search metadata. Both versions use the same section IDs. After each build, `tests/languages.mjs` checks the generated links and sitemap.
 
+## Website analytics
+
+Umami loads only on `sopaapp.com` after opt-in. The footer reopens the choice. The browser remembers it for 180 days. Do Not Track and Global Privacy Control disable the integration. No replay or heatmap script is installed. URL queries and fragments are excluded, and only the origin of the referrer is retained.
+
+- **Performance** shows the metrics supported by each browser (CLS, INP, LCP, FCP and TTFB).
+- **Events** include `section-open` (section and source), `language-switch` (destination), `theme-select` (theme) and `testflight-open` (invitation click, not installation). All custom events carry the page language as `lang`.
+- For a puzzle funnel, filter `puzzle-start` and `puzzle-solved` by `mode` (`intro` or `daily`). Each counts once per attempt, even after undo. A restart starts a new attempt on the next effective move. The start source is `manual`, `demo` or `hint`. Daily solutions include the star count. `puzzle-hint`, `puzzle-undo` and `puzzle-restart` count actual actions.
+
 ## Deployment
 
 GitHub Pages serves **https://sopaapp.com/** from `djschilling/sopa` using GitHub Actions. Keep the custom domain set on this repository in Settings → Pages, with HTTPS enforced. The production site uses root-relative URLs.
