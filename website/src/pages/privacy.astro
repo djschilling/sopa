@@ -23,10 +23,14 @@ const description = "Privacy policy for SOPA game and sopaapp.com.";
     <h2>Sharing results</h2>
     <p>When you choose to share a result or export a statistics report, Android lets you pick the receiving app. The report includes play time, attempts, moves, hints and scores by level. Only share it with recipients you trust. Copies you share are handled by the recipients and services you choose.</p>
 
-    <h2 id="umami">Page views on sopaapp.com</h2>
-    <p>We use our own Umami service to count how often each page is viewed. This helps us understand which content and languages are in demand. A small script sends the fixed page path to umami.davidschilling.de. It leaves out query parameters, URL fragments, referring pages, gameplay and performance data.</p>
-    <p>As with any web request, the server receives your IP address and technical HTTP headers to handle the connection. These may appear in server logs. For counting, we supply Umami with the same placeholder IP address and browser identifier for every request. We do not analyse individual visits or set tracking cookies or visitor identifiers in your browser.</p>
-    <p><strong>You can opt out at any time.</strong> Select “Disable page counting” in the footer. This takes effect on your next page view. We store only your opt-out in this browser until you enable counting again or clear site data. Counting is also off when Do Not Track or Global Privacy Control is enabled.</p>
+    <h2 id="umami">Website analytics with Umami</h2>
+    <p>We use the Umami analytics script on sopaapp.com. We host Umami ourselves at umami.davidschilling.de. Analytics starts when a page loads. It helps us see which pages and languages people use and which devices to focus on when improving the website.</p>
+    <p>Umami collects the page path and title, referring page, browser language, screen resolution, browser, operating system and device type. We exclude URL query parameters and fragments. We do not record puzzle moves, user input or session replays.</p>
+    <p>Our server receives your IP address when you connect. Umami uses it to estimate your location and combines it with the browser user agent, website ID and a rotating value to generate a session identifier. This lets Umami group page views into visits. Umami does not store your IP address in the analytics record. Technical server logs may contain it. We do not use tracking cookies.</p>
+    <p><strong>You can opt out of analytics in this browser.</strong> Your choice applies to future page views. Your opt-out remains in local storage until you enable analytics again or clear site data. Analytics stays off automatically when your browser signals Do Not Track or Global Privacy Control.</p>
+    <button id="analytics-opt-out" class="key light mt-4" hidden
+      data-disable="Disable analytics" data-enable="Enable analytics"
+      data-unavailable="Could not save your preference"></button>
 
     <h2>Data We Receive</h2>
     <p>When you contact us by email, we receive the data you send (for example your email address and support details).</p>

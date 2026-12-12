@@ -20,13 +20,11 @@ npm run preview
 
 German is the default at `/` and English is available at `/en/`. The original English URLs for privacy and terms remain valid for existing app links. Their German translations are under `/de/`. The route pairs in `src/routes.ts` drive the language switch and search metadata. Both versions use the same section IDs. After each build, `tests/languages.mjs` checks the generated links and sitemap.
 
-## Page counts
+## Website analytics
 
-A small script in `src/analytics.ts` sends one page view per document to the self-hosted Umami API. Only paths in `src/routes.ts` are accepted. Paths are generated when Astro builds the page, so query strings, hashes and referrers stay out of the report. The standard tracker, custom events, performance reporting and visitor IDs are disabled.
+The shared layout loads the standard self-hosted Umami script on `sopaapp.com`. It counts ordinary page views and sessions with the original website ID. URL queries and fragments are excluded. There are no custom gameplay events, Web Vitals, replay or error collection.
 
-Use **Views** by path in Umami. All page views use the same synthetic IP and user agent in the JSON body, so visitor, session, bounce, location, device and time metrics are not meaningful. As with other web requests the real IP and HTTP headers are still visible to the receiving infrastructure. Umami currently uses the supplied fields for session calculation. After an Umami upgrade, verify two different browsers still get the same session ID in the same rotation period. Do not retain response IDs.
-
-The counter is disabled on other hosts, with Do Not Track or Global Privacy Control, when local storage is unavailable or when the user has opted out. The only persisted setting is a voluntary opt-out (`sopa.analytics=no`). Old refusals are honoured. The footer can turn counting back on.
+The tracker is skipped on other hosts, with Do Not Track or Global Privacy Control, with unavailable storage and for existing opt-outs. The privacy pages let visitors turn analytics off for future page loads. The only setting this site writes is an explicit opt-out (`sopa.analytics=no`). Earlier refusals are honoured.
 
 ## Deployment
 

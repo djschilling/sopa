@@ -115,16 +115,19 @@ const links = [
         <a href={routes.support[lang]}>Support</a>
         <a href={routes.privacy[lang]}>{de ? "Datenschutz" : "Privacy"}</a>
         <a href={routes.terms[lang]}>{de ? "Nutzungsbedingungen" : "Terms"}</a>
-        <button id="page-count" class="underline underline-offset-4" hidden data-path={pages[lang]}
-          data-disable={de ? "Seitenzählung ausschalten" : "Disable page counting"}
-          data-enable={de ? "Seitenzählung einschalten" : "Enable page counting"}
-          data-unavailable={de ? "Speichern nicht möglich" : "Could not save setting"}></button>
       </nav>
     </footer>
+    <template id="umami-script">
+      <script is:inline defer src="https://umami.davidschilling.de/script.js"
+        data-website-id="357d8091-29b9-4f3d-9138-cc2717817549"
+        data-domains="sopaapp.com" data-do-not-track="true"
+        data-exclude-search="true" data-exclude-hash="true"
+        referrerpolicy="no-referrer"></script>
+    </template>
     <script>
       import { setupAnalytics } from "../analytics";
 
-      setupAnalytics(document.querySelector<HTMLButtonElement>("#page-count")!);
+      setupAnalytics();
 
       // Both languages use the same section IDs, including old shared puzzle links.
       function updateLanguageLinks() {

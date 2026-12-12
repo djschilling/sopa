@@ -17,9 +17,14 @@ for (const pair of pages) {
       has(`href="${target}" lang="${language}" hreflang="${language}"`);
     }
 
-    has(`data-path="${path}"`);
-    has('id="page-count"');
-    assert.doesNotMatch(html, /analytics-choice|umami\.davidschilling\.de\/script\.js|data-umami-event|data-performance=/);
+    const tracker = html.match(/<template id="umami-script">([\s\S]*?)<\/template>/)?.[1];
+    assert.ok(tracker?.includes('src="https://umami.davidschilling.de/script.js"'), path);
+    assert.ok(tracker.includes('data-website-id="357d8091-29b9-4f3d-9138-cc2717817549"'), path);
+    for (const option of ["exclude-search", "exclude-hash", "do-not-track"]) {
+      assert.ok(tracker.includes(`data-${option}="true"`), path);
+    }
+    assert.doesNotMatch(html.replace(tracker, ""), /umami\.davidschilling\.de\/script\.js|analytics-choice|page-count|data-umami-event|umami\.davidschilling\.de\/api\/send/);
+    assert.equal(html.includes('id="analytics-opt-out"'), pair === routes.privacy, path);
     if (pair === routes.privacy) has('id="umami"');
 
     // Only the language switch should take visitors to the other language.

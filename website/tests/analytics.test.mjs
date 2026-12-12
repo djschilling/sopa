@@ -1,40 +1,26 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { pageView, setupAnalytics } from "../src/analytics.ts";
-import { routes } from "../src/routes.ts";
+import { setupAnalytics } from "../src/analytics.ts";
 
-test("the only variable in the Umami report is a prebuilt path", () => {
-  for (const path of Object.values(routes).flatMap(Object.values)) {
-    assert.deepEqual(pageView(path), {
-      type: "event",
-      payload: {
-        website: "357d8091-29b9-4f3d-9138-cc2717817549",
-        hostname: "sopaapp.com",
-        url: path,
-        ip: "0.0.0.0",
-        userAgent: "Mozilla/5.0 (SOPA; aggregate page counts) SOPA/1.0",
-      },
-    });
-  }
-  for (const path of ["/?name=Alice", "/en/#app", "/private/", "https://example.com/"]) {
-    assert.equal(pageView(path), undefined);
-  }
-});
-
-test("respects browser privacy settings and opt-outs without default storage writes", t => {
-  const calls = [];
+test("loads Umami by default, respecting opt-outs and browser privacy settings", t => {
   let choice;
+  let loads = 0;
+  let privacyPage = false;
   const browser = { doNotTrack: "0", globalPrivacyControl: false };
-  const button = { dataset: { path: "/en/" } };
+  const button = { dataset: { enable: "Enable", disable: "Disable" } };
   const storage = {
-    getItem: () => choice,
+    getItem: key => key === "sopa.analytics" ? choice : null,
     setItem: (key, value) => { assert.equal(key, "sopa.analytics"); choice = value; },
-    removeItem: () => { choice = null; },
+    removeItem: key => { assert.equal(key, "sopa.analytics"); choice = null; },
+  };
+  const doc = {
+    querySelector: selector => selector === "#umami-script" ? { content: "tracker" } : privacyPage ? button : null,
+    importNode: node => node,
+    head: { append(node) { assert.equal(node, "tracker"); loads++; } },
   };
   const globals = {
     navigator: browser, location: { hostname: "sopaapp.com" }, localStorage: storage,
-    document: {}, window: new EventTarget(),
-    fetch: async (url, opts) => { calls.push({url, opts}); },
+    document: doc, window: new EventTarget(),
   };
   for (const [name, value] of Object.entries(globals)) {
     const original = Object.getOwnPropertyDescriptor(globalThis, name);
@@ -45,28 +31,35 @@ test("respects browser privacy settings and opt-outs without default storage wri
     });
   }
 
-  setupAnalytics(button);
+  setupAnalytics();
   assert.equal(choice, undefined);
-  assert.equal(calls.length, 1);
-  assert.equal(calls[0].url, "https://umami.davidschilling.de/api/send");
-  assert.equal(calls[0].opts.credentials, "omit");
-  assert.equal(calls[0].opts.referrerPolicy, "no-referrer");
-  assert.deepEqual(JSON.parse(calls[0].opts.body), pageView("/en/"));
-
+  assert.equal(loads, 1);
+  privacyPage = true;
+  setupAnalytics();
+  assert.equal(button.textContent, "Disable");
+  assert.equal(loads, 2);
   button.onclick();
   assert.equal(choice, "no");
-  setupAnalytics(button);
+  assert.equal(button.textContent, "Enable");
+  setupAnalytics();
   choice = "no:1800000000000";
-  setupAnalytics(button);
+  setupAnalytics();
+  assert.equal(loads, 2);
   button.onclick();
   assert.equal(choice, null);
+  setupAnalytics();
+  assert.equal(loads, 3);
+
+  location.hostname = "localhost";
+  setupAnalytics();
+  location.hostname = "sopaapp.com";
   browser.doNotTrack = "1";
-  setupAnalytics(button);
+  setupAnalytics();
   browser.doNotTrack = "0";
   browser.globalPrivacyControl = true;
-  setupAnalytics(button);
+  setupAnalytics();
   browser.globalPrivacyControl = false;
   storage.getItem = () => { throw new Error("storage denied"); };
-  setupAnalytics(button);
-  assert.equal(calls.length, 1);
+  setupAnalytics();
+  assert.equal(loads, 3);
 });
