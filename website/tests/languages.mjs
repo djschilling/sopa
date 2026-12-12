@@ -23,9 +23,12 @@ for (const pair of pages) {
     for (const option of ["exclude-search", "exclude-hash", "do-not-track"]) {
       assert.ok(tracker.includes(`data-${option}="true"`), path);
     }
-    assert.doesNotMatch(html.replace(tracker, ""), /umami\.davidschilling\.de\/script\.js|analytics-choice|page-count|data-umami-event|umami\.davidschilling\.de\/api\/send/);
-    assert.equal(html.includes('id="analytics-opt-out"'), pair === routes.privacy, path);
-    if (pair === routes.privacy) has('id="umami"');
+    assert.doesNotMatch(html.replace(tracker, ""), /umami\.davidschilling\.de\/script\.js|analytics-opt-out|page-count|data-umami-event|umami\.davidschilling\.de\/api\/send/);
+    has('id="analytics-settings"');
+    const panel = html.match(/<aside id="analytics-choice"[^>]*>([\s\S]*?)<\/aside>/)?.[1];
+    assert.ok(panel?.includes('value="no"') && panel.includes('value="yes"'), path);
+    assert.ok(panel.includes(`href="${routes.privacy[lang]}#web-analytics"`), path);
+    if (pair === routes.privacy) has('id="web-analytics"');
 
     // Only the language switch should take visitors to the other language.
     for (const [tag, href] of html.matchAll(/<a\b[^>]*?\shref="(\/[^"]*)"[^>]*>/g)) {

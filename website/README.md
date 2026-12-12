@@ -22,9 +22,9 @@ German is the default at `/` and English is available at `/en/`. The original En
 
 ## Website analytics
 
-The shared layout loads the standard self-hosted Umami script on `sopaapp.com`. It counts ordinary page views and sessions with the original website ID. URL queries and fragments are excluded. There are no custom gameplay events, Web Vitals, replay or error collection.
+The shared layout loads the standard self-hosted Umami script on `sopaapp.com` only after explicit consent. It counts ordinary page views and sessions with the original website ID. URL queries and fragments are excluded. There are no custom gameplay events, Web Vitals, replay or error collection.
 
-The tracker is skipped on other hosts, with Do Not Track or Global Privacy Control, with unavailable storage and for existing opt-outs. The privacy pages let visitors turn analytics off for future page loads. The only setting this site writes is an explicit opt-out (`sopa.analytics=no`). Earlier refusals are honoured.
+The tracker is skipped on other hosts, with Do Not Track or Global Privacy Control, with unavailable storage and for existing opt-outs. The footer lets visitors revoke consent in one click or reopen the choice. Decisions are stored for 180 days as `sopa.analytics=v2:yes|no:<expiry>`. Older approvals are ignored. A before-send hook checks permission again for every report, including after revocation in another tab.
 
 ## Deployment
 

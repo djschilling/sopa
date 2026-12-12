@@ -115,8 +115,24 @@ const links = [
         <a href={routes.support[lang]}>Support</a>
         <a href={routes.privacy[lang]}>{de ? "Datenschutz" : "Privacy"}</a>
         <a href={routes.terms[lang]}>{de ? "Nutzungsbedingungen" : "Terms"}</a>
+        <button id="analytics-settings" hidden
+          data-disable={de ? "Webanalyse ausschalten" : "Disable analytics"}
+          data-manage={de ? "Webanalyse einstellen" : "Analytics settings"}></button>
       </nav>
     </footer>
+    <aside id="analytics-choice" aria-labelledby="analytics-title" hidden>
+      <div>
+        <strong id="analytics-title">{de ? "Webanalyse erlauben?" : "Allow website analytics?"}</strong>
+        <p>{de ? "Mit Umami messen wir Besuche und Seitenaufrufe, um die Website zu verbessern. Deine Wahl kannst du unten auf jeder Seite ändern."
+          : "We use Umami to measure visits and page views to improve the site. You can change your choice in the footer."}
+          <a href={routes.privacy[lang] + "#web-analytics"}>{de ? "Datenschutz" : "Privacy"}</a>
+        </p>
+      </div>
+      <div class="choices">
+        <button type="button" class="key light" value="no">{de ? "Ablehnen" : "Decline"}</button>
+        <button type="button" class="key light" value="yes">{de ? "Erlauben" : "Allow"}</button>
+      </div>
+    </aside>
     <template id="umami-script">
       <script is:inline defer src="https://umami.davidschilling.de/script.js"
         data-website-id="357d8091-29b9-4f3d-9138-cc2717817549"
