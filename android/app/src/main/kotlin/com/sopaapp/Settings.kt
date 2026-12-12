@@ -111,6 +111,7 @@ fun Game.Settings() {
         Key(t("SOPA teilen", "Share SOPA"), icons.Share) {
             context.share(t("Spiele SOPA!", "Play SOPA!") + " https://sopaapp.com/")
         }
+        ExternalLink(t("Datenschutzerklärung", "Privacy policy"), "https://sopaapp.com/privacy/")
         ExternalLink(t("@sopagame folgen", "Follow @sopagame"), "https://twitter.com/sopagame")
     }
 }
