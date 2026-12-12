@@ -7,12 +7,23 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "test": "node --experimental-strip-types --test tests/*.test.mjs",
+    "check": "astro check"
   },
   "dependencies": {
     "astro": "^5.2.5"
   },
   "devDependencies": {
+    "@astrojs/check": "0.9.4",
+    "@astrojs/language-server": "2.15.4",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/fraunces": "^5.3.2",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@lucide/astro": "^1.91.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
     "wrangler": "^4.54.0"
   }
 }

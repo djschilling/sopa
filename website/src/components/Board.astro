@@ -1,0 +1,21 @@
+---
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import ArrowRight from "@lucide/astro/icons/arrow-right";
+import ArrowUp from "@lucide/astro/icons/arrow-up";
+import ArrowDown from "@lucide/astro/icons/arrow-down";
+const { daily = false } = Astro.props;
+const id = daily ? "daily" : "intro";
+---
+<div class:list={["board", { flat: daily }]}>
+  <canvas width="1260" height="1260" tabindex="0" role="application"
+    aria-label={daily ? "Tagesrätsel" : "Einstiegsrätsel"}
+    aria-describedby={id + "-help " + id + "-grid"}></canvas>
+  <span class="sr-only" id={id + "-help"}>Mit Pfeiltasten ein Feld wählen. Mit Umschalt- und Pfeiltaste eine Reihe oder Spalte schieben.</span>
+  <span class="sr-only" id={id + "-grid"} data-grid></span>
+  {!daily && <span class="sr-only" aria-live="polite" data-selection></span>}
+  <div class="directions" role="group" aria-label="Gewählte Reihe oder Spalte verschieben" hidden>
+    {[ArrowLeft, ArrowUp, ArrowDown, ArrowRight].map((Icon, index) =>
+      <button data-dir={[2, 3, 1, 0][index]} aria-label={["Links", "Oben", "Unten", "Rechts"][index]}><Icon size={20}/></button>
+    )}
+  </div>
+</div>

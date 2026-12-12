@@ -1,25 +1,19 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const title = "SOPA Support";
-const description = "Support for SOPA puzzle game.";
 ---
-
-<BaseLayout title={title} description={description}>
-  <section class="page">
-    <div class="container">
-      <article class="prose">
-        <h1>Support</h1>
-        <p>If you found a bug or need help with SOPA, contact us:</p>
-        <p><strong>Email:</strong> <a href="mailto:davejs92@gmail.com">davejs92@gmail.com</a></p>
-
-        <h2>Before You Write</h2>
-        <ul>
-          <li>Tell us your device model and OS version.</li>
-          <li>Describe exactly what happened and what you expected.</li>
-          <li>If possible, include a screenshot.</li>
-        </ul>
-      </article>
-    </div>
-  </section>
+<BaseLayout title="Hilfe zu SOPA" description="So funktioniert SOPA. Tipps zur Steuerung, den Sternen und den Apps.">
+  <article class="prose">
+    <h1>Hilfe zu SOPA</h1>
+    <h2>Wie verschiebe ich Rohre?</h2>
+    <p>Wische auf dem Spielfeld waagrecht oder senkrecht. Was auf einer Seite verschwindet, kommt auf der anderen wieder herein. Verbinde die beiden Tore mit allen Rohren. Leere Felder dürfen übrig bleiben.</p>
+    <p>Du kannst auch ein Feld antippen und einen Richtungspfeil wählen. Mit der Tastatur erreichst du das Brett über Tab. Wähle ein Feld mit den Pfeiltasten und halte beim Verschieben die Umschalttaste gedrückt.</p>
+    <h2>Wann wechselt das Tagesrätsel?</h2>
+    <p>Um Mitternacht UTC erscheint auf der Website und in der iPhone-App dasselbe neue Rätsel. In Deutschland ist das im Winter um 1 Uhr, im Sommer um 2 Uhr.</p>
+    <h2>Wie bekomme ich drei Sterne?</h2>
+    <p>Löse ein Level auf dem iPhone innerhalb des Zugziels ohne Tipp. Du kannst es erneut versuchen. Deine beste Bewertung bleibt erhalten.</p>
+    <h2 id="android">SOPA für Android</h2>
+    <p>Die Android-Version ist aktuell nicht über unseren bisherigen Google-Play-Link erreichbar. Das <a href="/#tagesraetsel">Tagesrätsel</a> kannst du direkt im Browser spielen.</p>
+    <h2>Noch Fragen?</h2>
+    <p>Schreib uns an <a href="mailto:davejs92@gmail.com">davejs92@gmail.com</a>. Wenn etwas nicht funktioniert, helfen uns das Gerätemodell, die Betriebssystemversion und eine kurze Beschreibung.</p>
+  </article>
 </BaseLayout>

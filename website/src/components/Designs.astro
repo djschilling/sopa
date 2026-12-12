@@ -1,0 +1,48 @@
+---
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Check from "@lucide/astro/icons/check";
+const themes = [
+  ["classic", "Baukasten", "#ffeacb", "#ff7849"],
+  ["pastel", "Pastell", "#ffabc2", "#b8a0ee"],
+  ["night", "Nacht", "#464481", "#5ee3d6"],
+  ["wood", "Holz", "#ffc484", "#8f4c27"],
+  ["transit", "Linienplan", "#f2f8ff", "#0a83d0"],
+  ["gold", "Gold", "#895621", "#ffd057"],
+];
+---
+<section id="designs" class="studio" aria-labelledby="studio-title">
+  <div class="wrap">
+    <div class="studio-copy">
+      <p class="eyebrow">SOPA für iPhone</p>
+      <h2 id="studio-title">Ein Rätsel.<br/><em>Sechs Stile.</em></h2>
+      <p>Welcher Stil passt zu dir? Probier die Designs in Level 100 aus. In der App schaltest du sie mit deinen Sternen frei.</p>
+      <a class="pill" href="#app">Zur iOS-Beta <ArrowUpRight size={18}/></a>
+    </div>
+    <div class="preview">
+      <div class="phone" aria-live="polite">
+        {themes.map(([id, name]) =>
+          <img width="402" height="874" src={'/images/' + id + '.webp'} fetchpriority="low"
+            alt={'SOPA, Level 100 im Design ' + name} hidden={id !== 'night'} data-screen={id} />
+        )}
+      </div>
+    </div>
+    <div class="swatches" role="group" aria-label="Design auswählen">
+      {themes.map(([id, name, a, b]) =>
+        <button data-theme={id} data-color={b} aria-pressed={id === "night"}>
+          <span style={{background: 'linear-gradient(135deg,' + a + ' 50%,' + b + ' 50%)'}}></span>
+          {name}<Check size={17}/>
+        </button>
+      )}
+    </div>
+  </div>
+</section>
+<script>
+  const studio = document.querySelector<HTMLElement>(".studio")!;
+  const buttons = studio.querySelectorAll<HTMLButtonElement>("[data-theme]");
+  const screens = studio.querySelectorAll<HTMLImageElement>("[data-screen]");
+  buttons.forEach(button => button.addEventListener("click", () => {
+    buttons.forEach(other => other.setAttribute("aria-pressed", String(button === other)));
+    screens.forEach(screen => screen.hidden = screen.dataset.screen !== button.dataset.theme);
+    studio.style.setProperty("--glow", button.dataset.color!);
+  }));
+</script>

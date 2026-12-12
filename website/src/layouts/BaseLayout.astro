@@ -1,63 +1,79 @@
 ---
 import "../styles/global.css";
-
+import ArrowDownRight from "@lucide/astro/icons/arrow-down-right";
+import Menu from "@lucide/astro/icons/menu";
 interface Props {
   title: string;
   description: string;
+  lang?: string;
 }
-
-const { title, description } = Astro.props;
+const { title, description, lang = "de" } = Astro.props;
 const year = new Date().getFullYear();
-const baseUrl = import.meta.env.BASE_URL;
-const normalizedBaseUrl = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
-const withBase = (path: string) => `${normalizedBaseUrl}${path}`;
-const homeHref = normalizedBaseUrl;
-const supportHref = withBase("support");
-const privacyHref = withBase("privacy");
-const termsHref = withBase("terms");
-const aboutUsHref = withBase("about-us");
-const faviconHref = withBase("images/sopa-logo.png");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const links = [
+  ["/#anleitung", "So geht’s"],
+  ["/#tagesraetsel", "Tagesrätsel"],
+  ["/#designs", "Designs"],
+  ["/support/", "Hilfe"],
+];
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
+    <meta name="theme-color" content="#fff1d9" />
     <meta name="description" content={description} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={Astro.url.href} />
-    <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" type="image/png" href={faviconHref} />
-    <link rel="apple-touch-icon" href={faviconHref} />
-    <link rel="canonical" href={Astro.url.href} />
+    <meta property="og:url" content={canonical} />
+    <link rel="icon" type="image/svg+xml" href="/images/icon.svg" />
+    <link rel="canonical" href={canonical} />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container nav-wrap">
-        <a class="brand" href={homeHref}>SOPA</a>
-        <nav aria-label="Main">
-          <a href={homeHref}>Home</a>
-          <a href={aboutUsHref}>About Us</a>
-          <a href={supportHref}>Support</a>
-          <a href={privacyHref}>Privacy</a>
-          <a href={termsHref}>Terms</a>
-        </nav>
+    <header class="wrap mast flex items-center justify-between" lang="de">
+      <a class="brand flex items-center" href="/" aria-label="SOPA – Startseite">
+        {"SOPA".split("").map(letter => <b aria-hidden="true">{letter}</b>)}
+      </a>
+      <nav class="hidden md:flex items-center gap-8" aria-label="Hauptnavigation">
+        {links.map(([href, label]) => <a href={href}>{label}</a>)}
+      </nav>
+      <div class="flex items-center gap-3">
+        <a class="pill" href="/#app">Zur App <ArrowDownRight size={18}/></a>
+        <details class="mobile-menu md:hidden">
+          <summary aria-label="Navigation"><Menu size={23}/></summary>
+          <nav aria-label="Menü">
+            {links.map(([href, label]) => <a href={href}>{label}</a>)}
+          </nav>
+        </details>
       </div>
     </header>
-
     <main>
       <slot />
     </main>
-
-    <footer class="site-footer">
-      <div class="container footer-wrap">
-        <p>© {year} SOPA Game</p>
-        <p>sopagame.com</p>
-      </div>
+    <footer class="wrap flex flex-wrap items-center justify-between gap-5 py-9" lang="de">
+      <span>© {year} SOPA</span>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2" aria-label="Weitere Informationen">
+        <a href="/about-us/">Über uns</a>
+        <a href="/support/">Support</a>
+        <a href="/privacy/" lang="en">Privacy</a>
+        <a href="/terms/" lang="en">Terms</a>
+      </nav>
     </footer>
+    <script>
+      const menu = document.querySelector<HTMLDetailsElement>(".mobile-menu")!;
+      document.addEventListener("click", event => {
+        if (!(event.target as Element).closest("summary")) menu.open = false;
+      });
+      document.addEventListener("keydown", event => {
+        if (menu.open && event.key === "Escape") {
+          menu.open = false;
+          menu.querySelector("summary")?.focus();
+        }
+      });
+    </script>
   </body>
 </html>

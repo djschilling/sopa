@@ -1,56 +1,66 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-
-const title = "SOPA - Puzzle Game";
-const description = "Slide tube tiles on a 4x4 board and connect both doors. Play 100 handcrafted levels and race the clock in Just Play mode.";
-const baseUrl = import.meta.env.BASE_URL;
-const normalizedBaseUrl = baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`;
-const withBase = (path: string) => `${normalizedBaseUrl}${path}`;
+import Board from "../components/Board.astro";
+import Daily from "../components/Daily.astro";
+import Designs from "../components/Designs.astro";
+import ArrowLeft from "@lucide/astro/icons/arrow-left";
+import ArrowUpRight from "@lucide/astro/icons/arrow-up-right";
+import Blocks from "@lucide/astro/icons/blocks";
+import CalendarDays from "@lucide/astro/icons/calendar-days";
+import Play from "@lucide/astro/icons/play";
+import Smartphone from "@lucide/astro/icons/smartphone";
+import Zap from "@lucide/astro/icons/zap";
 ---
-
-<BaseLayout title={title} description={description}>
-  <section class="hero">
-    <div class="container hero-grid">
-      <div class="hero-card card">
-        <h1>SOPA</h1>
-        <p class="lead">Slide tube tiles on a 4x4 board and connect both doors in as few moves as possible.</p>
-        <div class="status-bars" aria-label="Game status preview">
-          <div class="stat-row stat-row-blue">
-            <span>Score</span>
-            <span>0</span>
-          </div>
-          <div class="stat-row stat-row-yellow">
-            <span>Level</span>
-            <span>1</span>
-          </div>
-        </div>
-        <div class="button-row">
-          <a class="btn btn-primary" href="https://play.google.com/store/apps/details?id=de.sopa" rel="noreferrer" target="_blank">Download for Android</a>
-          <a class="btn btn-secondary" href={withBase("support")}>Need Help?</a>
+<BaseLayout title="SOPA – Zwei Tore. Ein Weg." description="Verschiebe Reihen und Spalten und verbinde alle Rohre. Spiel SOPA und das tägliche Schieberätsel direkt im Browser.">
+  <div class="hero wrap">
+    <section class="feature" id="anleitung">
+      <div class="copy">
+        <p class="eyebrow flex items-center gap-3">Das Schieberätsel</p>
+        <h1>Zwei Tore.<br/><span>Ein Weg.</span></h1>
+        <p class="lead">Schiebe ganze Reihen und Spalten, bis alle Rohre verbunden sind. Schaffst du es mit einem Zug?</p>
+        <div class="actions flex flex-wrap gap-4">
+          <a class="key primary" href="#tagesraetsel"><Play size={19}/> Tagesrätsel</a>
+          <a class="key light" href="#app"><Smartphone size={19}/> iOS-Beta</a>
         </div>
       </div>
-      <article class="card logo-tile">
-        <img src={withBase("images/sopa-logo.png")} alt="SOPA game logo" width="220" height="220" loading="eager" />
-        <p class="muted">iOS link can be added here as soon as your App Store listing is live.</p>
+      <div class="toy">
+        <div class="pieces" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <Board />
+        <button class="nudge" aria-live="polite"><ArrowLeft size={20}/><span>Dritte Reihe nach links</span></button>
+      </div>
+    </section>
+    <nav class="modes grid grid-cols-3" aria-label="Spielmodi">
+      <a class="key" href="#level"><Blocks/> 100 Level <ArrowUpRight/></a>
+      <a class="key" href="#tagesraetsel"><CalendarDays/> Tagesrätsel <ArrowUpRight/></a>
+      <a class="key" href="#blitz"><Zap/> SOPA Blitz <ArrowUpRight/></a>
+    </nav>
+  </div>
+  <noscript>
+    <style is:inline>.toy,.daily,.swatches,.actions .primary,.modes,.mast a[href="/#tagesraetsel"]{display:none}</style>
+    <p class="wrap">Zum Spielen und Wechseln der Designs bitte JavaScript aktivieren.</p>
+  </noscript>
+  <Daily />
+  <Designs />
+  <section class="wrap app" id="app">
+    <div>
+      <p class="eyebrow">SOPA für unterwegs</p>
+      <h2>Weiter geht’s.</h2>
+      <p>Die iPhone-Version ist in der Beta. Bei TestFlight siehst du, ob gerade Plätze frei sind.</p>
+      <a class="key primary" href="https://testflight.apple.com/join/RnCNyByZ">TestFlight öffnen <ArrowUpRight size={18}/></a>
+      <a class="android-link" href="/support/#android">SOPA für Android</a>
+    </div>
+    <div class="game-info">
+      <article id="level">
+        <h3><Blocks/> 100 Level</h3>
+        <p>Vom ersten Knick bis zum langen Rohrsystem. Löse ein Level im Zugziel und ohne Tipp für drei Sterne.</p>
+      </article>
+      <article id="blitz">
+        <h3><Zap/> SOPA Blitz</h3>
+        <p>Du startest mit 20 Sekunden. Jede Lösung bringt Zeit. Perfekte Lösungen in Folge vervielfachen deine Punkte.</p>
       </article>
     </div>
   </section>
-
-  <section>
-    <div class="container">
-      <h2>Game Modes</h2>
-      <div class="grid">
-        <article class="card tile">
-          <img src={withBase("images/level-mode.png")} alt="SOPA Level Mode screenshot" width="360" height="640" loading="lazy" />
-          <h3>Level Mode</h3>
-          <p class="muted">Play 100 handcrafted levels, unlock one after another, and earn up to three stars per stage.</p>
-        </article>
-        <article class="card tile">
-          <img src={withBase("images/just-play.png")} alt="SOPA Just Play screenshot" width="360" height="640" loading="lazy" />
-          <h3>Just Play</h3>
-          <p class="muted">Beat the timer, chain wins, and chase your high score with rising puzzle difficulty.</p>
-        </article>
-      </div>
-    </div>
-  </section>
 </BaseLayout>
+<script>
+  import "../game/play";
+</script>
