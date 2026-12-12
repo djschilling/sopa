@@ -39,6 +39,7 @@ final class RoundTests: XCTestCase {
         XCTAssertNotNil(UIImage(named: "Blocks"))
         XCTAssertNotNil(NSDataAsset(name: "Slide"))
         XCTAssertNotNil(NSDataAsset(name: "Connected"))
+        XCTAssertNotNil(NSDataAsset(name: "Tick"))
     }
 
     func testGuidedSwipeSolvesTutorialAndRestartRestoresInitialBoard() {
@@ -149,5 +150,26 @@ final class CampaignPlayTests: XCTestCase {
         drag.update(.zero, cell: 80)
         XCTAssertFalse(drag.commits)
         XCTAssertNil(BoardDrag(start: .zero, translation: CGSize(width: 50, height: 0), size: 400, count: 4))
+    }
+}
+
+extension CampaignPlayTests {
+    func testOpeningGuidesTeachRowColumnAndWrap() throws {
+        let expected = [Shift.tutorial, Shift(horizontal: false, index: 2, step: -1),
+                        Shift(horizontal: false, index: 2, step: 1)]
+        for (i, id) in Campaign.ids.prefix(3).enumerated() {
+            let round = Round(LevelFileService().getLevel(id: id), mode: .level)
+            let hint = try XCTUnwrap(PuzzleHints.next(round.level))
+            XCTAssertEqual(hint, expected[i])
+            let bottom = round.level.tiles[3][4]
+            XCTAssertTrue(round.move(hint))
+            if i == 2 {
+                XCTAssertNotEqual(bottom.shortcut, "o")
+                XCTAssertEqual(round.level.tiles[3][1], bottom)
+                XCTAssertFalse(round.solved)
+            } else {
+                XCTAssertTrue(round.solved)
+            }
+        }
     }
 }

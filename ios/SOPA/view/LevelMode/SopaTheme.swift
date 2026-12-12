@@ -29,12 +29,13 @@ extension Font {
 }
 
 enum BlockColor {
-    case ivory, orange, lilac
+    case ivory, orange, lilac, mint
     var face: Color {
         switch self {
         case .ivory: Palette.paper
         case .orange: Palette.orange
         case .lilac: Palette.purple
+        case .mint: Palette.mint
         }
     }
     var edge: Color {
@@ -42,6 +43,7 @@ enum BlockColor {
         case .ivory: Color(rgb: 0xcfa485)
         case .orange: Color(rgb: 0xcf482e)
         case .lilac: Color(rgb: 0xa091d2)
+        case .mint: Color(rgb: 0x219c89)
         }
     }
 }
@@ -177,8 +179,18 @@ final class Feedback {
             if win { UINotificationFeedbackGenerator().notificationOccurred(.success) }
             else { UIImpactFeedbackGenerator(style: .light).impactOccurred() }
         }
+        sound(win ? "Connected" : "Slide")
+    }
+
+    func countdown(_ seconds: Int) {
+        if UserDefaults.standard.object(forKey: "haptics") as? Bool ?? true {
+            UIImpactFeedbackGenerator(style: .rigid).impactOccurred(intensity: 1 - CGFloat(seconds) * 0.12)
+        }
+        sound("Tick")
+    }
+
+    private func sound(_ name: String) {
         guard UserDefaults.standard.object(forKey: "sound") as? Bool ?? true else { return }
-        let name = win ? "Connected" : "Slide"
         if players[name] == nil, let clip = NSDataAsset(name: name) {
             try? AVAudioSession.sharedInstance().setCategory(.ambient)
             players[name] = try? AVAudioPlayer(data: clip.data)

@@ -6,6 +6,7 @@ struct StartMenu: View {
     private var w: CGFloat { layout.width }
 
     private var playLabel: String {
+        if session.resumeNumber != nil { return "Resume" }
         if session.solvedCount == 0 { return "Start" }
         return session.solvedCount == session.infos.count ? "Replay" : "Continue"
     }
@@ -39,34 +40,68 @@ struct StartMenu: View {
     }
 
     private var controls: some View {
-        VStack(spacing: w * 0.052) {
+        VStack(spacing: w * 0.039) {
             Button {
-                session.play(session.latest)
+                session.play(session.resumeNumber ?? session.latest)
             } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(playLabel)
                             .font(.rounded(w * 0.044))
-                        Text("Level \(session.latest)").font(.rounded(w * 0.069, .heavy))
+                        Text("Level \(session.resumeNumber ?? session.latest)").font(.rounded(w * 0.069, .heavy))
                     }
                     Spacer()
                     Image(systemName: "play.fill").font(.rounded(w * 0.059))
                 }
                 .padding(.horizontal, w * 0.06)
-                .frame(width: layout.panel, height: w * 0.24)
+                .frame(width: layout.panel, height: w * 0.216)
             }
             .buttonStyle(BlockButton(color: .orange, radius: w * 0.06, depth: 6))
-            ActionKey(title: "Just Play", icon: "chevron.right", layout: layout,
-                      color: .lilac, leading: "timer", action: session.startTimed)
-            ActionKey(title: "Levels", icon: "chevron.right", layout: layout,
-                      color: .ivory, leading: "square.grid.2x2", action: session.showLevels)
-            Button { session.tutorial() } label: {
-                Label("How to play", systemImage: "graduationcap")
-                    .font(.rounded(max(16, w * 0.047)))
-                    .frame(minHeight: 44)
-            }.buttonStyle(.plain)
+            mode("Daily Puzzle", icon: session.dailyResult == nil ? "calendar" : "checkmark.circle.fill",
+                 detail: session.dailyResult == nil ? "#\(session.today)" : "Done", color: .mint,
+                 action: session.showDaily)
+            mode("SOPA Blitz", icon: "bolt.fill", detail: "Best \(session.bestScore)", color: .lilac,
+                 action: session.startTimed)
+            HStack(spacing: w * 0.04) {
+                Button(action: session.showLevels) {
+                    HStack {
+                        Image(systemName: "square.grid.2x2")
+                        Text("Levels")
+                        Spacer()
+                        Image(systemName: "chevron.right")
+                    }
+                    .font(.rounded(w * 0.053, .heavy))
+                    .padding(.horizontal, w * 0.055)
+                    .frame(width: w * 0.64, height: w * 0.16)
+                }.buttonStyle(BlockButton(radius: w * 0.05))
+                Button { session.tutorial() } label: {
+                    Image(systemName: "questionmark")
+                        .font(.rounded(w * 0.064, .heavy))
+                        .frame(width: w * 0.16, height: w * 0.16)
+                }
+                .buttonStyle(BlockButton(radius: w * 0.05))
+                .accessibilityLabel("How to play")
+            }
         }
         .frame(width: w)
+    }
+
+    private func mode(_ title: String, icon: String, detail: String, color: BlockColor,
+                      action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            HStack(spacing: w * 0.028) {
+                Image(systemName: icon).frame(width: w * 0.06)
+                Text(title)
+                Spacer(minLength: 0)
+                Text(detail).font(.rounded(w * 0.04)).padding(.horizontal, w * 0.023)
+                    .padding(.vertical, w * 0.01).background(Palette.paper.opacity(0.55), in: Capsule())
+            }
+            .font(.rounded(w * 0.053, .heavy))
+            .lineLimit(1).minimumScaleFactor(0.68)
+            .padding(.horizontal, w * 0.05)
+            .frame(width: layout.panel, height: w * 0.173)
+        }
+        .buttonStyle(BlockButton(color: color, radius: w * 0.055))
     }
 }
 

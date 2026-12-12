@@ -15,11 +15,21 @@ struct PlayView: View {
     private var w: CGFloat { layout.width }
     private var tutorial: Bool { round.mode == .tutorial }
     private var timed: Bool { round.mode == .timed }
+    private var daily: Bool { round.mode == .daily }
+    private var lesson: Bool { round.mode == .level && round.number <= 3 && !round.replay && !round.solved }
+    private var title: String {
+        switch round.mode {
+        case .level: "Level mode"
+        case .daily: "Daily Puzzle"
+        case .tutorial: "How to play"
+        case .timed: "SOPA Blitz"
+        }
+    }
     private var guide: Bool { tutorial && round.moves == 0 }
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(layout: layout, title: tutorial ? "How to play" : timed ? "Just Play" : "Level mode",
+            TopBar(layout: layout, title: title,
                    back: goBack) {
                 if tutorial {
                     RoundButton("Main menu", "xmark", layout.key, action: session.home)
@@ -43,23 +53,36 @@ struct PlayView: View {
             }
         }
         .allowsHitTesting(tutorial || !round.solved)
+        .onChange(of: session.seconds) { _, remaining in
+            if timed && (1...5).contains(remaining) { Feedback.shared.countdown(remaining) }
+        }
     }
 
     private func goBack() {
         switch round.mode {
         case .level: session.showLevels()
         case .timed: session.home()
+        case .daily: session.showDaily()
         case .tutorial: session.leaveTutorial()
         }
     }
 
     private var hint: Shift? {
         if guide { return .tutorial }
-        return showHint ? PuzzleHints.next(round.level) : nil
+        return showHint || (lesson && round.moves == 0) ? PuzzleHints.next(round.level) : nil
     }
 
     private var prompt: String? {
         if showHint { return hint?.instruction ?? "Undo a move to get back on track" }
+        if lesson {
+            if round.moves > 0 { return "Use every pipe to join the gates" }
+            switch round.number {
+            case 1: return "Swipe the row left to connect"
+            case 2: return "Swipe this column up"
+            default: return "Slide down. The pipe wraps to the top."
+            }
+        }
+        if timed && round.number == 1 && round.moves == 0 { return "Hit the target to build a combo" }
         if round.flow.incomplete { return "Almost! Use all \(round.flow.total) pipes." }
         return nil
     }
@@ -100,7 +123,8 @@ struct PlayView: View {
             }
         } else {
             HStack(spacing: 0) {
-                stat(timed ? "Score" : "Level", timed ? session.points : round.number)
+                stat(timed ? "Score" : daily ? "Daily" : "Level", timed ? session.points : round.number)
+                    .overlay { if timed { reward(points: true) } }
                 stat("Moves", round.moves)
                 stat(timed ? "Target" : "For 3 stars", round.target)
             }.frame(width: layout.panel)
@@ -126,12 +150,21 @@ struct PlayView: View {
             }
         } else if timed {
             HStack {
-                timer
+                timer.overlay { reward(points: false) }
                 Spacer()
-                Button(action: round.restart) {
-                    Label("Restart", systemImage: "arrow.counterclockwise")
-                        .font(.rounded(w * 0.048))
-                        .frame(width: w * 0.397, height: max(44, w * 0.156))
+                VStack(spacing: w * 0.007) {
+                    Text("×\(session.multiplier)").font(.rounded(w * 0.067, .heavy))
+                        .foregroundStyle(session.multiplier > 1 ? Palette.violet : Palette.ink)
+                        .contentTransition(.numericText())
+                    Text("Combo").font(.rounded(w * 0.032))
+                }
+                .accessibilityLabel("Multiplier \(session.multiplier)")
+                Spacer()
+                Button(action: session.restartTimed) {
+                    VStack(spacing: w * 0.008) {
+                        Image(systemName: "arrow.counterclockwise").font(.rounded(w * 0.052))
+                        Text("Restart").font(.rounded(w * 0.041))
+                    }.frame(width: w * 0.26, height: max(48, w * 0.16))
                 }.buttonStyle(BlockButton(radius: w * 0.058))
             }.frame(width: layout.panel)
         } else {
@@ -141,7 +174,7 @@ struct PlayView: View {
                 }
                 .disabled(!round.canUndo)
                 .opacity(round.canUndo ? 1 : 0.55)
-                tool("Hint", "lightbulb.fill", active: showHint) { showHint.toggle() }
+                if !daily { tool("Hint", "lightbulb.fill", active: showHint) { showHint.toggle() } }
                 tool("Restart", "arrow.counterclockwise", action: round.restart)
             }
         }
@@ -154,9 +187,19 @@ struct PlayView: View {
                 Image(systemName: icon).font(.rounded(w * 0.052))
                 Text(title).font(.rounded(w * 0.041))
             }
-            .frame(width: w * 0.26, height: max(48, w * 0.16))
+            .frame(width: w * (daily ? 0.405 : 0.26), height: max(48, w * 0.16))
         }
         .buttonStyle(BlockButton(color: active ? .lilac : .ivory, radius: w * 0.047))
+    }
+
+    @ViewBuilder private func reward(points: Bool) -> some View {
+        if let result = session.award {
+            let gain = points ? result.score - result.lastScore : result.extraTime
+            if gain > 0 {
+                BlitzAward(text: points ? "+\(gain)" : "+\(gain)s",
+                           width: w, points: points)
+            }
+        }
     }
 
     private var timer: some View {
@@ -167,10 +210,33 @@ struct PlayView: View {
                 .font(.rounded(w * 0.071, .heavy)).monospacedDigit()
                 .foregroundStyle(color)
                 .accessibilityLabel("\(session.seconds) seconds left")
-            ProgressView(value: Double(session.seconds), total: Double(max(1, round.seconds)))
+            ProgressView(value: Double(session.seconds), total: Double(JustPlayServiceImpl.timeLimit))
                 .tint(urgent ? color : Palette.orange)
                 .scaleEffect(x: 1, y: 1.6)
                 .accessibilityHidden(true)
         }.frame(width: w * 0.356)
+    }
+}
+
+
+private struct BlitzAward: View {
+    let text: String
+    let width: CGFloat
+    let points: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var landed = false
+
+    var body: some View {
+        let direction: CGFloat = points ? 1 : -1
+        Text(text)
+            .font(.rounded(width * 0.055, .heavy))
+            .padding(.horizontal, width * 0.038).padding(.vertical, width * 0.012)
+            .background(points ? Palette.gold : Palette.mint, in: Capsule())
+            .offset(y: direction * width * (reduceMotion ? 0.12 : landed ? 0 : 0.30))
+            .opacity(landed ? 0 : 1)
+            .onAppear {
+                withAnimation(.easeIn(duration: 0.50).delay(0.20)) { landed = true }
+            }
+            .allowsHitTesting(false)
     }
 }

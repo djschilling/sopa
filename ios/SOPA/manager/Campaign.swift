@@ -11,7 +11,7 @@ enum Campaign {
 
     static let chapters = [
         Chapter(title: "First steps", symbol: "hand.draw.fill",
-                ids: [1, 2, 3, 15, 8, 4, 13, 32, 9, 5]),
+                ids: [1, 2, 4, 15, 8, 3, 13, 32, 9, 5]),
         Chapter(title: "Around the bend", symbol: "arrow.turn.down.right",
                 ids: [14, 11, 19, 44, 17, 10, 24, 6, 35, 23, 12, 20, 40, 18, 41]),
         Chapter(title: "Wrap around", symbol: "arrow.triangle.2.circlepath",

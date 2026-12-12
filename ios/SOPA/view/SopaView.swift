@@ -15,6 +15,14 @@ struct SopaView: View {
                 .background(Palette.cream.ignoresSafeArea())
         }
         .preferredColorScheme(.light)
+        .task(id: session.today) {
+            let delay = DailyPuzzle.end(of: session.today).timeIntervalSinceNow
+            do { try await Task.sleep(for: .seconds(max(0.1, delay))) } catch { return }
+            session.refreshDay()
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
+            session.refreshDay()
+        }
         .onChange(of: phase) { _, value in session.setActive(value == .active) }
     }
 
@@ -26,7 +34,7 @@ struct SopaView: View {
         case .levels: LevelGrid(session: session, layout: layout)
         case let .play(round): PlayView(session: session, layout: layout, round: round).id(ObjectIdentifier(round))
         case let .completed(round, result): LevelComplete(session: session, layout: layout, round: round, result: result)
-        case let .bonus(result): TimedResult(session: session, layout: layout, result: result, record: nil)
+        case .daily: DailyView(session: session, layout: layout)
         case let .gameOver(result, record): TimedResult(session: session, layout: layout, result: result, record: record)
         }
     }

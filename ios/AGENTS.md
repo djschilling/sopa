@@ -39,12 +39,12 @@ idb ui swipe --udid "$UDID" <x1> <y1> <x2> <y2> # z.B. Reihe/Spalte im Spielfeld
 xcrun simctl io "$UDID" screenshot out.png       # Screenshot zum Vergleich
 ```
 Menü (iPhone 17 Pro, Hochformat, 402 × 874 Punkte): Spielen ≈ (201,510),
-Just Play ≈ (201,615), Levels ≈ (201,715), Tutorial ≈ (201,795),
+Daily Puzzle ≈ (201,615), SOPA Blitz ≈ (201,700), Levels ≈ (160,780), Hilfe ≈ (336,780),
 Einstellungen ≈ (346,96). Dort liegen Credits, Teilen und Feedback-Optionen.
 
 Tutorial und Level 1 lassen sich mit einem Wisch nach links auf der zweiten
 Reihe lösen, z. B. von (240,445) nach (120,445). Der Tutorial-Spielstand ist
-unabhängig vom Levelmodus. Just Play startet mit zehn Sekunden.
+unabhängig vom Levelmodus. SOPA Blitz startet mit zwanzig Sekunden.
 
 ### idb-Setup (falls nicht vorhanden)
 - `brew install facebook/fb/idb-companion`
@@ -57,7 +57,8 @@ unabhängig vom Levelmodus. Just Play startet mit zehn Sekunden.
 - Produktplan: `IOS_PRODUCT_COMPLETION_PLAN.md`
 - Navigation und Runden: `SOPA/manager/GameSession.swift`, `SOPA/view/SopaView.swift`
 - SwiftUI, Spielbrett und Design: `SOPA/view/PuzzleBoard.swift`, `SOPA/view/LevelMode/`, `SOPA/Baukasten.xcassets`
-- JustPlay-Logik: `SOPA/JustPlay/JustPlayService.swift`
+- Tagesraetsel und Zwischenspeicher: `SOPA/manager/PlayRecords.swift`, `SOPA/levels/daily.json`
+- SOPA Blitz: `SOPA/JustPlay/JustPlayService.swift`
 - Level/Unlocking: `SOPA/helper/LevelServiceImp.swift`
 - Level-Content: `SOPA/levels/`, Reihenfolge und Kapitel: `SOPA/manager/Campaign.swift`
 

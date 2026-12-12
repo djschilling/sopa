@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-struct Shift: Equatable {
+struct Shift: Equatable, Codable {
     let horizontal: Bool
     let index: Int
     let step: Int
@@ -13,7 +13,7 @@ struct Shift: Equatable {
 
 @Observable
 final class Round {
-    enum Mode { case level, tutorial, timed }
+    enum Mode { case level, tutorial, timed, daily }
     let mode: Mode
     let original: Level
     private(set) var game: GameService
@@ -24,21 +24,20 @@ final class Round {
     private(set) var revision = 0
     private(set) var changedAt = Date()
     private(set) var flow: FlowPath
-    private var history: [Shift] = []
-    var canUndo: Bool { mode == .level && !solved && !history.isEmpty }
+    private(set) var history: [Shift] = []
+    var didChange: ((Round) -> Void)?
+    var canUndo: Bool { (mode == .level || mode == .daily) && !solved && !history.isEmpty }
     let number: Int
     let replay: Bool
-    let seconds: Int
 
     var level: Level { game.getLevel() }
     var target: Int { level.minimumMovesToSolve ?? 0 }
 
-    init(_ level: Level, mode: Mode, number: Int? = nil, seconds: Int = 0) {
+    init(_ level: Level, mode: Mode, number: Int? = nil) {
         self.number = number ?? level.id ?? 1
         replay = (level.levelInfo?.fewestMoves ?? -1) >= 0
         flow = FlowPath(level)
         self.mode = mode
-        self.seconds = seconds
         original = Level(level: level)
         game = GameServiceImpl(level: level)
     }
@@ -58,12 +57,13 @@ final class Round {
         flow = FlowPath(level)
         changedAt = Date()
         revision += 1
+        didChange?(self)
     }
 
     func canSlide(horizontal: Bool, index: Int) -> Bool {
         let grid = level.tiles
         let range = 1..<(grid.count - 1)
-        guard !solved, range.contains(index + 1) else { return false }
+        guard !solved, index >= 0, index < grid.count - 2 else { return false }
         let line = range.map { horizontal ? grid[$0][index + 1] : grid[index + 1][$0] }
         return line.dropFirst().contains { $0 != line[0] }
     }
@@ -85,7 +85,7 @@ final class Round {
         game.shiftLine(horizontal: shift.horizontal, row: shift.index, steps: shift.step)
         guard moves != level.movesCounter else { return false }
         lastShift = shift
-        if mode == .level { history.append(shift) }
+        if mode == .level || mode == .daily { history.append(shift) }
         solved = game.solvedPuzzle()
         updateBoard()
         return true
@@ -103,7 +103,7 @@ final class GameSession: JustPlaySceneObserver {
         case menu, settings, credits, levels
         case play(Round)
         case completed(Round, LevelResult)
-        case bonus(JustPlayResult)
+        case daily
         case gameOver(JustPlayResult, record: Bool)
     }
 
@@ -111,6 +111,13 @@ final class GameSession: JustPlaySceneObserver {
     private(set) var infos: [LevelInfo]
     private(set) var seconds = 0
     private(set) var points = 0
+    private(set) var bestScore: Int
+    private(set) var award: JustPlayResult?
+    private(set) var multiplier = 1
+    private(set) var dailyResults: [Int: DailyResult]
+    private(set) var today: Int
+    private let records: PlayRecords
+    private let now: () -> Date
     private let levels: LevelService
     private var timed = JustPlayServiceImpl()
     private var clock: TimeBasedGameService?
@@ -120,7 +127,21 @@ final class GameSession: JustPlaySceneObserver {
     var latest: Int { Campaign.nextNumber(in: infos) }
     var solvedCount: Int { infos.filter { $0.fewestMoves >= 0 }.count }
 
-    init(levels: LevelService) {
+    var hasDailyDraft: Bool { records.hasDailyDraft(for: today) }
+    var dailyResult: DailyResult? { dailyResults[today] }
+    var dailyStats: DailyStats { DailyStats(results: dailyResults, today: today) }
+    var resumeNumber: Int? {
+        guard let id = records.resumeID, let index = infos.firstIndex(where: { $0.levelId == id && !$0.locked })
+        else { return nil }
+        return index + 1
+    }
+
+    init(levels: LevelService, records: PlayRecords = PlayRecords(), now: @escaping () -> Date = Date.init) {
+        self.records = records
+        self.now = now
+        today = DailyPuzzle.number(at: now())
+        dailyResults = records.results
+        bestScore = levels.getBestJustPlayScore()?.points ?? 0
         self.levels = levels
         infos = levels.getLevelInfos()
         page = Campaign.page(for: latest)
@@ -149,7 +170,9 @@ final class GameSession: JustPlaySceneObserver {
         guard infos.indices.contains(index), !infos[index].locked,
               let level = levels.getLevelById(id: infos[index].levelId) else { return }
         page = Campaign.page(for: number)
-        screen = .play(Round(level, mode: .level, number: number))
+        let round = Round(level, mode: .level, number: number)
+        records.restore(round)
+        screen = .play(round)
     }
 
     func nextLevel(after round: Round) -> Int? {
@@ -160,24 +183,54 @@ final class GameSession: JustPlaySceneObserver {
         return solvedCount == infos.count ? nil : latest
     }
 
-    func startTimed() {
-        timed = JustPlayServiceImpl()
-        points = 0
-        nextTimed()
+    func refreshDay() {
+        let day = DailyPuzzle.number(at: now())
+        guard day != today else { return }
+        today = day
+        if case .play(let round) = screen, round.mode == .daily { screen = .daily }
     }
 
-    func nextTimed() {
+    func showDaily() {
+        refreshDay()
+        screen = .daily
+    }
+
+    func playDaily() {
+        refreshDay()
+        guard dailyResult == nil else { screen = .daily; return }
+        let round = Round(DailyPuzzle.level(for: today), mode: .daily, number: today)
+        records.restore(round)
+        screen = .play(round)
+    }
+
+    func startTimed() {
         stopClock()
-        let next = timed.getNextLevel()
-        seconds = next.leftTime
+        timed = JustPlayServiceImpl()
+        points = 0
+        multiplier = 1
+        seconds = JustPlayServiceImpl.startTime
+        nextTimed()
         let timer = TimeBasedGameServiceImpl(remainingTime: seconds)
         clock = timer
         timer.attach(observer: self)
-        screen = .play(Round(next.level, mode: .timed, seconds: seconds))
         timer.start()
     }
 
+    private func nextTimed() {
+        award = nil
+        let next = timed.getNextLevel()
+        screen = .play(Round(next.level, mode: .timed))
+    }
+
+    func restartTimed() {
+        guard case .play(let round) = screen, round.mode == .timed, !round.solved else { return }
+        timed.breakCombo()
+        multiplier = 1
+        round.restart()
+    }
+
     func setActive(_ active: Bool) {
+        if active { refreshDay() }
         guard let clock else { return }
         if active && !clock.isRunning() { clock.start() }
         if !active { clock.stop() }
@@ -190,23 +243,28 @@ final class GameSession: JustPlaySceneObserver {
     }
 
     func updateJustPlayScene(remainingTime: Int) {
-        guard case let .play(round) = screen, round.mode == .timed, !round.solved else { return }
+        guard case let .play(round) = screen, round.mode == .timed else { return }
         seconds = remainingTime
         guard remainingTime == 0 else { return }
         stopClock()
         let result = timed.calculateResult(justPlayLevelResult: JustPlayLevelResult(
             leftTime: -1, moves: round.moves, minLevelMoves: round.target))
-        let previous = levels.getBestJustPlayScore()
-        let record = result.score > (previous?.points ?? 0)
-        levels.submitJustPlayScore(score: JustPlayScore(points: result.score, solvedLevels: result.levelCount))
+        let record = result.score > bestScore
+        bestScore = max(bestScore, result.score)
+        levels.submitJustPlayScore(score: JustPlayScore(points: result.score, solvedLevels: result.levelCount - 1))
         screen = .gameOver(result, record: record)
     }
 
     func move(_ shift: Shift) {
+        refreshDay()
         guard case let .play(round) = screen, round.move(shift), round.solved else { return }
         switch round.mode {
         case .tutorial:
             return
+        case .daily:
+            dailyResults[today] = DailyResult(moves: round.moves, target: round.target)
+            records.results = dailyResults
+            finish(round, with: .daily)
         case .level:
             let result = levels.calculateLevelResult(level: round.level)
             result.time = Date().timeIntervalSince(round.startedAt)
@@ -218,11 +276,17 @@ final class GameSession: JustPlaySceneObserver {
             }
             finish(round, with: .completed(round, result))
         case .timed:
-            stopClock()
             let result = timed.calculateResult(justPlayLevelResult: JustPlayLevelResult(
                 leftTime: seconds, moves: round.moves, minLevelMoves: round.target))
             points = result.score
-            finish(round, with: .bonus(result))
+            award = result
+            multiplier = result.multiplier
+            clock?.addTime(result.extraTime)
+            // Keep the same countdown, including its fractional second, across boards.
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.78) { [weak self] in
+                guard let self, case .play(let current) = self.screen, current === round else { return }
+                self.nextTimed()
+            }
         }
     }
 

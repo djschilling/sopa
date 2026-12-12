@@ -15,7 +15,7 @@ final class LevelServiceImplUnlockingTest: XCTestCase {
     func testNextNumberFollowsCompletedPrefix() {
         let availableIds = Campaign.ids
         let levelInfos = availableIds.map {
-            LevelInfo(levelId: $0, locked: false, fewestMoves: ($0 <= 3 ? 10 : -1), stars: 0, time: .nan)
+            LevelInfo(levelId: $0, locked: false, fewestMoves: (availableIds.prefix(3).contains($0) ? 10 : -1), stars: 0, time: .nan)
         }
         let nextNumber = Campaign.nextNumber(in: Campaign.ordered(levelInfos))
 

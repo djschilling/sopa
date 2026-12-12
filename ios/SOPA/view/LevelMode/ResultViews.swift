@@ -63,20 +63,13 @@ struct TimedResult: View {
     let session: GameSession
     let layout: LayoutSize
     let result: JustPlayResult
-    // nil denotes the intermediate result between rounds.
-    let record: Bool?
+    let record: Bool
     private var w: CGFloat { layout.width }
-    private var title: String {
-        switch record {
-        case .none: "Level \(result.levelCount) complete"
-        case true: "New high score"
-        default: "Game over"
-        }
-    }
+    private var title: String { record ? "New high score" : "Game over" }
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(layout: layout, title: "Just Play", back: session.home) { SoundKey(layout: layout) }
+            TopBar(layout: layout, title: "SOPA Blitz", back: session.home) { SoundKey(layout: layout) }
             if layout.wide {
                 HStack(spacing: 0) {
                     score.frame(width: w)
@@ -96,12 +89,12 @@ struct TimedResult: View {
 
     private var score: some View {
         VStack(spacing: w * 0.015) {
-            Image(systemName: record == nil ? "star.fill" : record == true ? "trophy.fill" : "timer")
+            Image(systemName: record ? "trophy.fill" : "timer")
                 .font(.rounded(w * 0.204))
                 .foregroundStyle(record == false ? Palette.secondary : Palette.gold)
                 .shadow(color: Palette.sand, radius: 0, y: w * 0.012)
                 .background {
-                    if record == true { Confetti(width: w) }
+                    if record { Confetti(width: w) }
                 }
                 .padding(.bottom, w * 0.042)
                 .accessibilityHidden(true)
@@ -113,41 +106,28 @@ struct TimedResult: View {
         }.frame(width: w * 0.92)
     }
 
-    @ViewBuilder private var stats: some View {
-        if record == nil {
-            HStack(spacing: 0) {
-                bonus("Score", "+\(result.score - result.lastScore)")
-                bonus("Time left", "\(result.leftTime)s")
-                bonus("Bonus", "+\(result.extraTime)s")
-            }
-            .frame(width: layout.panel, height: w * 0.23)
-            .background(Block(color: .ivory, radius: w * 0.06, depth: 4))
-        } else {
-            Text("Level \(result.levelCount) reached")
-                .foregroundStyle(Palette.secondary)
-                .font(.rounded(w * 0.05, .semibold))
+    private var stats: some View {
+        HStack(spacing: 0) {
+            statistic("Solved", result.levelCount - 1)
+            statistic("Best score", session.bestScore)
         }
+        .frame(width: layout.panel, height: w * 0.23)
+        .background(Block(color: .ivory, radius: w * 0.06, depth: 4))
     }
 
-    private func bonus(_ key: String, _ value: String) -> some View {
+    private func statistic(_ key: String, _ value: Int) -> some View {
         VStack {
             Text(key).font(.rounded(w * 0.042)).foregroundStyle(Palette.secondary)
-            Text(value).font(.rounded(w * 0.063, .heavy))
+            Text(String(value)).font(.rounded(w * 0.063, .heavy))
         }.frame(maxWidth: .infinity)
     }
 
     private var actions: some View {
         VStack(spacing: w * 0.04) {
-            if record == nil {
-                ActionKey(title: "Level \(result.levelCount + 1)", icon: "arrow.right", layout: layout,
-                          action: session.nextTimed)
-                Button("Main menu", action: session.home).frame(minHeight: 44)
-            } else {
-                ActionKey(title: "Play again", icon: "arrow.counterclockwise", layout: layout,
-                          action: session.startTimed)
-                ShareLink(item: "I reached level \(result.levelCount) with \(result.score) points in SOPA!") {
-                    Label("Share score", systemImage: "square.and.arrow.up").frame(minHeight: 44)
-                }
+            ActionKey(title: "Play again", icon: "arrow.counterclockwise", layout: layout,
+                      action: session.startTimed)
+            ShareLink(item: "I solved \(result.levelCount - 1) puzzles and scored \(result.score) points in SOPA Blitz!") {
+                Label("Share score", systemImage: "square.and.arrow.up").frame(minHeight: 44)
             }
         }.buttonStyle(.plain)
     }

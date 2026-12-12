@@ -4,9 +4,19 @@ import XCTest
 
 final class JustPlayHighscorePersistenceTest: XCTestCase {
     private var sut: LevelServiceImpl!
+    private let suite = "SOPA.tests." + UUID().uuidString
+    private var defaults: UserDefaults!
+    private var records: PlayRecords!
+
+    override func tearDown() {
+        defaults.removePersistentDomain(forName: suite)
+        super.tearDown()
+    }
 
     override func setUp() {
         super.setUp()
+        defaults = UserDefaults(suiteName: suite)
+        records = PlayRecords(defaults: defaults)
         let appDelegate = AppDelegate()
         // Keep the synthetic score out of the simulator's real game database.
         let container = NSPersistentContainer(name: "SOPA")
@@ -47,7 +57,7 @@ extension JustPlayHighscorePersistenceTest {
         }
         sut.updateLevelInfos()
         sut.updateLevelInfos()
-        let session = GameSession(levels: sut)
+        let session = GameSession(levels: sut, records: records)
         XCTAssertEqual(session.infos.count, 100)
         XCTAssertEqual(session.solvedCount, 5)
         XCTAssertEqual(session.latest, 4)
@@ -79,7 +89,7 @@ extension JustPlayHighscorePersistenceTest {
 
     func testFreshCampaignProgressFromStartToFinish() throws {
         sut.updateLevelInfos()
-        let session = GameSession(levels: sut)
+        let session = GameSession(levels: sut, records: records)
         for number in 1...100 {
             XCTAssertEqual(session.latest, number)
             session.play(number)
@@ -92,5 +102,120 @@ extension JustPlayHighscorePersistenceTest {
         }
         sut.updateLevelInfos()
         XCTAssertEqual(sut.getLevelInfos().reduce(0) { $0 + $1.stars }, 300)
+    }
+}
+
+extension JustPlayHighscorePersistenceTest {
+    func testResumeRebuildsMovesUndoAndFlowWithoutUnlockingAnything() throws {
+        sut.updateLevelInfos()
+        let game = GameSession(levels: sut, records: records)
+        game.play(1)
+        game.move(Shift.tutorial.inverse)
+        guard case .play(let playing) = game.screen else { return XCTFail("Missing level") }
+        let relaunched = GameSession(levels: sut, records: PlayRecords(defaults: defaults))
+        relaunched.play(try XCTUnwrap(relaunched.resumeNumber))
+        guard case .play(let resumed) = relaunched.screen else { return XCTFail("Missing save") }
+        XCTAssertEqual(resumed.level.tiles, playing.level.tiles)
+        XCTAssertEqual(resumed.flow.pipes.count, playing.flow.pipes.count)
+        XCTAssertEqual(resumed.moves, 1)
+        XCTAssertTrue(resumed.undo())
+        XCTAssertNil(relaunched.resumeNumber)
+        relaunched.move(Shift.tutorial.inverse)
+        resumed.restart()
+        XCTAssertNil(relaunched.resumeNumber)
+        XCTAssertEqual(relaunched.solvedCount, 0)
+        relaunched.move(.tutorial)
+        XCTAssertEqual(relaunched.solvedCount, 1)
+        XCTAssertNil(relaunched.resumeNumber)
+    }
+
+    func testDailyRestoresOnceAndKeepsCampaignProgressIndependent() throws {
+        sut.updateLevelInfos()
+        let date = DailyPuzzle.end(of: 1).addingTimeInterval(-60)
+        let game = GameSession(levels: sut, records: records, now: { date })
+        game.play(1)
+        game.move(Shift.tutorial.inverse)
+        game.home()
+        game.playDaily()
+        game.move(Shift(horizontal: false, index: 0, step: 1))
+        game.showDaily()
+        XCTAssertTrue(game.hasDailyDraft)
+        let relaunched = GameSession(levels: sut, records: PlayRecords(defaults: defaults), now: { date })
+        relaunched.playDaily()
+        guard case .play(let round) = relaunched.screen else { return XCTFail("Missing daily") }
+        XCTAssertEqual(round.moves, 1)
+        for (index, step) in [(1, -1), (2, -1), (3, 1)] {
+            relaunched.move(Shift(horizontal: false, index: index, step: step))
+        }
+        let result = try XCTUnwrap(relaunched.dailyResult)
+        XCTAssertEqual(result, DailyResult(moves: 4, target: 4))
+        XCTAssertEqual(result.stars, 3)
+        XCTAssertEqual(relaunched.dailyStats.streak, 1)
+        XCTAssertEqual(records.results[1], result)
+        XCTAssertEqual(relaunched.solvedCount, 0)
+        XCTAssertEqual(relaunched.resumeNumber, 1)
+        XCTAssertFalse(relaunched.hasDailyDraft)
+        relaunched.playDaily()
+        guard case .daily = relaunched.screen else { return XCTFail("Duplicate attempt") }
+        XCTAssertEqual(relaunched.dailyResults.count, 1)
+        XCTAssertEqual(result.share(day: 1, streak: 1), "🧩 SOPA Daily #1\n⭐⭐⭐\n4 moves · Target 4\n🔥 1 day")
+    }
+
+    func testUTCRolloverExpiresAnUnfinishedDailyWithoutCreditingTomorrow() {
+        var date = DailyPuzzle.end(of: 1).addingTimeInterval(-1)
+        let game = GameSession(levels: sut, records: records, now: { date })
+        game.playDaily()
+        game.move(Shift(horizontal: false, index: 0, step: 1))
+        XCTAssertTrue(game.hasDailyDraft)
+        date = date.addingTimeInterval(1)
+        game.setActive(true)
+        XCTAssertEqual(game.today, 2)
+        guard case .daily = game.screen else { return XCTFail("Yesterday still playable") }
+        XCTAssertNil(game.dailyResult)
+        XCTAssertFalse(game.hasDailyDraft)
+        game.playDaily()
+        guard case .play(let round) = game.screen else { return XCTFail("Missing new daily") }
+        XCTAssertEqual(round.moves, 0)
+        XCTAssertEqual(round.number, 2)
+    }
+
+    func testBlitzAutoAdvancesWithoutConfirmationAndEndsOnTimeout() {
+        let session = GameSession(levels: sut, records: records)
+        session.startTimed()
+        XCTAssertEqual(session.seconds, 20)
+        // Freeze ticks while exercising the automatic transition.
+        session.setActive(false)
+        guard case .play(let round) = session.screen else { return XCTFail("Missing Blitz") }
+        let shifts = (0..<3).flatMap { line in
+            [true, false].flatMap { horizontal in
+                [-1, 1].map { Shift(horizontal: horizontal, index: line, step: $0) }
+            }
+        }
+        search: for first in shifts {
+            for second in shifts {
+                let copy = Round(Level(level: round.level), mode: .timed)
+                if copy.move(first), copy.move(second), copy.solved {
+                    session.move(first)
+                    session.move(second)
+                    break search
+                }
+            }
+        }
+        XCTAssertTrue(round.solved)
+        XCTAssertEqual(session.seconds, 25)
+        XCTAssertEqual(session.points, 5)
+        let advanced = expectation(description: "Next board appears automatically")
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
+            if case .play(let next) = session.screen, next.number == 2, next.moves == 0 {
+                advanced.fulfill()
+            }
+        }
+        wait(for: [advanced], timeout: 2)
+        session.updateJustPlayScene(remainingTime: 0)
+        guard case .gameOver(_, let record) = session.screen else { return XCTFail("Expected game over") }
+        XCTAssertTrue(record)
+        XCTAssertEqual(session.bestScore, 5)
+        XCTAssertEqual(sut.getBestJustPlayScore()?.solvedLevels, 1)
+        XCTAssertEqual(GameSession(levels: sut, records: records).bestScore, 5)
     }
 }

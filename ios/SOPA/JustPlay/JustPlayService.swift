@@ -6,6 +6,7 @@ protocol JustPlaySceneObserver: AnyObject {
 
 protocol TimeBasedGameService {
     func getRemainingTime() -> Int
+    func addTime(_ seconds: Int)
     func start()
     func stop()
     func isRunning() -> Bool
@@ -38,13 +39,18 @@ class TimeBasedGameServiceImpl: TimeBasedGameService {
         return timer != nil
     }
 
+    func addTime(_ seconds: Int) {
+        remainingTime += seconds
+        notifyObservers()
+    }
+
     func start() {
         guard timer == nil, remainingTime > 0 else {
             notifyObservers()
             return
         }
 
-        timer = Timer.scheduledTimer(withTimeInterval: 1.0, repeats: true) { [weak self] currentTimer in
+        let countdown = Timer(timeInterval: 1.0, repeats: true) { [weak self] currentTimer in
             guard let strongSelf = self else {
                 currentTimer.invalidate()
                 return
@@ -57,6 +63,8 @@ class TimeBasedGameServiceImpl: TimeBasedGameService {
             }
             strongSelf.notifyObservers()
         }
+        timer = countdown
+        RunLoop.main.add(countdown, forMode: .common)
     }
 
     func stop() {
@@ -81,7 +89,6 @@ class TimeBasedGameServiceImpl: TimeBasedGameService {
 }
 
 struct JustPlayLevel {
-    let leftTime: Int
     let level: Level
 }
 
@@ -97,6 +104,7 @@ struct JustPlayResult {
     let extraTime: Int
     let lastScore: Int
     let score: Int
+    let multiplier: Int
 }
 
 private struct LevelSetting {
@@ -116,8 +124,12 @@ protocol JustPlayService {
 class JustPlayServiceImpl: JustPlayService {
     private var levelCount: Int = 1
     private let levelCreator: LevelCreator = LevelCreator()
-    private var leftTime: Int = 10
-    private var lastScore: Int = 0
+    static let startTime = 20
+    static let timeLimit = 35
+    private var perfectRun = 0
+    private var lastScore = 0
+
+    func breakCombo() { perfectRun = 0 }
 
     private let difficultyGameSize = [5, 5, 5, 5, 5, 6, 6, 6, 6]
     private let difficultyMoves = [2, 2, 2, 3, 3, 3, 3, 3, 3]
@@ -129,11 +141,18 @@ class JustPlayServiceImpl: JustPlayService {
     func calculateResult(justPlayLevelResult: JustPlayLevelResult) -> JustPlayResult {
         let levelSetting = getCurrentLevelSetting()
 
-        leftTime = calculateLeftTime(leftTime: justPlayLevelResult.leftTime, extraTime: levelSetting.extraTime)
-        let extraTime = calculateExtraTime(leftTime: justPlayLevelResult.leftTime, extraTime: levelSetting.extraTime)
-
-        let currentScore = calculateNewScore(justPlayLevelResult: justPlayLevelResult, levelSetting: levelSetting)
-        let justPlayResult = JustPlayResult(levelCount: levelCount, leftTime: justPlayLevelResult.leftTime, extraTime: extraTime, lastScore: lastScore, score: currentScore)
+        let won = justPlayLevelResult.leftTime >= 0
+        let perfect = won && justPlayLevelResult.moves == justPlayLevelResult.minLevelMoves
+        perfectRun = perfect ? min(5, perfectRun + 1) : 0
+        let multiplier = max(1, perfectRun)
+        let available = max(0, Self.timeLimit - justPlayLevelResult.leftTime)
+        let extraTime = won ? min(available, levelSetting.extraTime) : 0
+        let efficiency = min(1, Double(justPlayLevelResult.minLevelMoves) / Double(max(1, justPlayLevelResult.moves)))
+        let award = won ? max(1, Int(Double(levelSetting.maxScore) * efficiency)) * multiplier : 0
+        let currentScore = lastScore + award
+        let justPlayResult = JustPlayResult(levelCount: levelCount, leftTime: justPlayLevelResult.leftTime,
+                                            extraTime: extraTime, lastScore: lastScore,
+                                            score: currentScore, multiplier: multiplier)
 
         lastScore = currentScore
         levelCount += 1
@@ -145,7 +164,7 @@ class JustPlayServiceImpl: JustPlayService {
         let currentLevelSetting = getCurrentLevelSetting()
         let level = levelCreator.generateLevel(size: currentLevelSetting.size, moves: currentLevelSetting.moves, minTubes: currentLevelSetting.minTubes, maxTubes: currentLevelSetting.maxTubes)
         level.id = levelCount
-        return JustPlayLevel(leftTime: leftTime, level: level)
+        return JustPlayLevel(level: level)
     }
 
     private func getCurrentLevelSetting() -> LevelSetting {
@@ -179,29 +198,5 @@ class JustPlayServiceImpl: JustPlayService {
             minTubes: difficultyTubesMin[difficulty],
             maxTubes: difficultyTubesMax[difficulty]
         )
-    }
-
-    private func calculateLeftTime(leftTime: Int, extraTime: Int) -> Int {
-        let calculatedTime = extraTime + leftTime
-        return min(35, calculatedTime)
-    }
-
-    private func calculateExtraTime(leftTime: Int, extraTime: Int) -> Int {
-        let calculatedLeftTime = calculateLeftTime(leftTime: leftTime, extraTime: extraTime)
-        if calculatedLeftTime == 35 {
-            return 35 - leftTime
-        }
-        return extraTime
-    }
-
-    private func calculateNewScore(justPlayLevelResult: JustPlayLevelResult, levelSetting: LevelSetting) -> Int {
-        if justPlayLevelResult.leftTime == -1 {
-            return lastScore
-        }
-
-        let movesToMinMovesRatio = Double(justPlayLevelResult.minLevelMoves) / Double(max(1, justPlayLevelResult.moves))
-        let additionalScore = Double(levelSetting.maxScore) * movesToMinMovesRatio
-
-        return lastScore + Int(additionalScore)
     }
 }
