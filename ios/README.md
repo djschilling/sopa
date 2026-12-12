@@ -25,7 +25,11 @@ counting as a move.
 
 The 100 puzzles are grouped into six chapters. Each puzzle awards up to three
 stars. Undo reverses a move and restores its cost. Hint shows a next move on an
-optimal path or suggests undoing a detour. Restart clears the move history.
+optimal path or suggests undoing a detour. The first manual hint caps this
+attempt at two stars, the second at one. Viewing a hint for the same board
+position again is free. Automatic lessons and Undo are free. The move rating
+still applies when it is lower than the cap. Best stars and fewest moves are
+saved independently.
 
 The order in `SOPA/manager/Campaign.swift` determines the displayed numbers.
 File IDs are permanent keys for results. Existing solved boards stay playable
@@ -39,8 +43,10 @@ with the generated hints and checks completion, water flow and star awards.
 
 The first three puzzles teach sliding a row, sliding a column and wrapping a
 pipe across the board edge. Completed levels hide these prompts on replay.
-Local drafts store the sequence of moves per puzzle ID so Undo survives relaunch.
-Restarting or finishing clears the corresponding draft.
+Local drafts store moves and hinted positions per puzzle ID, even if a hint
+was used before the first move. Undo and hint limits survive relaunch.
+Restarting or finishing clears the draft and the next attempt starts with all
+three stars available.
 
 ### SOPA Blitz ###
 

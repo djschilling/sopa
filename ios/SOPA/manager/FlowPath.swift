@@ -61,11 +61,14 @@ enum PuzzleHints {
         return table
     }()
 
+    static func position(_ level: Level) -> String {
+        let indices = 1..<(level.tiles.count - 1)
+        return String(indices.flatMap { y in indices.map { x in level.tiles[x][y].shortcut } })
+    }
+
     static func next(_ level: Level) -> Shift? {
         guard let id = level.id, let lookup = moves[String(id)] else { return nil }
-        let indices = 1..<(level.tiles.count - 1)
-        let key = String(indices.flatMap { y in indices.map { x in level.tiles[x][y].shortcut } })
-        guard let code = lookup[key], let line = code.first?.wholeNumberValue,
+        guard let code = lookup[position(level)], let line = code.first?.wholeNumberValue,
               let arrow = code.last else { return nil }
         return Shift(horizontal: arrow == "L" || arrow == "R", index: line - 1,
                      step: arrow == "L" || arrow == "U" ? -1 : 1)

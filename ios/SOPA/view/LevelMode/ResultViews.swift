@@ -38,8 +38,12 @@ struct LevelComplete: View {
                 .lineLimit(1).minimumScaleFactor(0.8)
                 .font(.rounded(w * (next == nil ? 0.09 : 0.115), .heavy))
             let format = result.moveCount == 1 ? "%d move · Target %d" : "%d moves · Target %d"
-            Text(localized(format, result.moveCount, round.target))
+            let score = localized(format, result.moveCount, round.target)
+            let hints = round.hintedPositions.count
+            let detail = localized(hints == 1 ? "%d hint" : "%d hints", hints)
+            Text(hints == 0 ? score : "\(score) · \(detail)")
                 .font(.rounded(w * 0.048, .semibold)).foregroundStyle(palette.secondary)
+                .lineLimit(1).minimumScaleFactor(0.8)
             UnlockNotice(messages: session.unlocks, width: w)
         }
     }

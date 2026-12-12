@@ -10,6 +10,7 @@ extension Shift {
 struct PlayView: View {
     @Environment(\.sopaColors) private var palette
     @State private var showHint = false
+    @State private var confirmHint = false
     let session: GameSession
     let layout: LayoutSize
     let round: Round
@@ -54,6 +55,12 @@ struct PlayView: View {
             }
         }
         .allowsHitTesting(tutorial || !round.solved)
+        .alert("Use a hint?", isPresented: $confirmHint) {
+            Button("Cancel", role: .cancel) {}
+            Button("Show hint", action: revealHint)
+        } message: {
+            Text("You can earn up to 2 stars with one hint and 1 star with two or more. Restart the level to try for 3 stars again.")
+        }
         .onChange(of: session.seconds) { _, remaining in
             if timed && (1...5).contains(remaining) { Feedback.shared.countdown(remaining) }
         }
@@ -66,6 +73,17 @@ struct PlayView: View {
         case .daily: session.showDaily()
         case .tutorial: session.leaveTutorial()
         }
+    }
+
+    private func toggleHint() {
+        if showHint { showHint = false }
+        else if round.hintedPositions.isEmpty { confirmHint = true }
+        else { revealHint() }
+    }
+
+    private func revealHint() {
+        round.useHint()
+        showHint = true
     }
 
     private var hint: Shift? {
@@ -126,11 +144,17 @@ struct PlayView: View {
                     .font(.rounded(w * 0.046, .semibold))
             }
         } else {
-            HStack(spacing: 0) {
-                stat(timed ? "Score" : daily ? "Daily" : "Level", timed ? session.points : round.number)
-                    .overlay { if timed { reward(points: true) } }
-                stat("Moves", round.moves)
-                stat(timed ? "Target" : "For 3 stars", round.target)
+            VStack(spacing: w * 0.026) {
+                if round.mode == .level {
+                    Stars(count: round.starLimit, size: w * 0.061, inactive: palette.secondary.opacity(0.36))
+                        .accessibilityLabel(localized("Up to %d of 3 stars", round.starLimit))
+                }
+                HStack(spacing: 0) {
+                    stat(timed ? "Score" : daily ? "Daily" : "Level", timed ? session.points : round.number)
+                        .overlay { if timed { reward(points: true) } }
+                    stat("Moves", round.moves)
+                    stat(timed || round.starLimit < 3 ? "Target" : "For 3 stars", round.target)
+                }
             }.frame(width: layout.panel)
         }
     }
@@ -178,7 +202,7 @@ struct PlayView: View {
                 }
                 .disabled(!round.canUndo)
                 .opacity(round.canUndo ? 1 : 0.55)
-                if !daily { tool("Hint", "lightbulb.fill", active: showHint) { showHint.toggle() } }
+                if !daily { tool("Hint", "lightbulb.fill", active: showHint, action: toggleHint) }
                 tool("Restart", "arrow.counterclockwise", action: round.restart)
             }
         }

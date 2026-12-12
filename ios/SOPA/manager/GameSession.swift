@@ -25,6 +25,8 @@ final class Round {
     private(set) var changedAt = Date()
     private(set) var flow: FlowPath
     private(set) var history: [Shift] = []
+    private(set) var hintedPositions: Set<String> = []
+    var starLimit: Int { max(1, 3 - hintedPositions.count) }
     var didChange: ((Round) -> Void)?
     var canUndo: Bool { (mode == .level || mode == .daily) && !solved && !history.isEmpty }
     let number: Int
@@ -42,6 +44,17 @@ final class Round {
         game = GameServiceImpl(level: level)
     }
 
+    // Only explicit requests count. Undo and reopening a hint keep the same limit.
+    func useHint() {
+        guard mode == .level, !solved,
+              hintedPositions.insert(PuzzleHints.position(level)).inserted else { return }
+        didChange?(self)
+    }
+
+    func restoreHints(_ positions: Set<String>) {
+        if mode == .level { hintedPositions = positions }
+    }
+
     func restart() {
         game = GameServiceImpl(level: Level(level: original))
         startedAt = Date()
@@ -49,6 +62,7 @@ final class Round {
         solved = false
         lastShift = nil
         history.removeAll()
+        hintedPositions.removeAll()
         updateBoard()
     }
 
@@ -276,7 +290,7 @@ final class GameSession: JustPlaySceneObserver {
             finish(round, with: .daily)
         case .level:
             let before = rewards
-            let result = levels.calculateLevelResult(level: round.level)
+            let result = levels.calculateLevelResult(level: round.level, starLimit: round.starLimit)
             result.time = Date().timeIntervalSince(round.startedAt)
             _ = levels.persistLevelResult(levelResult: result)
             infos = levels.getLevelInfos()

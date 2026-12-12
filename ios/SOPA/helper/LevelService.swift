@@ -19,7 +19,7 @@ protocol LevelService {
     
     func updateLevelInfos();
     
-    func calculateLevelResult(level: Level) -> LevelResult;
+    func calculateLevelResult(level: Level, starLimit: Int) -> LevelResult
     
     func persistLevelResult(levelResult: LevelResult ) -> LevelInfo;
     

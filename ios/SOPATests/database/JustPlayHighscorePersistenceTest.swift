@@ -227,3 +227,83 @@ extension JustPlayHighscorePersistenceTest {
         XCTAssertEqual(GameSession(levels: sut, records: records).bestScore, 5)
     }
 }
+
+extension JustPlayHighscorePersistenceTest {
+    func testHintCapsStarsAndUnassistedReplayImprovesSameMoveCount() throws {
+        sut.updateLevelInfos()
+        let game = GameSession(levels: sut, records: records)
+        for (assisted, best) in [(true, 2), (false, 3), (true, 3)] {
+            game.play(1)
+            guard case .play(let round) = game.screen else { return XCTFail("Missing level") }
+            XCTAssertEqual(round.starLimit, 3)
+            if assisted { round.useHint() }
+            game.move(.tutorial)
+            XCTAssertTrue(round.solved)
+            XCTAssertEqual(game.infos[0].fewestMoves, 1)
+            XCTAssertEqual(game.rewards.stars, best)
+            XCTAssertFalse(game.infos[1].locked)
+            XCTAssertNil(game.resumeNumber)
+        }
+    }
+
+    func testHintBeforeFirstMoveSurvivesRelaunchAndUndoUntilRestart() throws {
+        sut.updateLevelInfos()
+        let game = GameSession(levels: sut, records: records)
+        game.play(1)
+        guard case .play(let round) = game.screen else { return XCTFail("Missing level") }
+        round.useHint()
+        XCTAssertEqual(game.resumeNumber, 1)
+        let resumed = GameSession(levels: sut, records: PlayRecords(defaults: defaults))
+        resumed.play(try XCTUnwrap(resumed.resumeNumber))
+        guard case .play(let restored) = resumed.screen else { return XCTFail("Missing draft") }
+        XCTAssertEqual(restored.starLimit, 2)
+        restored.useHint()
+        XCTAssertEqual(restored.starLimit, 2)
+        resumed.move(Shift.tutorial.inverse)
+        XCTAssertTrue(restored.undo())
+        XCTAssertEqual(restored.starLimit, 2)
+        XCTAssertEqual(resumed.resumeNumber, 1)
+        restored.restart()
+        XCTAssertEqual(restored.starLimit, 3)
+        XCTAssertNil(resumed.resumeNumber)
+        resumed.move(.tutorial)
+        XCTAssertEqual(resumed.rewards.stars, 3)
+    }
+
+    func testTwoDistinctHintsLimitOptimalSolutionToOneStar() throws {
+        sut.updateLevelInfos()
+        sut.unlockLevel(levelId: Campaign.ids[3])
+        let game = GameSession(levels: sut, records: records)
+        game.play(4)
+        guard case .play(let round) = game.screen else { return XCTFail("Missing level") }
+        round.useHint()
+        game.move(try XCTUnwrap(PuzzleHints.next(round.level)))
+        round.useHint()
+        XCTAssertEqual(round.starLimit, 1)
+        XCTAssertTrue(round.undo())
+        round.useHint()
+        XCTAssertEqual(round.hintedPositions.count, 2)
+        game.play(4)
+        guard case .play(let resumed) = game.screen else { return XCTFail("Missing draft") }
+        XCTAssertEqual(resumed.starLimit, 1)
+        for _ in 0..<resumed.target { game.move(try XCTUnwrap(PuzzleHints.next(resumed.level))) }
+        XCTAssertTrue(resumed.solved)
+        XCTAssertEqual(game.infos[3].stars, 1)
+        XCTAssertEqual(game.infos[3].fewestMoves, resumed.target)
+    }
+
+    func testHintLimitCannotImproveMoveRatingOrLowerSavedStars() throws {
+        sut.updateLevelInfos()
+        let level = try XCTUnwrap(sut.getLevelById(id: 15))
+        level.movesCounter = 4
+        XCTAssertEqual(sut.calculateLevelResult(level: level, starLimit: 2).stars, 1)
+        level.movesCounter = 3
+        let unassisted = sut.calculateLevelResult(level: level, starLimit: 3)
+        XCTAssertEqual(sut.persistLevelResult(levelResult: unassisted).stars, 2)
+        level.movesCounter = 2
+        let assisted = sut.calculateLevelResult(level: level, starLimit: 1)
+        let best = sut.persistLevelResult(levelResult: assisted)
+        XCTAssertEqual(best.fewestMoves, 2)
+        XCTAssertEqual(best.stars, 2)
+    }
+}

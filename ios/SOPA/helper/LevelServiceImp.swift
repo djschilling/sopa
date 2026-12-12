@@ -74,7 +74,7 @@ class LevelServiceImpl: LevelService {
         }
     }
 
-    func calculateLevelResult(level: Level) -> LevelResult {
+    func calculateLevelResult(level: Level, starLimit: Int) -> LevelResult {
         guard let minimumMoves = level.minimumMovesToSolve else {
             logger.error("Missing minimum moves for level \(level.id ?? -1)")
             return LevelResult(levelId: level.id ?? 0, moveCount: level.movesCounter, stars: 0, time: Double.nan)
@@ -84,7 +84,7 @@ class LevelServiceImpl: LevelService {
             return LevelResult(levelId: 0, moveCount: level.movesCounter, stars: 0, time: Double.nan)
         }
         let stars = starCalculator.getStars(neededMoves: level.movesCounter, minimumMoves: minimumMoves)
-        return LevelResult(levelId: levelId, moveCount: level.movesCounter, stars: stars, time: Double.nan)
+        return LevelResult(levelId: levelId, moveCount: level.movesCounter, stars: min(stars, starLimit), time: Double.nan)
     }
     
     func persistLevelResult(levelResult: LevelResult) -> LevelInfo {
@@ -96,8 +96,9 @@ class LevelServiceImpl: LevelService {
 
         if levelInfo.fewestMoves == -1 || levelInfo.fewestMoves > levelResult.moveCount {
             levelInfo.fewestMoves = levelResult.moveCount
-            levelInfo.stars = levelResult.stars
         }
+        // A replay without hints can earn more stars in the same number of moves.
+        levelInfo.stars = max(levelInfo.stars, levelResult.stars)
         levelInfo.time = levelResult.time
 
         return levelInfoDataSource.updateLevelInfo(levelInfo: levelInfo)

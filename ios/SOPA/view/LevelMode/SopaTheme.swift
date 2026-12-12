@@ -210,13 +210,14 @@ struct Stars: View {
     let count: Int
     let size: CGFloat
     var celebrate = false
+    var inactive: Color? = nil
 
     var body: some View {
         HStack(spacing: size * (celebrate ? 0.20 : 0.06)) {
             ForEach(0..<3) { i in
                 Image(systemName: "star.fill")
                     .font(.rounded(size))
-                    .foregroundStyle(i < count ? palette.gold : palette.sand)
+                    .foregroundStyle(i < count ? palette.gold : (inactive ?? palette.sand))
                     .shadow(color: i < count ? Color(rgb: 0xde8416) : .clear, radius: 0, y: size * 0.055)
                     .rotationEffect(.degrees(celebrate ? Double(i - 1) * 12 : 0))
                     .scaleEffect(celebrate && i == 1 ? 1.23 : 1)

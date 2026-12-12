@@ -52,6 +52,40 @@
         }
       }
     },
+    "%d hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Tipp"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d hint"
+          }
+        }
+      }
+    },
+    "%d hints": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Tipps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d hints"
+          }
+        }
+      }
+    },
     "%d more star for %@": {
       "extractionState": "manual",
       "localizations": {
@@ -354,6 +388,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best score"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbrechen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
           }
         }
       }
@@ -1582,6 +1633,23 @@
         }
       }
     },
+    "Show hint": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipp anzeigen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show hint"
+          }
+        }
+      }
+    },
     "Show move": {
       "extractionState": "manual",
       "localizations": {
@@ -2041,6 +2109,40 @@
         }
       }
     },
+    "Up to %d of 3 stars": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maximal %d von 3 Sternen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Up to %d of 3 stars"
+          }
+        }
+      }
+    },
+    "Use a hint?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tipp nutzen?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use a hint?"
+          }
+        }
+      }
+    },
     "Use every pipe to join the gates": {
       "extractionState": "manual",
       "localizations": {
@@ -2088,6 +2190,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wrap around"
+          }
+        }
+      }
+    },
+    "You can earn up to 2 stars with one hint and 1 star with two or more. Restart the level to try for 3 stars again.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mit einem Tipp sind höchstens 2 Sterne möglich, ab dem zweiten nur noch 1 Stern. Nach einem Neustart des Levels kannst du wieder 3 Sterne holen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can earn up to 2 stars with one hint and 1 star with two or more. Restart the level to try for 3 stars again."
           }
         }
       }

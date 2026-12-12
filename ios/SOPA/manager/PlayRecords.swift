@@ -74,6 +74,7 @@ final class PlayRecords {
     private struct Draft: Codable {
         let original: String
         let moves: [Shift]
+        let hintedPositions: Set<String>? // Absent in older drafts.
     }
 
     init(defaults: UserDefaults = .standard) { self.defaults = defaults }
@@ -106,11 +107,12 @@ final class PlayRecords {
         }
         round.didChange = { [weak self] current in
             guard let self else { return }
-            if current.solved || current.moves == 0 {
+            if current.solved || (current.moves == 0 && current.hintedPositions.isEmpty) {
                 defaults.removeObject(forKey: key)
                 if current.mode == .level && resumeID == id { defaults.removeObject(forKey: resumeKey) }
             } else {
-                let draft = Draft(original: current.original.description, moves: current.history)
+                let draft = Draft(original: current.original.description, moves: current.history,
+                                  hintedPositions: current.hintedPositions.isEmpty ? nil : current.hintedPositions)
                 if let data = try? JSONEncoder().encode(draft) {
                     defaults.set(data, forKey: key)
                     if current.mode == .level { defaults.set(id, forKey: resumeKey) }
@@ -121,7 +123,9 @@ final class PlayRecords {
 
     private func replay(_ data: Data, on round: Round) -> Bool {
         guard let draft = try? JSONDecoder().decode(Draft.self, from: data),
-              draft.original == round.original.description, !draft.moves.isEmpty else { return false }
+              draft.original == round.original.description else { return false }
+        round.restoreHints(draft.hintedPositions ?? [])
+        guard !draft.moves.isEmpty || !round.hintedPositions.isEmpty else { return false }
         for shift in draft.moves {
             guard round.move(shift), !round.solved else { return false }
         }
