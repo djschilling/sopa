@@ -184,8 +184,7 @@ button, .key, .pill { transition: transform .18s, background-color .18s; }
 /* App links and text pages */
 .app { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; padding-block: clamp(60px, 8vw, 110px); }
 .app h2, .prose h1 { font-size: clamp(42px, 5.3vw, 72px); }
-.android-link { display: block; width: fit-content; margin-top: 1.5rem; }
-.android-link, .prose a { text-decoration: underline; text-underline-offset: .2em; }
+.prose a { text-decoration: underline; text-underline-offset: .2em; }
 .game-info article { border-top: 2px solid; padding-top: 1.3em; }
 .game-info h3 { display: flex; align-items: center; gap: .5em; font-weight: 950; font-size: clamp(24px, 2.3vw, 32px); margin-bottom: .35em; }
 .game-info article p:not(.eyebrow) { max-width: 30em; font-size: clamp(16px, 1.56vw, 20px); }
@@ -246,7 +245,7 @@ footer { border-top: 1px solid #39243f52; }
   .swatches button { justify-content: center; padding: 8px 0; font-size: clamp(12px, 3.5vw, 16px); gap: .4em; }
   .swatches span { width: 1.35em; }
   .app { padding-block: 50px 20px; gap: 40px; }
-  .app p:not(.eyebrow), .android-link { margin-inline: auto; }
+  .app p:not(.eyebrow) { margin-inline: auto; }
   .game-info { text-align: left; }
   .game-info article p:not(.eyebrow) { max-width: none; }
   .prose { font-size: 16px; }

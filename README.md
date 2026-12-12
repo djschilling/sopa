@@ -3,7 +3,7 @@
 Slide rows and columns on a 4×4 board to connect both gates using every pipe.
 Play through 100 levels or race the clock in Just Play.
 
-[Android on Google Play](https://play.google.com/store/apps/details?id=com.sopaapp) · [Website](https://sopaapp.com)
+[iPhone beta on TestFlight](https://sopaapp.com/#app) · [Website](https://sopaapp.com)
 
 ## Projects
 
@@ -23,8 +23,8 @@ Run `npm run dev` from `website/` for a local preview.
 
 The [iOS workflow](.github/workflows/ios-ci.yml) runs for changes to iOS.
 The [Pages workflow](.github/workflows/deploy.yml) builds and deploys changes to
-`website/` on `master`. Both workflows also support manual runs.
-See the [website deployment notes](website/README.md#deploy-to-cloudflare) for Cloudflare configuration.
+`website/` or the daily puzzle catalog on `master`. Both workflows also support manual runs.
+See the [website deployment notes](website/README.md#deployment) for the production configuration.
 
 ## Licenses
 

@@ -14,5 +14,10 @@ npm run preview
 - The home page includes the introductory board, daily game and theme gallery. Support, about, privacy and terms remain separate static pages.
 - Astro components use Tailwind through Vite and shared product styles in `src/styles/global.css`. Fonts are served locally. The six WebP images in `public/images/` show the iOS app at level 100.
 - The daily game imports `../ios/SOPA/levels/daily.json` at build time. Day 1 is 2026-01-01 UTC. The catalog repeats in order. The browser computes hints locally and keeps moves in memory. The tests check every puzzle against its target.
-- Keep the TestFlight destination in `src/pages/index.astro` in sync with the public beta. Update the Android availability note in `src/pages/support.astro` when a working Play listing is available.
-- The GitHub Pages workflow builds `dist/` on website changes pushed to master. The optional Wrangler configuration also publishes `dist/`. Use the repository root as the build context so the shared iOS catalog is available.
+- Keep the TestFlight destination in `src/pages/index.astro` in sync with the public beta.
+
+## Deployment
+
+GitHub Pages serves **https://sopaapp.com/** from `djschilling/sopa` using GitHub Actions. Keep the custom domain set on this repository in Settings → Pages, with HTTPS enforced. The production site uses root-relative URLs.
+
+The [Pages workflow](../.github/workflows/deploy.yml) runs after pushes to `master` that change the website, the shared daily catalog or the workflow. It also supports manual runs. It checks out the monorepo, runs the checks and build from `website/` and publishes only `website/dist/`. The standalone website repository and the optional Wrangler configuration are not part of this deployment.
