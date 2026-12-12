@@ -1,0 +1,25 @@
+SOPA · Fünf Social-Media-Schnitte
+
+01  ·  Reels, TikTok, YouTube Shorts
+24 Sekunden  ·  1080 × 1920  ·  9:16
+Mein Vorschlag für den ersten Post. Das erste Level lädt zum Miträtseln ein. Danach folgen die Levelübersicht, das Tagesrätsel, Blitz und die sechs Designs.
+
+02  ·  Instagram- und Facebook-Story, WhatsApp-Status
+15 Sekunden  ·  1080 × 1920  ·  9:16
+Eine Partie von Level 100 in sechs Designs. Die Designwechsel sind Filmschnitte. Für eine Story kannst du einen Link-Sticker zum Tagesrätsel ergänzen. Stelle ihn so ein, dass die App auf der Schlusskarte die Webadresse frei lässt.
+
+03  ·  Instagram- und Facebook-Feed
+20 Sekunden  ·  1080 × 1350  ·  4:5
+Der Countdown führt zu SOPA Blitz mit echtem, beschleunigtem Gameplay. Prüfe den Zuschnitt beim Posten. Wenn der Upload als bildschirmfüllendes Reel angeboten wird, nimm dafür Film 01.
+
+04  ·  X, Threads, Bluesky
+12 Sekunden  ·  1080 × 1080  ·  1:1
+Die kurze Spielidee für einen Post mit direktem Link. Mit einer Frage nach dem ersten Zug kannst du die Kommentare eröffnen.
+
+05  ·  LinkedIn, YouTube
+26 Sekunden  ·  1920 × 1080  ·  16:9
+Aus deiner Sicht erzählt. Vom ersten Android-Spiel über die lange Pause zum Neustart mit KI. Der vollständige 48-Sekunden-Trailer bleibt als längere Alternative im Projekt.
+
+Alle MP4-Dateien haben englische Einblendungen, 30 Bilder pro Sekunde, H.264 und AAC-Stereoton. Die Tagesanzeige im Kalender ist die Animation aus dem Releasefilm und ändert sich beim Posten nicht.
+
+Im Ordner Covers steht für jeden Schnitt ein JPG mit derselben Nummer bereit. Falls die App nur ein Einzelbild aus dem Video erlaubt, wähle ein Bild mit bereits sichtbarem Spielbrett. Textvorschläge zum Kopieren stehen in Posting-Texte-DE.txt und Post-copy-EN.txt. Die Dateien werden lokal bereitgestellt. Es wurde nichts veröffentlicht.

@@ -1,0 +1,10 @@
+build/
+__pycache__/
+*.pyc
+/release/assets/browser.png
+/SOPA-Social/Covers/
+/SOPA-Social/*.mp4
+/SOPA-Social.zip
+/SOPA-Social-Vorschau.jpg
+/SOPA-Release-*.mp4
+/SOPA-Final-Intro.blend*
