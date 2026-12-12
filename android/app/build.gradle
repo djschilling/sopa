@@ -1,4 +1,5 @@
 apply plugin: 'com.android.application'
+apply plugin: 'org.jetbrains.kotlin.plugin.compose'
 apply plugin: 'jacoco'
 
 def keystoreProperties = new Properties()
@@ -19,25 +20,24 @@ repositories {
     mavenCentral()
 }
 
-jacoco {
-    toolVersion = '0.8.11'
-}
-
 android {
     namespace 'com.sopaapp'
-    compileSdkVersion 35
+    compileSdk 36
+    buildFeatures { compose true }
+    sourceSets.main.assets.srcDir '../../ios/SOPA/levels'
 
     defaultConfig {
         applicationId "com.sopaapp"
-        minSdkVersion 24
-        targetSdkVersion 35
-        versionCode 14
-        versionName "3.0.0"
+        minSdk 24
+        targetSdk 36
+        versionCode 15
+        versionName "4.0.0"
     }
 
     compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
     }
 
     signingConfigs {
@@ -50,9 +50,6 @@ android {
     }
 
     buildTypes {
-        debug {
-            testCoverageEnabled true
-        }
         release {
             minifyEnabled true
             signingConfig signingConfigs.release
@@ -75,32 +72,30 @@ java {
 }
 
 dependencies {
-    implementation fileTree(dir: 'libs', include: ['*.jar'])
-    implementation project(':andengine')
-    implementation 'org.apache.commons:commons-lang3:3.17.0'
+    implementation platform('androidx.compose:compose-bom:2025.10.01')
+    implementation 'androidx.activity:activity-compose:1.11.0'
+    implementation 'androidx.compose.material3:material3'
+    implementation 'androidx.compose.material:material-icons-extended:1.7.8'
+    implementation 'androidx.compose.ui:ui'
+    implementation 'androidx.compose.foundation:foundation'
+    implementation 'androidx.lifecycle:lifecycle-viewmodel-ktx:2.9.4'
+    implementation 'androidx.core:core-ktx:1.17.0'
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.5'
     testImplementation 'junit:junit:4.13.2'
-    testImplementation "org.mockito:mockito-core:5.12.0"
+    testImplementation 'org.json:json:20250517'
 }
 
-task jacocoTestReport(type: JacocoReport, dependsOn: "testDebugUnitTest") {
-    group = "Reporting"
-    description = "Generate Jacoco coverage reports"
+jacoco {
+    toolVersion = '0.8.14'
+}
 
-    classDirectories.setFrom(fileTree(
-            dir: "${buildDir}/intermediates/javac/debug/classes",
-            excludes: ['**/R.class',
-                       '**/R$*.class',
-                       '**/*$ViewInjector*.*',
-                       '**/BuildConfig.*',
-                       '**/Manifest*.*']
-    ))
-
-    sourceDirectories.setFrom(files("src/main/java"))
-    executionData.setFrom(fileTree(
-            dir: buildDir,
-            includes: ['jacoco/testDebugUnitTest.exec']
-    ))
-
+tasks.register('jacocoTestReport', JacocoReport) {
+    group = 'Reporting'
+    description = 'Generate coverage for the Android Kotlin sources'
+    dependsOn 'testDebugUnitTest'
+    classDirectories.setFrom(layout.buildDirectory.dir('intermediates/built_in_kotlinc/debug/compileDebugKotlin/classes'))
+    sourceDirectories.setFrom(files('src/main/kotlin'))
+    executionData.setFrom(layout.buildDirectory.file('jacoco/testDebugUnitTest.exec'))
     reports {
         xml.required = true
         html.required = true

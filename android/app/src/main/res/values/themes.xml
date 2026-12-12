@@ -1,0 +1,8 @@
+<resources>
+    <color name="launcher_background">#fff0d6</color>
+    <style name="Sopa" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#fff0d6</item>
+        <item name="android:colorAccent">#007968</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

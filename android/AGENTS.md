@@ -4,15 +4,15 @@ Guidelines for contributors and coding agents working in this repository.
 
 ## Project Snapshot
 
-- Android game project (`app`) with a vendored AndEngine module (`AndEngine`).
+- Android game project (`app`) using Kotlin, Jetpack Compose and Canvas. The vendored `AndEngine` directory is outside the build.
 - Build system: Gradle wrapper + Android Gradle Plugin.
 - Current toolchain baseline:
   - JDK: 21 recommended (17+ required by AGP)
   - Gradle wrapper: 9.4.1
   - Android Gradle Plugin: 9.2.1
-  - compileSdkVersion: 35 (app + AndEngine)
-  - targetSdkVersion: 35 (app + AndEngine)
-  - minSdkVersion: 24 (app + AndEngine)
+  - compileSdkVersion: 36 (app)
+  - targetSdkVersion: 36 (app)
+  - minSdkVersion: 24 (app)
   - app namespace / applicationId: `com.sopaapp`
 
 ## Important Repository Facts
@@ -24,7 +24,7 @@ Guidelines for contributors and coding agents working in this repository.
 ## Local Setup
 
 1. Use JDK 21 in Android Studio (`Gradle JDK`).
-2. Ensure SDK platform for API 35 is installed.
+2. Ensure SDK platform for API 36 is installed.
 3. Build from the `android/` directory.
 
 ## Common Commands
@@ -53,7 +53,7 @@ Release signing:
 
 ## Coding Notes
 
-- The app and engine modules currently compile Java sources with `sourceCompatibility`/`targetCompatibility` set to Java 8 bytecode.
+- The app targets Java 17 bytecode. The shared puzzle files in `../ios/SOPA/levels` are Android assets. Keep their IDs stable.
 - Keep AndroidX migrations or major API changes out of incidental fixes unless explicitly requested.
 - Preserve package names (`com.sopaapp`, `org.andengine`) to avoid manifest/resource/package regressions.
 - `versionCode` must be incremented for each Play Console upload.
