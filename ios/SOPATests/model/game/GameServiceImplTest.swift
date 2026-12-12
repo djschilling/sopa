@@ -73,3 +73,81 @@ final class RoundTests: XCTestCase {
         XCTAssertTrue(round.solved)
     }
 }
+
+final class CampaignPlayTests: XCTestCase {
+    func testEveryPuzzleCanBePlayedOptimallyWithHintsAndWaterReachesItsGoal() throws {
+        let files = LevelFileService()
+        XCTAssertEqual(Campaign.ids.count, 100)
+        XCTAssertEqual(Campaign.ids.sorted(), files.getAvailableLevelIds())
+        XCTAssertEqual(Campaign.pages.flatMap(\.indices), Array(0..<100))
+        let chapters = Campaign.chapters.map { chapter in
+            chapter.ids.compactMap { files.getLevel(id: $0).minimumMovesToSolve }
+        }
+        let averages = chapters.map { Double($0.reduce(0, +)) / Double($0.count) }
+        XCTAssertEqual(averages, averages.sorted())
+        for (index, id) in Campaign.ids.enumerated() {
+            let round = Round(files.getLevel(id: id), mode: .level, number: index + 1)
+            for _ in 0..<round.target {
+                let hint = try XCTUnwrap(PuzzleHints.next(round.level), "File \(id)")
+                XCTAssertTrue(round.move(hint))
+            }
+            XCTAssertEqual(round.moves, round.target)
+            XCTAssertTrue(round.solved, "File \(id)")
+            XCTAssertTrue(round.flow.reachedGate)
+            XCTAssertEqual(round.flow.pipes.count, round.level.tilesCount)
+            XCTAssertFalse(round.canUndo)
+        }
+    }
+
+    func testPartialConnectionAndUndoRestoreBoardFlowAndScore() throws {
+        let round = Round(LevelFileService().getLevel(id: 9), mode: .level)
+        let initial = round.level.tiles
+        XCTAssertEqual(round.flow.pipes.count, 1)
+        XCTAssertNotNil(round.flow.outlet)
+        XCTAssertTrue(round.move(Shift(horizontal: false, index: 3, step: 1)))
+        XCTAssertTrue(round.flow.incomplete)
+        XCTAssertEqual(round.flow.pipes.count, 2)
+        XCTAssertEqual(round.flow.total, 6)
+        XCTAssertFalse(round.solved)
+        XCTAssertNil(PuzzleHints.next(round.level))
+        XCTAssertTrue(round.move(Shift(horizontal: true, index: 3, step: 1)))
+        XCTAssertTrue(round.undo())
+        XCTAssertTrue(round.flow.incomplete)
+        XCTAssertTrue(round.undo())
+        XCTAssertFalse(round.undo())
+        XCTAssertEqual(round.moves, 0)
+        XCTAssertEqual(round.level.tiles, initial)
+        XCTAssertEqual(round.flow.pipes.count, 1)
+        for _ in 0..<2 { round.move(try XCTUnwrap(PuzzleHints.next(round.level))) }
+        XCTAssertTrue(round.solved)
+        XCTAssertEqual(round.level.movesCounter, 2)
+        XCTAssertEqual(StarCalculator().getStars(neededMoves: round.moves, minimumMoves: round.target), 3)
+    }
+
+    func testTimedAndTutorialRoundsCannotUndoAndRestartClearsHistory() {
+        for mode in [Round.Mode.timed, .tutorial, .level] {
+            let round = Round(LevelFileService().getLevel(id: 1), mode: mode)
+            XCTAssertFalse(round.move(Shift(horizontal: true, index: 0, step: 1)))
+            XCTAssertTrue(round.move(Shift.tutorial.inverse))
+            XCTAssertEqual(round.canUndo, mode == .level)
+            if mode != .level { XCTAssertFalse(round.undo()) }
+            round.restart()
+            XCTAssertFalse(round.undo())
+            XCTAssertEqual(round.moves, 0)
+        }
+    }
+
+    func testDragLocksAxisCancelsAndLimitsToOneTile() throws {
+        var drag = try XCTUnwrap(BoardDrag(start: CGPoint(x: 200, y: 145),
+                                           translation: CGSize(width: 14, height: 3), size: 400, count: 4))
+        XCTAssertFalse(drag.commits)
+        drag.update(CGSize(width: -46, height: 130), cell: 80)
+        XCTAssertTrue(drag.commits)
+        XCTAssertEqual(drag.shift, .tutorial)
+        drag.update(CGSize(width: -200, height: 5), cell: 80)
+        XCTAssertEqual(drag.fraction, 1)
+        drag.update(.zero, cell: 80)
+        XCTAssertFalse(drag.commits)
+        XCTAssertNil(BoardDrag(start: .zero, translation: CGSize(width: 50, height: 0), size: 400, count: 4))
+    }
+}

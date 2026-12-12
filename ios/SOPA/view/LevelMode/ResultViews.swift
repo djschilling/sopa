@@ -6,11 +6,11 @@ struct LevelComplete: View {
     let round: Round
     let result: LevelResult
     private var w: CGFloat { layout.width }
-    private var last: Bool { result.levelId == session.infos.last?.levelId }
+    private var next: Int? { session.nextLevel(after: round) }
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(layout: layout, title: "Level \(result.levelId)", back: session.showLevels) {
+            TopBar(layout: layout, title: "Level \(round.number)", back: session.showLevels) {
                 SoundKey(layout: layout)
             }
             if layout.wide {
@@ -33,8 +33,8 @@ struct LevelComplete: View {
         VStack(spacing: w * 0.025) {
             Stars(count: result.stars, size: w * 0.136, celebrate: true)
                 .padding(.bottom, w * 0.046)
-            Text(last ? "All levels solved!" : "Connected!")
-                .font(.rounded(w * (last ? 0.09 : 0.115), .heavy))
+            Text(next == nil ? "All levels solved!" : "Connected!")
+                .font(.rounded(w * (next == nil ? 0.09 : 0.115), .heavy))
             let unit = result.moveCount == 1 ? "move" : "moves"
             Text("\(result.moveCount) \(unit) · Target \(round.target)")
                 .font(.rounded(w * 0.048, .semibold)).foregroundStyle(Palette.secondary)
@@ -43,14 +43,14 @@ struct LevelComplete: View {
 
     private var actions: some View {
         VStack(spacing: w * 0.04) {
-            ActionKey(title: last ? "Main menu" : "Level \(result.levelId + 1)",
-                      icon: last ? "house" : "arrow.right", layout: layout) {
-                if last { session.home() } else { session.play(result.levelId + 1) }
+            ActionKey(title: next.map { "Level \($0)" } ?? "Main menu",
+                      icon: next == nil ? "house" : "arrow.right", layout: layout) {
+                if let next { session.play(next) } else { session.home() }
             }
             HStack {
                 Button(action: session.showLevels) { Label("Levels", systemImage: "square.grid.2x2") }
                 Spacer()
-                Button { session.play(result.levelId) } label: { Label("Replay", systemImage: "arrow.counterclockwise") }
+                Button { session.play(round.number) } label: { Label("Replay", systemImage: "arrow.counterclockwise") }
             }
             .buttonStyle(.plain)
             .font(.rounded(w * 0.047))

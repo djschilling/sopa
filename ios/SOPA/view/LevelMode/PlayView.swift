@@ -1,6 +1,14 @@
 import SwiftUI
 
+extension Shift {
+    var instruction: String {
+        if horizontal { return "Slide row \(index + 1) " + (step < 0 ? "left" : "right") }
+        return "Slide column \(index + 1) " + (step < 0 ? "up" : "down")
+    }
+}
+
 struct PlayView: View {
+    @State private var showHint = false
     let session: GameSession
     let layout: LayoutSize
     let round: Round
@@ -45,8 +53,31 @@ struct PlayView: View {
         }
     }
 
+    private var hint: Shift? {
+        if guide { return .tutorial }
+        return showHint ? PuzzleHints.next(round.level) : nil
+    }
+
+    private var prompt: String? {
+        if showHint { return hint?.instruction ?? "Undo a move to get back on track" }
+        if round.flow.incomplete { return "Almost! Use all \(round.flow.total) pipes." }
+        return nil
+    }
+
     private var board: some View {
-        PuzzleBoard(round: round, size: w, guide: guide, onMove: move)
+        PuzzleBoard(round: round, size: w, guide: hint, onMove: move)
+            .overlay(alignment: .bottom) {
+                if let prompt {
+                    Text(prompt)
+                        .font(.rounded(w * 0.041))
+                        .foregroundStyle(Palette.ink)
+                        .padding(.horizontal, 12).padding(.vertical, 4)
+                        .background(Palette.gold.opacity(0.42), in: Capsule())
+                        .offset(y: w * 0.018)
+                        .allowsHitTesting(false)
+                }
+            }
+            .onChange(of: round.revision) { _, _ in showHint = false }
     }
 
     private func move(_ shift: Shift) {
@@ -87,32 +118,45 @@ struct PlayView: View {
 
     @ViewBuilder private var actions: some View {
         if tutorial {
-            ActionKey(title: round.solved ? "Play level 1" : guide ? "Show move" : "Try again",
+            ActionKey(title: round.solved ? "Play level \(session.latest)" : guide ? "Show move" : "Try again",
                       icon: !guide && !round.solved ? "arrow.counterclockwise" : "arrow.right", layout: layout) {
-                if round.solved { session.play(1) }
+                if round.solved { session.play(session.latest) }
                 else if guide { move(.tutorial) }
                 else { round.restart() }
             }
-        } else {
+        } else if timed {
             HStack {
-                if timed {
-                    timer
-                } else {
-                    smallKey("Levels", "square.grid.2x2", session.showLevels)
-                }
+                timer
                 Spacer()
-                smallKey("Restart", "arrow.counterclockwise", round.restart)
+                Button(action: round.restart) {
+                    Label("Restart", systemImage: "arrow.counterclockwise")
+                        .font(.rounded(w * 0.048))
+                        .frame(width: w * 0.397, height: max(44, w * 0.156))
+                }.buttonStyle(BlockButton(radius: w * 0.058))
+            }.frame(width: layout.panel)
+        } else {
+            HStack(spacing: w * 0.03) {
+                tool("Undo", "arrow.uturn.backward", active: showHint && hint == nil) {
+                    if round.undo() { Feedback.shared.play(win: false) }
+                }
+                .disabled(!round.canUndo)
+                .opacity(round.canUndo ? 1 : 0.55)
+                tool("Hint", "lightbulb.fill", active: showHint) { showHint.toggle() }
+                tool("Restart", "arrow.counterclockwise", action: round.restart)
             }
-            .frame(width: layout.panel)
         }
     }
 
-    private func smallKey(_ title: String, _ image: String, _ action: @escaping () -> Void) -> some View {
+    private func tool(_ title: String, _ icon: String, active: Bool = false,
+                      action: @escaping () -> Void) -> some View {
         Button(action: action) {
-            Label(title, systemImage: image)
-                .font(.rounded(w * 0.048))
-                .frame(width: w * 0.397, height: max(44, w * 0.156))
-        }.buttonStyle(BlockButton(radius: w * 0.058))
+            VStack(spacing: w * 0.008) {
+                Image(systemName: icon).font(.rounded(w * 0.052))
+                Text(title).font(.rounded(w * 0.041))
+            }
+            .frame(width: w * 0.26, height: max(48, w * 0.16))
+        }
+        .buttonStyle(BlockButton(color: active ? .lilac : .ivory, radius: w * 0.047))
     }
 
     private var timer: some View {

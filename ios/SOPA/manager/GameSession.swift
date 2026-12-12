@@ -6,6 +6,8 @@ struct Shift: Equatable {
     let index: Int
     let step: Int
 
+    var inverse: Shift { Shift(horizontal: horizontal, index: index, step: -step) }
+
     static let tutorial = Shift(horizontal: true, index: 1, step: -1)
 }
 
@@ -19,13 +21,22 @@ final class Round {
     private(set) var solved = false
     private(set) var lastShift: Shift?
     private(set) var startedAt = Date()
+    private(set) var revision = 0
+    private(set) var changedAt = Date()
+    private(set) var flow: FlowPath
+    private var history: [Shift] = []
+    var canUndo: Bool { mode == .level && !solved && !history.isEmpty }
+    let number: Int
+    let replay: Bool
     let seconds: Int
 
     var level: Level { game.getLevel() }
-    var number: Int { level.id ?? 1 }
     var target: Int { level.minimumMovesToSolve ?? 0 }
 
-    init(_ level: Level, mode: Mode, seconds: Int = 0) {
+    init(_ level: Level, mode: Mode, number: Int? = nil, seconds: Int = 0) {
+        self.number = number ?? level.id ?? 1
+        replay = (level.levelInfo?.fewestMoves ?? -1) >= 0
+        flow = FlowPath(level)
         self.mode = mode
         self.seconds = seconds
         original = Level(level: level)
@@ -38,16 +49,45 @@ final class Round {
         moves = 0
         solved = false
         lastShift = nil
+        history.removeAll()
+        updateBoard()
+    }
+
+    private func updateBoard() {
+        moves = level.movesCounter
+        flow = FlowPath(level)
+        changedAt = Date()
+        revision += 1
+    }
+
+    func canSlide(horizontal: Bool, index: Int) -> Bool {
+        let grid = level.tiles
+        let range = 1..<(grid.count - 1)
+        guard !solved, range.contains(index + 1) else { return false }
+        let line = range.map { horizontal ? grid[$0][index + 1] : grid[index + 1][$0] }
+        return line.dropFirst().contains { $0 != line[0] }
+    }
+
+    @discardableResult
+    func undo() -> Bool {
+        guard canUndo, let shift = history.popLast()?.inverse else { return false }
+        game.shiftLine(horizontal: shift.horizontal, row: shift.index, steps: shift.step)
+        level.movesCounter = history.count
+        lastShift = shift
+        updateBoard()
+        return true
     }
 
     @discardableResult
     func move(_ shift: Shift) -> Bool {
-        guard !solved else { return false }
+        guard (shift.step == 1 || shift.step == -1),
+              canSlide(horizontal: shift.horizontal, index: shift.index) else { return false }
         game.shiftLine(horizontal: shift.horizontal, row: shift.index, steps: shift.step)
         guard moves != level.movesCounter else { return false }
         lastShift = shift
-        moves = level.movesCounter
+        if mode == .level { history.append(shift) }
         solved = game.solvedPuzzle()
+        updateBoard()
         return true
     }
 
@@ -76,15 +116,14 @@ final class GameSession: JustPlaySceneObserver {
     private var clock: TimeBasedGameService?
     private var returnToLevels = false
     var page = 0
-    static let pageSize = 12
 
-    var latest: Int { infos.last { !$0.locked }?.levelId ?? 1 }
+    var latest: Int { Campaign.nextNumber(in: infos) }
     var solvedCount: Int { infos.filter { $0.fewestMoves >= 0 }.count }
 
     init(levels: LevelService) {
         self.levels = levels
-        infos = levels.getLevelInfos().sorted { $0.levelId < $1.levelId }
-        page = (latest - 1) / Self.pageSize
+        infos = levels.getLevelInfos()
+        page = Campaign.page(for: latest)
     }
 
     func home() {
@@ -105,11 +144,20 @@ final class GameSession: JustPlaySceneObserver {
         screen = returnToLevels ? .levels : .menu
     }
 
-    func play(_ id: Int) {
-        guard let index = infos.firstIndex(where: { $0.levelId == id && !$0.locked }),
-              let level = levels.getLevelById(id: id) else { return }
-        page = index / Self.pageSize
-        screen = .play(Round(level, mode: .level))
+    func play(_ number: Int) {
+        let index = number - 1
+        guard infos.indices.contains(index), !infos[index].locked,
+              let level = levels.getLevelById(id: infos[index].levelId) else { return }
+        page = Campaign.page(for: number)
+        screen = .play(Round(level, mode: .level, number: number))
+    }
+
+    func nextLevel(after round: Round) -> Int? {
+        // On replay, keep walking through unlocked puzzles in display order.
+        if round.replay, infos.indices.contains(round.number), !infos[round.number].locked {
+            return round.number + 1
+        }
+        return solvedCount == infos.count ? nil : latest
     }
 
     func startTimed() {
@@ -149,7 +197,7 @@ final class GameSession: JustPlaySceneObserver {
         let result = timed.calculateResult(justPlayLevelResult: JustPlayLevelResult(
             leftTime: -1, moves: round.moves, minLevelMoves: round.target))
         let previous = levels.getBestJustPlayScore()
-        let record = previous.map { result.score > $0.points } ?? true
+        let record = result.score > (previous?.points ?? 0)
         levels.submitJustPlayScore(score: JustPlayScore(points: result.score, solvedLevels: result.levelCount))
         screen = .gameOver(result, record: record)
     }
@@ -163,10 +211,11 @@ final class GameSession: JustPlaySceneObserver {
             let result = levels.calculateLevelResult(level: round.level)
             result.time = Date().timeIntervalSince(round.startedAt)
             _ = levels.persistLevelResult(levelResult: result)
-            if let next = infos.first(where: { $0.levelId == round.number + 1 }), next.locked {
+            infos = levels.getLevelInfos()
+            if let next = infos.first(where: { $0.fewestMoves < 0 }), next.locked {
                 levels.unlockLevel(levelId: next.levelId)
+                next.locked = false
             }
-            infos = levels.getLevelInfos().sorted { $0.levelId < $1.levelId }
             finish(round, with: .completed(round, result))
         case .timed:
             stopClock()
@@ -179,7 +228,7 @@ final class GameSession: JustPlaySceneObserver {
 
     // Leave the completed pipe visible while the final tile slides into place.
     private func finish(_ round: Round, with result: Screen) {
-        DispatchQueue.main.asyncAfter(deadline: .now() + 0.65) { [weak self] in
+        DispatchQueue.main.asyncAfter(deadline: .now() + 1.05) { [weak self] in
             guard let self, case let .play(current) = self.screen, current === round else { return }
             self.screen = result
         }

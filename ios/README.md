@@ -10,11 +10,10 @@
 
 SOPA is an iOS puzzle game.
 
-The game consists of an field which has 16 tiles. These tiles contains a tube or nothing.
-The games goal is to connect two doors which are on the side of the field with the tubes in the field, by moving the tubes.
-To play the game, the tubes has to be moved horizontal and vertical.
-
-As soon as the tubes connect the two doors a level is done.
+Slide a row or column to connect both gates in one continuous path through
+every pipe. A drag shifts the line by one tile and wraps at the opposite edge.
+The inlet fills connected pipes as you play. A short drag springs back without
+counting as a move.
 
 ## Gamemodes ##
 
@@ -23,8 +22,19 @@ As soon as the tubes connect the two doors a level is done.
 
 ### Levelmode ###
 
-The Levelmode consists of 100 predefined level, which can be played sequential. If a level gets solved the next gets unlocked.
-Solving a level the player gets stars for the win. The maximum stars are three.
+The 100 puzzles are grouped into six chapters. Each puzzle awards up to three
+stars. Undo reverses a move and restores its cost. Hint shows a next move on an
+optimal path or suggests undoing a detour. Restart clears the move history.
+
+The order in `SOPA/manager/Campaign.swift` determines the displayed numbers.
+File IDs are permanent keys for results. Existing solved boards stay playable
+and Continue opens the first unsolved puzzle. File 49 duplicated 42, so its
+better result is retained on 42. File 101 is a new puzzle at position 97.
+
+After editing any puzzle, run `python3 Tools/BuildHints.py` from `ios/`.
+It verifies the minimum move counts by a bidirectional search and generates
+`SOPA/levels/hints.json` for offline use. The level test plays all 100 boards
+with the generated hints and checks completion, water flow and star awards.
 
 ### Justplay ###
 

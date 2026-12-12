@@ -29,14 +29,15 @@ class LevelServiceImpl: LevelService {
         starCalculator = StarCalculator()
     }
     func getLevelCount() -> Int {
-        return levelInfoDataSource.getLevelCount()
+        return getLevelInfos().count
     }
     func getLevelInfos() -> [LevelInfo] {
-        return levelInfoDataSource.getAllLevelInfos()
+        return Campaign.ordered(levelInfoDataSource.getAllLevelInfos())
     }
     
     func getLastUnlocked() -> LevelInfo? {
-        return levelInfoDataSource.getLastUnlocked()
+        let infos = getLevelInfos()
+        return infos.first { !$0.locked && $0.fewestMoves < 0 } ?? infos.last
     }
     
     func updateLevelInfos() {
@@ -54,32 +55,25 @@ class LevelServiceImpl: LevelService {
                 _ = levelInfoDataSource.createLevelInfo(levelInfo: LevelInfo(levelId: currentId, locked: (currentId != 1), fewestMoves: -1, stars: 0, time: Double.nan))
             }
         }
-        normalizeUnlockState(availableIds: availableIds)
+        normalizeUnlockState()
     }
     
-    private func normalizeUnlockState(availableIds: [Int]) {
-        let levelInfos = levelInfoDataSource.getAllLevelInfos()
-        guard let unlockedLimit = LevelServiceImpl.computeUnlockedLimit(availableIds: availableIds, levelInfos: levelInfos) else {
-            return
+    private func normalizeUnlockState() {
+        let records = levelInfoDataSource.getAllLevelInfos()
+        if let updated = Campaign.mergeDuplicate(in: records) {
+            _ = levelInfoDataSource.updateLevelInfo(levelInfo: updated)
         }
-        
-        for levelInfo in levelInfos {
-            let shouldBeLocked = levelInfo.levelId > unlockedLimit
-            if levelInfo.locked != shouldBeLocked {
-                levelInfo.locked = shouldBeLocked
-                _ = levelInfoDataSource.updateLevelInfo(levelInfo: levelInfo)
+        let ordered = Campaign.ordered(records)
+        let next = Campaign.nextNumber(in: ordered)
+        for (index, info) in ordered.enumerated() {
+            let locked = info.fewestMoves < 0 && index + 1 != next
+            if info.locked != locked {
+                info.locked = locked
+                _ = levelInfoDataSource.updateLevelInfo(levelInfo: info)
             }
         }
     }
 
-    static func computeUnlockedLimit(availableIds: [Int], levelInfos: [LevelInfo]) -> Int? {
-        guard let maxLevelId = availableIds.max() else {
-            return nil
-        }
-        let highestSolvedLevel = levelInfos.filter { $0.fewestMoves >= 0 }.map { $0.levelId }.max() ?? 0
-        return min(max(1, highestSolvedLevel + 1), maxLevelId)
-    }
-    
     func calculateLevelResult(level: Level) -> LevelResult {
         guard let minimumMoves = level.minimumMovesToSolve else {
             logger.error("Missing minimum moves for level \(level.id ?? -1)")

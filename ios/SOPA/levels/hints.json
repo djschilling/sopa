@@ -1,0 +1,807 @@
+{
+  "1": {
+    "oooooacoagoooooo": "2L"
+  },
+  "2": {
+    "ooaooooooooouaoc": "3U"
+  },
+  "3": {
+    "coooecooiooooioo": "3R",
+    "ocooecooiooooioo": "1L",
+    "ocooecoooioooioo": "1L"
+  },
+  "4": {
+    "ooiooioooeaaoooo": "1L",
+    "oooooiaooeoaooio": "3D"
+  },
+  "5": {
+    "ooooouaaoagooooo": "3L",
+    "ooaoougaoaoooooo": "3D"
+  },
+  "6": {
+    "ioiooagouoooiooo": "1U",
+    "ioiooagouooooioo": "4L"
+  },
+  "7": {
+    "aocooaioooioooio": "2U",
+    "ocoaoaioooioooio": "1R"
+  },
+  "8": {
+    "oooouaaooeaaoooo": "2R",
+    "oooouoaooaaaoeoo": "2U"
+  },
+  "9": {
+    "coouooieooeaoooo": "1L",
+    "coouoooeooiaooeo": "3U"
+  },
+  "10": {
+    "ioooioooecaooeoa": "3D",
+    "ioooiooocaoeoeoa": "3R"
+  },
+  "11": {
+    "coooecoooiaooeoa": "3D",
+    "coooecoooiaoaoeo": "4L"
+  },
+  "12": {
+    "oioougooaeaaoooo": "3L",
+    "uiooagoooeaaoooo": "1D"
+  },
+  "13": {
+    "ooououagoiooaoea": "4L",
+    "ooougouaoiooaoea": "2L",
+    "ooougouaoioooeaa": "2L"
+  },
+  "14": {
+    "oougooiuiooiooeg": "3L",
+    "ougoooiuiooiooeg": "1R",
+    "ougoooiuooiiooeg": "1R"
+  },
+  "15": {
+    "accooioougooeaoo": "3U",
+    "aicoogoouaooecoo": "2D",
+    "aiooogoouaooecco": "2D"
+  },
+  "16": {
+    "oieioiogoeaooooc": "4D",
+    "oiegoioooeacoooi": "4D",
+    "oieooiocoeaiooog": "4U"
+  },
+  "17": {
+    "oecoooecgoouooec": "3L",
+    "ecooooecgoouooec": "1R",
+    "ecooooecoougooec": "1R"
+  },
+  "18": {
+    "ouoocegoeacooogo": "3U",
+    "ouoocegoeacoogoo": "4R"
+  },
+  "19": {
+    "ogoooocuouegaioo": "2U",
+    "ogooocuoouegaioo": "2R"
+  },
+  "20": {
+    "ucocegioooeaoooo": "1R",
+    "ucocegooooiaooeo": "3U"
+  },
+  "21": {
+    "oeaaoocooaiouugo": "2D",
+    "oeaaoocooaioouug": "4L"
+  },
+  "22": {
+    "oooooaacuuaggioo": "1U",
+    "oooooaacuuagogio": "4L"
+  },
+  "23": {
+    "ouacoioeeacooooi": "3R",
+    "couaoioeeacooooi": "1L",
+    "couaoioeoeacoooi": "1L"
+  },
+  "24": {
+    "ooogacuooegcooui": "4U",
+    "ooogacuooegcouio": "4R"
+  },
+  "25": {
+    "eeioociooiiooigo": "2U",
+    "eeiooocioiiooigo": "2L"
+  },
+  "26": {
+    "ooooucooeaciecoe": "3R",
+    "oooouccoeaoiecoe": "3D"
+  },
+  "27": {
+    "iucooegiaagooooo": "2L",
+    "iucioegoaagooooo": "4D"
+  },
+  "28": {
+    "ooucooiiugiooioi": "3R",
+    "ooicooiiugoooiui": "3D"
+  },
+  "29": {
+    "ooooouoociccegee": "3U",
+    "ooooouooccicegee": "3L"
+  },
+  "30": {
+    "oeacoooioooiooio": "4R",
+    "eacooooioooiooio": "1R",
+    "eacooooioooioooi": "1R",
+    "oacoeooioooiooio": "1U",
+    "oacoeooioooioooi": "1U"
+  },
+  "31": {
+    "ugooecooooiooioo": "3L",
+    "ugoocooeooiooioo": "2R",
+    "ugoocooeoioooioo": "2R",
+    "ougocooeooiooioo": "1L",
+    "ougoecooooiooioo": "1L",
+    "ougoecoooioooioo": "1L",
+    "ougocooeoioooioo": "1L"
+  },
+  "32": {
+    "ooucooieooiooioo": "4R",
+    "ooucoieoooiooioo": "2R",
+    "ooucoieoooioooio": "2R",
+    "coouoieoooiooioo": "1L",
+    "coouooieooiooioo": "1L",
+    "coouooieooioooio": "1L",
+    "coouoieoooioooio": "1L"
+  },
+  "33": {
+    "ooeioooiooogoouc": "4D",
+    "ooeiooogooocooui": "4D",
+    "ooegooocoooiooui": "4U",
+    "ooeiooogoocoooui": "3R"
+  },
+  "34": {
+    "oaoooouaooioaogo": "2U",
+    "oaoooouaooioogoa": "4R",
+    "oooooouaogiooaoa": "2D"
+  },
+  "35": {
+    "oooiouogoiaooioo": "3U",
+    "ooioouogoiaooioo": "1R",
+    "ooigouoooiaooioo": "4D"
+  },
+  "36": {
+    "ioooeoooacoocgoo": "1D",
+    "ioooeoooacoogooc": "4R",
+    "oiooeoooacoogooc": "1L",
+    "oiooeoooacoocgoo": "1L"
+  },
+  "37": {
+    "ocoooiooaiooagoo": "1D",
+    "ocoooioooaioagoo": "3L",
+    "oioooaooogioacoo": "2D"
+  },
+  "38": {
+    "oooouacooeagoooo": "3R",
+    "oocouaaooeogoooo": "3D",
+    "oocoaaouoeogoooo": "2R"
+  },
+  "39": {
+    "aacooecooooeoooo": "2R",
+    "oacoaecooooeoooo": "1U",
+    "oacoecoaoooeoooo": "2R"
+  },
+  "40": {
+    "ooooooouoaoiaoag": "2D",
+    "ooooooouioaoaoag": "3L",
+    "ooouooooioagaoao": "4D"
+  },
+  "41": {
+    "ooooooaoouucoiog": "3D",
+    "ooooooaocouuoiog": "3L",
+    "ooogooaocouooiou": "4U"
+  },
+  "42": {
+    "oooiuaaogoocoooi": "4U",
+    "oooiuaaooocgoooi": "3R",
+    "oooouaagoocioooi": "4D"
+  },
+  "43": {
+    "uuaaigooiooooooo": "1D",
+    "uaauigooiooooooo": "1R",
+    "oaauugooioooiooo": "1U"
+  },
+  "44": {
+    "ouacaioeogoooooo": "1D",
+    "ouaceaioogoooooo": "2L",
+    "uacoeaioogoooooo": "1R",
+    "uacoioeaogoooooo": "3L",
+    "uacooeaiogoooooo": "2R",
+    "uacooeaigooooooo": "2R",
+    "uacoaioeogoooooo": "1R",
+    "uacoaioegooooooo": "2L",
+    "uacoeaiogooooooo": "2R"
+  },
+  "45": {
+    "oiooooiooeacoooi": "2L",
+    "oiooooicoeaioooo": "4D",
+    "oiooooocoeiiooao": "3U",
+    "oioooooooeicooai": "3U",
+    "oooooiocooiioeao": "2U",
+    "oooooiicooaioeoo": "2U",
+    "oooooiioooacoeoi": "2U",
+    "oooooiooooicoeai": "2U"
+  },
+  "46": {
+    "oaooooooaocouago": "2U",
+    "oaooooooaocoagou": "4R",
+    "oaooooooaocuagoo": "4D",
+    "oaoooocoaoouagoo": "3D",
+    "oaoooocoaoooagou": "3D"
+  },
+  "47": {
+    "oiooougooeaaoooo": "1R",
+    "oigoouaooeoaoooo": "3D",
+    "oigoouaoaoeooooo": "3L",
+    "oigoouaoooeoaooo": "1U"
+  },
+  "48": {
+    "ogooooooooacuuoi": "2U",
+    "ugooooooooacouoi": "1U",
+    "uoooooooouacogoi": "1U",
+    "ugoooooocooaouoi": "3L",
+    "ugoioooocoooouoa": "4U"
+  },
+  "50": {
+    "ooioouocagagoouo": "3U",
+    "ooioouocgagaoouo": "3R",
+    "ooooougcgauaooio": "3D",
+    "ooooougcoauagoio": "1U",
+    "ooioouocoagagouo": "1U"
+  },
+  "51": {
+    "iiooiiooeioocgoo": "1D",
+    "iiooeioociooigoo": "1D",
+    "eioociooiiooigoo": "1U",
+    "iioooeiociooigoo": "2L",
+    "oiooceioiiooigoo": "1D"
+  },
+  "52": {
+    "oouauooiooiiooeg": "2L",
+    "oouguooaooiiooei": "4U",
+    "oouguooaiooiooei": "3L",
+    "oouaooiuiooiooeg": "3L",
+    "oouauooiiooiooeg": "2L",
+    "goouuooaiooiooei": "1L",
+    "goouuooaooiiooei": "1L"
+  },
+  "53": {
+    "uagoioooeacooioo": "4R",
+    "uagoioooeacoiooo": "4R",
+    "uagoioooeacooooi": "4L",
+    "ouagioooeacoiooo": "1L",
+    "ouagioooeacooioo": "1L",
+    "ouagioooeacoooio": "1L",
+    "ouagioooeacooooi": "1L",
+    "ooagiaooeocoiuoo": "2D"
+  },
+  "54": {
+    "ooucooiieooiougo": "3L",
+    "ooicoooieogiouuo": "3D",
+    "ooocoogieouiouio": "3D",
+    "oogcoouieoiiouoo": "3U",
+    "ooocoogioouieuio": "1U",
+    "ooicoooioogieuuo": "1U",
+    "ooucooiioooieugo": "1U",
+    "oogcoouiooiieuoo": "1U"
+  },
+  "55": {
+    "iuacoioiogoiuooi": "1U",
+    "iuacioioogoiuooi": "2R",
+    "ioacigiooooiuuoi": "2D",
+    "uoacigioiooiouoi": "1U",
+    "uuacioioigoioooi": "1U"
+  },
+  "56": {
+    "oouguagoeacoooug": "4L",
+    "oougagoueacoooug": "2R",
+    "oougagoueacoougo": "2R",
+    "oougagogeacuoouo": "4U",
+    "ogugaaogeocuoouo": "2D",
+    "ogugaaoueocoooug": "2D"
+  },
+  "57": {
+    "oouauagooeacooec": "3L",
+    "ouaouagooeacooec": "1R",
+    "ouaouagoeacoooec": "1R",
+    "oaaouegoooacouec": "2D",
+    "oaaoouegooacouec": "2L"
+  },
+  "58": {
+    "ooocuaeiiocggoeo": "3U",
+    "uoociaeigocgooeo": "1D",
+    "uoeciacigoegoooo": "1D",
+    "ioocgaeioocguoeo": "1D",
+    "goocoaeiuocgioeo": "1U",
+    "goecoaciuoegiooo": "1U",
+    "ioecgaciooeguooo": "1D",
+    "ioocgaeioocgoeou": "4R"
+  },
+  "59": {
+    "ccoueagioougooio": "1L",
+    "cciueaoiooggoouo": "3U",
+    "caiueooiooggocuo": "2D",
+    "caoueogioougocio": "2D",
+    "eaiuoooiooggccuo": "1D",
+    "eciuoaoiooggcouo": "1D",
+    "ecouoagioougcoio": "1D",
+    "eaouoogioougccio": "1D"
+  },
+  "60": {
+    "ugooiouaiugogooe": "4R",
+    "uoooiuuaiogoggoe": "2D",
+    "uoooiuuaiogogoeg": "4R",
+    "uoooiuuaoioggoeg": "3L",
+    "uoooiuuaoiogggoe": "3L"
+  },
+  "61": {
+    "uaaaioooeacoagoa": "4R",
+    "uaoaiocoeaooagaa": "3D",
+    "uaoaiocoeaooaaga": "4L",
+    "uaoaoioceaooaaga": "2L",
+    "uaoaiocoeagoaaao": "3D",
+    "uaoaiocoeagoaaoa": "4R",
+    "uaoaoioceagoaaoa": "2L",
+    "uaoaoioceagoaaao": "2L",
+    "uaoaoioceaooagaa": "2L"
+  },
+  "62": {
+    "oioooeaoucuciegg": "4U",
+    "oiaooeuoucgcieog": "3D",
+    "oiaooeucucggieoo": "3D",
+    "oiaooeuoucgceogi": "4R",
+    "oiaooeuocgcueogi": "3R",
+    "oiaooeuocgcuieog": "3R"
+  },
+  "63": {
+    "ooeaacucoeeioocg": "3U",
+    "ooeaacucoeeigooc": "4L",
+    "ooeaacucioeegooc": "3L",
+    "ooeaacucioeeoocg": "3L",
+    "oooaaceciouegoec": "3U"
+  },
+  "64": {
+    "ooiouagiiouieagg": "4U",
+    "ooiouagiiouiagge": "4R",
+    "ooioagiuiouiagge": "2R",
+    "ooioagiuiouieagg": "2R",
+    "ooiuagiiioueaggo": "4D"
+  },
+  "65": {
+    "oigcoeaiouagoeuc": "3D",
+    "oigceaioouagoeuc": "2R",
+    "oegceiiooaagouuc": "2U",
+    "oegcoiioeaagouuc": "1U",
+    "oigcoaioeuagoeuc": "1U"
+  },
+  "66": {
+    "oooocuaaieacgeaa": "4L",
+    "oooacuaoieaageac": "4U",
+    "oooauaocieaageac": "2R",
+    "oooauaacieaageoc": "3D"
+  },
+  "67": {
+    "uciuiegigeaaoooo": "3L",
+    "uuciiegigeaaoooo": "1L",
+    "uuciiegieaagoooo": "1L",
+    "uucoiegigeaioooa": "4U",
+    "uucoiieggeaioooa": "2L"
+  },
+  "68": {
+    "eouaociouegoiaaa": "1U",
+    "aeouociouegoiaaa": "1L",
+    "aeooociouegaiaau": "4D",
+    "aeooociouegauiaa": "4L"
+  },
+  "69": {
+    "ooucagiuiougiugo": "2R",
+    "ooucgiuaiougiugo": "2R",
+    "oouciuagiougiugo": "2L",
+    "gouciiuaiougougo": "1D",
+    "gouciiuagiouougo": "3L"
+  },
+  "70": {
+    "oaucaoiiocgiaeag": "2U",
+    "oaucaoiiocgieaga": "4R",
+    "oaucaoiicgioeaga": "3R",
+    "oaucaoiicgioaeag": "3R",
+    "aucoaoiicgioeaga": "1R",
+    "aucoaoiiocgieaga": "1R",
+    "aucoaoiiocgiaeag": "1R",
+    "aucoaoiicgioaeag": "1R"
+  },
+  "71": {
+    "oaaccuageecoeago": "1D",
+    "aacocuageecoeago": "1R",
+    "aaaocucgeegoeaco": "3D",
+    "aacocuggeecoeaao": "3D",
+    "aagocucgeeaoeaco": "3U"
+  },
+  "72": {
+    "oiuaoiiougecgeaa": "4L",
+    "oiuaoiiogecugeaa": "3R",
+    "oiuaoiiogecueaag": "3R",
+    "oiuaiioogecugeaa": "2R",
+    "oiuaiioougecgeaa": "2R",
+    "oiuaiioougeceaag": "2R",
+    "oiuaiioogecueaag": "2R",
+    "oiuaiioagecogeau": "4U"
+  },
+  "73": {
+    "ecoooiucegiceaag": "3R",
+    "ecaooioceguceaig": "3U",
+    "eiaoogoceaucecig": "2D",
+    "eioooguceaicecag": "2D",
+    "eiaoegocoaucecig": "1U",
+    "ecaoeiocoguceaig": "1U",
+    "ecooeiucogiceaag": "1U",
+    "eiooegucoaicecag": "1U"
+  },
+  "74": {
+    "uaaciuceegeciooo": "4L",
+    "uaaceiucegeciooo": "2L",
+    "uaaceiucegecoooi": "2L",
+    "aacueiucegeciooo": "1R",
+    "aacuiuceegeciooo": "1R",
+    "aacuiuceegecoooi": "1R",
+    "aacueiucegecoooi": "1R",
+    "aocueauceiecigoo": "2U"
+  },
+  "75": {
+    "iooiocuguiecieag": "1U",
+    "iooiocugcuieieag": "3L",
+    "iooicugocuieieag": "2R",
+    "iooicugouiecieag": "2R",
+    "iooocugecuigieai": "4D"
+  },
+  "76": {
+    "ccooeiooogooaooo": "1D",
+    "ccooeiooogoooooa": "4R",
+    "ccooeioogooooooa": "3R",
+    "ccooeioogoooaooo": "3R",
+    "cooceioogooooooa": "1R",
+    "cooceiooogoooooa": "1R",
+    "cooceiooogooaooo": "1R",
+    "cooceioogoooaooo": "1R",
+    "ooocciooeooogooa": "1U"
+  },
+  "77": {
+    "uooiooiiooegoooo": "1L",
+    "uoooooiiooeiooog": "4U",
+    "uoooooiioeioooog": "3R",
+    "uoogooiooeiioooo": "4U",
+    "uoogoooioeiioooo": "2L",
+    "ooiuooiioegooooo": "3R",
+    "uooiooiioegooooo": "1L",
+    "uooioooioeiooogo": "3U",
+    "uooioooioeioooog": "4L"
+  },
+  "78": {
+    "cocoeagouaooiooo": "3D",
+    "eocouagoiaoocooo": "1D",
+    "eooouacoiagocooo": "1D",
+    "eocoagouiaoocooo": "2R",
+    "eoooagcuiaoocooo": "3U"
+  },
+  "79": {
+    "oaouuoaggooooooo": "2D",
+    "oaouuoagogoooooo": "3L",
+    "oaouooagugoooooo": "1U",
+    "ooouoaaguooogooo": "1U",
+    "ooouoaaguoooogoo": "4L",
+    "oaouoagougoooooo": "2R"
+  },
+  "80": {
+    "ooooooocouaiugoo": "4D",
+    "ooocoooiouaougoo": "4D",
+    "oooiooooouaougoc": "4U",
+    "ooocoooioouaugoo": "3L",
+    "ogocoooioouauooo": "2U",
+    "ugocoooioouaoooo": "1U",
+    "uoocoooioouaogoo": "1U",
+    "uoocoooiouaoogoo": "1U",
+    "uoooooocouaiogoo": "1U",
+    "uoooooooouacogoi": "1U",
+    "uooiooooouaoogoc": "1U"
+  },
+  "81": {
+    "ooooooooouaacoea": "4L",
+    "oooooooaouaacoeo": "4D",
+    "ooeooooaouoacoao": "3U",
+    "ooeoooooouoacoaa": "3U",
+    "ooeoouoaoooacoao": "2D",
+    "ooooouoaooaacoeo": "2D",
+    "ooooouooooaacoea": "2D",
+    "ooeoouoooooacoaa": "2D",
+    "ooeoouoaoooaoaoc": "4R",
+    "oooeouoaoooaoaoc": "1L",
+    "oooeouoaoooacoao": "1L",
+    "oooeoooaouoacoao": "1L"
+  },
+  "82": {
+    "ooioooiooecoooug": "3R",
+    "ooiooocooeuoooig": "3D",
+    "ooioocoooeuoooig": "2R",
+    "oooiocoooeuoooig": "1L",
+    "oooioocooeuoooig": "1L"
+  },
+  "83": {
+    "uacooioigoioaago": "2R",
+    "uagooicigoooaaio": "3U",
+    "uagooiciooogaaio": "3R",
+    "agouoiciooogaaio": "1R",
+    "agouoicigoooaaio": "1R"
+  },
+  "84": {
+    "oeiooogouaoogoco": "3D",
+    "oeiouogogaooooco": "1D",
+    "oecouoiogagooooo": "1D",
+    "oeiouogoogaoooco": "3L",
+    "oeiooogougaoooco": "1U",
+    "oocooeiouogogaoo": "2U",
+    "oocooeiouogoogao": "4L",
+    "ooiooegouoaoogco": "3D",
+    "oecoooiouggoooao": "2D"
+  },
+  "85": {
+    "oocoaaiooogoouoo": "3D",
+    "oocoaaiooogooouo": "4L",
+    "ooioaagooouoooco": "3D",
+    "ooioaagoooouooco": "3L",
+    "aoiooagoooouooco": "1D",
+    "oocoaaiooogouooo": "4R",
+    "ooioaagooooouoco": "3D",
+    "aoiooagouoooooco": "1D",
+    "aocooaiouogooooo": "1D",
+    "aoiooagooouoooco": "1D",
+    "aocooaiooogooouo": "1D",
+    "aocooaiooogoouoo": "1D",
+    "aooooacoooioougo": "1D",
+    "ooiooagoooouaoco": "1D",
+    "ooiooagoaoouooco": "1U",
+    "aocooaiooogouooo": "4R",
+    "aoiooagooooouoco": "3D",
+    "ooiooagouoooaoco": "1D",
+    "oocooaiouogoaooo": "1D",
+    "ooiooagooouoaoco": "1D",
+    "ooiooagoaouoooco": "1U",
+    "oocooaioaogooouo": "1U",
+    "oocooaioaogoouoo": "1U",
+    "oooooacoaoioougo": "1U",
+    "oocooaiooogoaouo": "1D"
+  },
+  "86": {
+    "ooooaoouougooioo": "2L",
+    "ooouaoooougooioo": "4D",
+    "ooouaoooougoiooo": "4R",
+    "oooooouaougoiooo": "4R",
+    "ooooaoouougoiooo": "2L",
+    "ooouaoooouooiogo": "3U",
+    "ooooaoououooiogo": "3U"
+  },
+  "87": {
+    "ooouoouiooigoooo": "3D",
+    "ooouoouigooioooo": "3L",
+    "oooioouigoooooou": "4D",
+    "iooooouigoooooou": "1L",
+    "ooooiouioooogoou": "1U",
+    "ooouoooioooigoou": "4L",
+    "ooouiooooooigoou": "2L",
+    "ooouiooooooiooug": "2L",
+    "ooooiooiooougoou": "4D",
+    "ooooiooioouogoou": "3R",
+    "ooouoooioouiooog": "3D",
+    "ooouoooioouigooo": "4L",
+    "ooouiooooouigooo": "2L",
+    "ooouiooooouiooog": "2L",
+    "ooouoooiioooooug": "3L",
+    "ooouiooiooooooug": "1D",
+    "ooouiooioooogoou": "4L",
+    "oouoiooioooogoou": "1R",
+    "oouuoooioooiooog": "3U",
+    "oouuoooioooigooo": "4L",
+    "oouuiooooooigooo": "2L",
+    "oouuiooooooiooog": "2L",
+    "oouoiooiooooooug": "1R",
+    "oouooooiioooooug": "1R",
+    "oouooooioooiooug": "1R",
+    "ooouiouooooigooo": "3D",
+    "ooouiouooooiooog": "3D"
+  },
+  "88": {
+    "oooioooiuagooeco": "3R",
+    "oooioogiuacooeoo": "3D",
+    "ooiooogiuacooeoo": "1R",
+    "oioooogiuacooeoo": "1R",
+    "iooooogiuacooeoo": "1L",
+    "iooooooiuagooeco": "1L",
+    "iooooooiouagoeco": "1L",
+    "ooiooooiuagooeco": "1R",
+    "ooiooooiouagoeco": "1R",
+    "oioooooiuagooeco": "1R",
+    "oioooooiouagoeco": "1R"
+  },
+  "89": {
+    "ioooecoooiooooio": "4L",
+    "icooeiooooooooio": "2D",
+    "cooieiooooooooio": "1R",
+    "coooeioiooooooio": "4U"
+  },
+  "90": {
+    "cooceaegooaooooo": "3U",
+    "eoocoaegooaocooo": "1D",
+    "eoecoaagoooocooo": "1D",
+    "ceoooaegooaocooo": "1L",
+    "ceeooaagoooocooo": "3D"
+  },
+  "91": {
+    "couaoioioioeagoo": "1L",
+    "cooaoiuioioeagoo": "3U",
+    "oooaoiuiaioecgoo": "1D",
+    "oouaoioiaioecgoo": "1D",
+    "oooaiuioaioecgoo": "2R",
+    "oooaiuooaiiecgoo": "3U",
+    "aoooiuooaiiecgoo": "1L",
+    "aoooiuioaioecgoo": "1L",
+    "aooooiuiaioecgoo": "1L"
+  },
+  "92": {
+    "uooiooiiooegoooo": "1L",
+    "uooioooiooigooeo": "3U",
+    "oooiuooiooigooeo": "1U",
+    "oooiuoiiooegoooo": "1U",
+    "oooiuooigooiooeo": "3L",
+    "oooiiuoogooiooeo": "2L",
+    "oooiiuooooigooeo": "2L",
+    "iooiguoooooiooeo": "1D"
+  },
+  "93": {
+    "ouacagugougoiooo": "4R",
+    "ouacagugougooooi": "4R",
+    "ouacagugougoooio": "4L",
+    "couaagugougooooi": "1L",
+    "couaagugougoiooo": "1L",
+    "couaagugougooioo": "1L",
+    "couaagugougoooio": "1L",
+    "couiaguaouggoooo": "4U",
+    "aouioguaouggcooo": "1D",
+    "aouaogugougocooi": "1D",
+    "aouiguaoouggcooo": "2R"
+  },
+  "94": {
+    "ooioooecgaaaoooo": "3L",
+    "ooiooecogaaaoooo": "2R",
+    "ooiooecoaaagoooo": "2R",
+    "ooiooecogaaooooa": "4U",
+    "ooiooecoogaaoooa": "3L",
+    "ooioecooogaaoooa": "2R",
+    "ooioecoogaaooooa": "2R",
+    "ooioecoogaaaoooo": "2R",
+    "ooiocooegaaaoooo": "2L",
+    "ooiocooeaaagoooo": "2L",
+    "ooioecooaaagoooo": "2R"
+  },
+  "95": {
+    "ooucooieoiooooio": "3R",
+    "ooicoooeoiiooouo": "3D",
+    "ooicoooeiioooouo": "3R",
+    "ooicoooeoiooiouo": "1U",
+    "ooucooieooiooioo": "4R",
+    "ooucooieooioiooo": "4R",
+    "ooucooieooiooooi": "4L",
+    "ooucooieoiooiooo": "3R",
+    "ooucooieoioooioo": "3R",
+    "ooucooieoioooooi": "3R",
+    "ooicoooeioooiouo": "3R",
+    "ooucooieioooiooo": "3R",
+    "ooucooieoooiiooo": "3L",
+    "ooucooieoooioioo": "3L",
+    "ooucooieoooiooio": "3L",
+    "ooucooieoooioooi": "3L",
+    "ooucooieiooooioo": "3R",
+    "ooucooieioooooio": "3R",
+    "ooucooieiooooooi": "3R",
+    "ooicoooeooiioouo": "3D",
+    "ooicoooeiooioouo": "3L",
+    "ooicoooeoooiiouo": "1U",
+    "ioicoooeooooiouo": "1U",
+    "ioucooieooooiooo": "1U",
+    "ooucooieoooooiio": "2U",
+    "ooucooieooooiioo": "4R",
+    "ioucooieoooooioo": "1U"
+  },
+  "96": {
+    "ucooieaoiooagooo": "4U",
+    "ucooieaoooaigooo": "3R",
+    "ucooeaoiooaigooo": "2R",
+    "ucooeaoiiooagooo": "2R",
+    "ucooieaaoooigooo": "3R",
+    "ucooeaaioooigooo": "2R",
+    "ucooeaaiiooogooo": "2R",
+    "ucooaoieooaigooo": "2R",
+    "ucoooieaooaigooo": "2L",
+    "ucoooieaiooagooo": "2L",
+    "ucooaoieiooagooo": "2R",
+    "oucoaoieooaigooo": "1L",
+    "oucoeaoiooaigooo": "1L",
+    "oucoieaoooaigooo": "1L",
+    "oucoieaoiooagooo": "1L",
+    "oucoieaaiooogooo": "1L",
+    "oucoeaoiiooagooo": "1L",
+    "oucooieaooaigooo": "1L",
+    "oucooieaiooagooo": "1L",
+    "oucooieaaiooogoo": "1D",
+    "oucooieaaioogooo": "4R",
+    "oucooieaiooaogoo": "3R",
+    "oucooieaoaiogooo": "3L",
+    "oucooieaoaioogoo": "3L",
+    "oucooieaooaiogoo": "3R",
+    "oucoaoieiooagooo": "1L",
+    "oucoaoieaioogooo": "2L",
+    "oucoaoieaiooogoo": "2L",
+    "oucoaoieiooaogoo": "2L",
+    "oucoaoieoaiogooo": "2L",
+    "oucoaoieoaioogoo": "2L",
+    "oucoaoieooaiogoo": "2L",
+    "oocoauieooaigooo": "2U",
+    "oocoauieiooagooo": "2U"
+  },
+  "97": {
+    "oeecoociooegoioo": "2D",
+    "oeecoociooegiooo": "4R",
+    "eecooociooegiooo": "1R",
+    "eecooociooegoioo": "1R",
+    "eeoooocioocgioeo": "3U"
+  },
+  "98": {
+    "oooooucogioaooec": "3R",
+    "oooooucooioagoec": "1U",
+    "oooooucooioaoecg": "4R",
+    "oooooucoioaooecg": "3R",
+    "oooooucoioaogoec": "3R",
+    "oooooucoagiooeco": "4R",
+    "oooooucogioaoeco": "3R",
+    "oooooucoioagoeco": "3R",
+    "oooooucooagioeco": "3L",
+    "oooooucooagiooec": "3L",
+    "oooooucoioagooec": "3R",
+    "ooooooucioaooecg": "2L",
+    "ooooooucoioaoecg": "2L",
+    "ooooooucgioaooec": "2L",
+    "ooooooucagioooec": "2L",
+    "ooooooucoioagoec": "1U",
+    "ooooooucioaogoec": "2L",
+    "ooooooucooaoiecg": "1U",
+    "oooooucoooaoiecg": "1U",
+    "oooooucoooagieco": "1U",
+    "ooooooucgooaoiec": "2U",
+    "ooooooucoooagiec": "1U",
+    "ooooooucoooaiecg": "4R",
+    "ooooooucooaogiec": "3R"
+  },
+  "99": {
+    "oacoecioaegooooo": "1U",
+    "oacoeciooaegoooo": "3L",
+    "oacooecioaegoooo": "2L",
+    "oacooeciaegooooo": "2L",
+    "oacioecgoaeooooo": "4D"
+  },
+  "100": {
+    "uaaaioucagieoooi": "3R",
+    "auaaioucagieoooi": "1L",
+    "auaaiouceagioooi": "1L",
+    "auoaioacagueooii": "3U",
+    "auoaoaciagueooii": "2R",
+    "ouoaaaciogueaoii": "1D",
+    "ouoaaacigueoaoii": "3R"
+  },
+  "101": {
+    "cugueciioegeoooo": "1L",
+    "cogueuiiocgeoeoo": "2U",
+    "cogueuiiocgeooeo": "4L",
+    "coguuiieocgeooeo": "2R",
+    "coguuiieocgeoeoo": "2R",
+    "cogeuiieocgoooeu": "4D"
+  }
+}

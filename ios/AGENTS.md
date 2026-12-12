@@ -59,20 +59,20 @@ unabhängig vom Levelmodus. Just Play startet mit zehn Sekunden.
 - SwiftUI, Spielbrett und Design: `SOPA/view/PuzzleBoard.swift`, `SOPA/view/LevelMode/`, `SOPA/Baukasten.xcassets`
 - JustPlay-Logik: `SOPA/JustPlay/JustPlayService.swift`
 - Level/Unlocking: `SOPA/helper/LevelServiceImp.swift`
-- Level-Content: `SOPA/levels/`
+- Level-Content: `SOPA/levels/`, Reihenfolge und Kapitel: `SOPA/manager/Campaign.swift`
 
 ## Bekannte Stolpersteine
 - **Tests in Xcode-Projekt eintragen**: neue Testdateien muessen in `SOPA.xcodeproj/project.pbxproj` als FileReference + BuildFile + Sources-Phase enthalten sein.
-- **CoreData Klassenkonflikt im Testhost**: `LevelInfoMO`/`JustPlayResults` werden in App + Test-Bundle geladen. Tests sollten CoreData-kritische Pfade moeglichst vermeiden oder als reine Logiktests gebaut werden.
+- **Core Data im Testhost**: Das Testtarget importiert SOPA ueber `@testable`. App-Quellen und Datenmodell nur im App-Target kompilieren, damit die Klassen nicht doppelt geladen werden.
 
 ## Aktueller Teststatus (Stand)
 - Erweiterte Tests vorhanden fuer:
   - JustPlay Score/Timer-Basislogik
   - JustPlay Highscore-Persistenz
-  - Unlocking-Regel (highest solved + 1) als pure Logik
+  - Freischaltung und sortierte Spielstaende in einer In-Memory-Datenbank
   - StarCalculator Grenzwerte
   - GameService-Verhalten bei bereits geloestem Puzzle
-  - Baukasten-Ressourcen, Tutorial, Neustart und Level 93
+  - Baukasten-Ressourcen, Tutorial, Neustart, Drag, Undo, Wasserfluss und alle 100 Level
 
 ## Arbeitsregeln fuer Aenderungen
 - Keine unbeabsichtigten Aenderungen ausserhalb dieses iOS-Projekts.
