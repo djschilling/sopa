@@ -2,10 +2,19 @@ name: iOS CI
 
 on:
   push:
-    branches:
-      - '**'
+    branches: ['**']
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-ci.yml'
   pull_request:
+    paths:
+      - 'ios/**'
+      - '.github/workflows/ios-ci.yml'
   workflow_dispatch:
+
+defaults:
+  run:
+    working-directory: ios
 
 concurrency:
   group: ios-ci-${{ github.workflow }}-${{ github.ref }}
@@ -128,5 +137,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: xcresult
-          path: TestResults.xcresult
+          path: ios/TestResults.xcresult
           if-no-files-found: ignore

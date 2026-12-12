@@ -25,7 +25,7 @@ Guidelines for contributors and coding agents working in this repository.
 
 1. Use JDK 21 in Android Studio (`Gradle JDK`).
 2. Ensure SDK platform for API 35 is installed.
-3. Build from repository root.
+3. Build from the `android/` directory.
 
 ## Common Commands
 
@@ -42,7 +42,7 @@ Release bundle output:
 - `app/build/outputs/bundle/release/app-release.aab`
 
 Release signing:
-- Configure local `keystore.properties` in repo root with:
+- Configure local `keystore.properties` in `android/` with:
   - `storeFile=...`
   - `keyAlias=...`
   - `storePassword=...`

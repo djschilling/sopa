@@ -18,6 +18,8 @@ Minimal marketing/support website for **SOPA**, a puzzle game.
 
 ## Development
 
+Run the commands below from `website/`.
+
 ```bash
 npm install
 npm run dev
@@ -38,10 +40,10 @@ Build output is generated in `dist/`.
 
 This repo is configured for a Cloudflare Worker static assets deploy using Wrangler.
 
-1. In Cloudflare, create/connect the project to this GitHub repository.
+1. Connect the Cloudflare project to `djschilling/sopa` and set the root directory to `website`.
 2. Use `npm run build` as the build command.
 3. Use `npm run deploy` as the deploy command.
-4. Ensure your production branch is `main`.
+4. Ensure your production branch is `master`.
 
 Notes:
 - `wrangler.toml` is configured to publish `dist/` as static assets.

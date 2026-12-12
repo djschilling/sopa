@@ -1,7 +1,7 @@
 # AGENTS.md - SOPA iOS
 
 ## Scope
-Diese Datei gilt fuer dieses Repo (`sopa-ios`).
+Diese Datei gilt fuer `ios/`. Alle Projektbefehle von dort aus starten.
 
 ## Projektziel
 SOPA iOS soll in der **Spiellogik** Android-Verhalten erreichen (UI darf abweichen).

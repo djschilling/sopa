@@ -2,10 +2,10 @@
 
 [Download](https://play.google.com/store/apps/details?id=com.sopaapp) in Play Store.
 
-* [Overview](https://github.com/pongo710/sopa/#overview)
-* [Gamemodes](https://github.com/pongo710/sopa/#gamemodes)
-* [Development](https://github.com/pongo710/sopa/#development)
-* [License](https://github.com/pongo710/sopa/#license)
+* [Overview](#overview)
+* [Gamemodes](#gamemodes)
+* [Development](#development)
+* [License](#license)
 
 ## Overview ##
 
@@ -19,8 +19,8 @@ As soon as the tubes connect the two doors a level is done.
 
 ## Gamemodes ##
 
-* [Levelmode](https://github.com/pongo710/sopa/#levelmode)
-* [Justplay](https://github.com/pongo710/sopa/#justplay)
+* [Levelmode](#levelmode)
+* [Justplay](#justplay)
 
 ### Levelmode ###
 
@@ -39,12 +39,14 @@ For each level the player gets points. The number of points is calculated with t
 
 ## Development ##
 
+Run the following commands from `android/`.
+
 ### Requirements ###
 
 - JDK 21 recommended (JDK 17+ required)
 - Android SDK Platform 35
-- Gradle wrapper (included, version 9.1.0)
-- Android Gradle Plugin 9.0.0
+- Gradle wrapper (included, version 9.4.1)
+- Android Gradle Plugin 9.2.1
 
 ### Tests ###
 
@@ -101,4 +103,4 @@ Notes:
 
 ## License ##
 
-[Sopa](https://github.com/pongo710/sopa) is licensed under the Apache License, Version 2.0. See [LICENSE](https://github.com/pongo710/sopa/blob/master/LICENSE.txt) for the full license text.
+SOPA is licensed under the [Apache License, Version 2.0](LICENSE.txt).

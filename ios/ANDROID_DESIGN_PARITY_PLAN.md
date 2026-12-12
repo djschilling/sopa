@@ -1,6 +1,6 @@
 # iOS ↔ Android Design-Parität – Aufgabenplan
 
-Ziel: Das aktuelle **Android-Design** (siehe `sopa-android/pr/dev-screenshots/`) auf iOS
+Ziel: Das aktuelle **Android-Design** (siehe `../android/pr/dev-screenshots/`) auf iOS
 übernehmen. Grundlage dieses Plans ist ein Vergleich der 7 Android-Referenz-Screens mit
 dem aktuellen iOS-Zustand (Branch `backup/ios-ui-level-overview-2026-02-25`).
 

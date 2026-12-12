@@ -1,12 +1,10 @@
 # Sopa #
 
 
-[![Build Status](https://travis-ci.org/djschilling/SOPA-iOS.svg?branch=master)](https://travis-ci.org/djschilling/SOPA-iOS)
-
-* [Overview](https://github.com/djschilling/SOPA-iOS/#overview)
-* [Gamemodes](https://github.com/djschilling/SOPA-iOS/#gamemodes)
-* [Development](https://github.com/djschilling/SOPA-iOS/#development)
-* [License](https://github.com/djschilling/SOPA-iOS/#license)
+* [Overview](#overview)
+* [Gamemodes](#gamemodes)
+* [Development](#development)
+* [License](#license)
 
 ## Overview ##
 
@@ -20,8 +18,8 @@ As soon as the tubes connect the two doors a level is done.
 
 ## Gamemodes ##
 
-* [Levelmode](https://github.com/djschilling/SOPA-iOS/#levelmode)
-* [Justplay](https://github.com/djschilling/SOPA-iOS/#justplay)
+* [Levelmode](#levelmode)
+* [Justplay](#justplay)
 
 ### Levelmode ###
 
@@ -40,8 +38,16 @@ For each level the player gets points. The number of points is calculated with t
 
 ## Development ##
 
+Run the following commands from `ios/`.
+
 ### Tests ###
+
+Open `SOPA.xcodeproj` in Xcode or use an installed simulator from the command line.
+
+```bash
+xcodebuild -project SOPA.xcodeproj -scheme SOPA -destination 'platform=iOS Simulator,name=iPhone 17 Pro' test
+```
 
 ## License ##
 
-[Sopa](https://github.com/djschilling/SOPA-iOS) is licensed under the Apache License, Version 2.0. See [LICENSE](https://github.com/djschilling/SOPA-iOS/blob/master/LICENSE) for the full license text.
+SOPA is licensed under the [Apache License, Version 2.0](LICENSE).

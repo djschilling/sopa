@@ -29,7 +29,7 @@ These instructions apply to the entire `website/` project.
 
 ## Validation
 
-Before finishing, run:
+Before finishing, run from `website/`:
 
 ```bash
 npm run build
