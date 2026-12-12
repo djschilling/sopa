@@ -52,7 +52,7 @@ class Reminder : BroadcastReceiver() {
         )
             return
         val nm = context.getSystemService(NotificationManager::class.java)
-        val title = t("Tagesrätsel", "Daily Puzzle")
+        val title = context.getString(R.string.daily_puzzle)
         if (Build.VERSION.SDK_INT >= 26)
             nm.createNotificationChannel(
                 NotificationChannel("daily", title, NotificationManager.IMPORTANCE_DEFAULT)
@@ -72,9 +72,7 @@ class Reminder : BroadcastReceiver() {
                 .setContentTitle("SOPA · $title")
                 .setContentIntent(tap)
                 .setAutoCancel(true)
-                .setContentText(
-                    t("Dein tägliches Rätsel wartet auf dich.", "Your daily puzzle is ready.")
-                )
+                .setContentText(context.getString(R.string.daily_ready))
                 .build(),
         )
     }
@@ -152,9 +150,9 @@ fun Context.report(game: Game) {
 
 fun Context.shareDaily(day: Int, moves: Int, goal: Int, streak: Int) {
     val rating = stars(moves, goal)
-    val title = t("Tagesrätsel", "Daily Puzzle") + " #$day"
-    val result = t("$moves Züge · Ziel $goal", "$moves moves · Target $goal")
-    val series = t("Serie: $streak", "Streak: $streak")
+    val title = getString(R.string.daily_puzzle) + " #$day"
+    val result = resources.getQuantityString(R.plurals.daily_score, moves, moves, goal)
+    val series = getString(R.string.streak_value, streak)
     val image = createBitmap(1080, 1080)
     val canvas = Canvas(image)
     val p =
@@ -199,7 +197,7 @@ fun Context.shareDaily(day: Int, moves: Int, goal: Int, streak: Int) {
     share(
         "SOPA · $title\n" +
             "⭐".repeat(rating) +
-            "\n$result\n$series\nhttps://sopaapp.com/#tagesraetsel",
+            "\n$result\n$series\n${getString(R.string.website)}#tagesraetsel",
         file,
         "image/png",
     )

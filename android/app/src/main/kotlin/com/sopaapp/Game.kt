@@ -14,12 +14,9 @@ import androidx.lifecycle.viewModelScope
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.ZoneOffset
-import java.util.Locale
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
-
-fun t(de: String, en: String) = if (Locale.getDefault().language == "de") de else en
 
 enum class Page {
     HOME,
@@ -98,7 +95,7 @@ class Game(val app: Application) : AndroidViewModel(app) {
     var blitz by mutableStateOf(Blitz())
     var record by mutableStateOf(false)
     var countdown by mutableIntStateOf(3)
-    var unlocked by mutableStateOf(emptyList<String>())
+    var unlocked by mutableStateOf(emptyList<Int>())
     var active by mutableStateOf(false)
     var completedChapter by mutableIntStateOf(-1)
     var collectionOrigin = Page.HOME
@@ -424,9 +421,9 @@ class Game(val app: Application) : AndroidViewModel(app) {
         unlocked =
             styles
                 .filter { it.threshold > old.total && it.threshold <= progress.total }
-                .map { it.name } +
+                .map { it.nameRes } +
                 progress.milestones(today).mapIndexedNotNull { i, (n, goal) ->
-                    achievementNames()[i].takeIf { oldGoals[i].first < goal && n >= goal }
+                    achievementNames[i].takeIf { oldGoals[i].first < goal && n >= goal }
                 }
         sync()
     }
@@ -461,14 +458,15 @@ class Game(val app: Application) : AndroidViewModel(app) {
     var syncPath by mutableStateOf(saved("sync"))
         private set
 
-    var syncMessage by mutableStateOf("")
+    var syncMessage by mutableStateOf<Int?>(null)
+        private set
     private val syncLock = Mutex()
 
     fun disconnect() {
         val uri = syncPath
         syncPath = null
         store("sync", null)
-        syncMessage = ""
+        syncMessage = null
         if (uri != null)
             runCatching {
                 app.contentResolver.releasePersistableUriPermission(
@@ -483,7 +481,7 @@ class Game(val app: Application) : AndroidViewModel(app) {
         viewModelScope.launch {
             syncLock.withLock {
                 if (chosen == null && syncPath != path) return@withLock
-                syncMessage = t("Abgleich läuft …", "Syncing…")
+                syncMessage = R.string.syncing
                 try {
                     val uri = path.toUri()
                     val local = progress
@@ -509,15 +507,11 @@ class Game(val app: Application) : AndroidViewModel(app) {
                             !round.solved
                     )
                         go(Page.DAILY)
-                    syncMessage = t("Abgeglichen", "Up to date")
+                    syncMessage = R.string.up_to_date
                     if (merged != progress) sync()
                 } catch (e: Exception) {
                     if (e is CancellationException) throw e
-                    syncMessage =
-                        t(
-                            "Abgleich fehlgeschlagen. Lokaler Stand bleibt erhalten.",
-                            "Sync failed. Local progress kept.",
-                        )
+                    syncMessage = R.string.sync_failed
                 }
             }
         }

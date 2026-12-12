@@ -1,11 +1,9 @@
 package com.sopaapp
 
+import androidx.annotation.StringRes
 import androidx.compose.ui.graphics.Color
 
-class Style(val threshold: Int, val de: String, val en: String, vararg colors: Long) {
-    val name
-        get() = t(de, en)
-
+class Style(val threshold: Int, @get:StringRes val nameRes: Int, vararg colors: Long) {
     val dark = threshold == 75 || threshold == 300
     val cream = Color(colors[0])
     val paper = Color(colors[1])
@@ -31,8 +29,7 @@ val styles =
     listOf(
         Style(
             0,
-            "Baukasten",
-            "Baukasten",
+            R.string.blocks,
             0xfffff0d6,
             0xfffffbef,
             0xff3b2540,
@@ -54,8 +51,7 @@ val styles =
         ),
         Style(
             30,
-            "Pastell",
-            "Pastel",
+            R.string.pastel,
             0xffffeff5,
             0xfffffaff,
             0xff452d54,
@@ -77,8 +73,7 @@ val styles =
         ),
         Style(
             75,
-            "Nacht",
-            "Night blocks",
+            R.string.night,
             0xff13182c,
             0xff29304d,
             0xfff7f5ff,
@@ -100,8 +95,7 @@ val styles =
         ),
         Style(
             150,
-            "Holz",
-            "Wooden toys",
+            R.string.wood,
             0xfff9e4c3,
             0xffffefd7,
             0xff412519,
@@ -123,8 +117,7 @@ val styles =
         ),
         Style(
             225,
-            "Linienplan",
-            "Transit map",
+            R.string.transit,
             0xffeff4f7,
             0xffffffff,
             0xff102944,
@@ -146,8 +139,7 @@ val styles =
         ),
         Style(
             300,
-            "Gold",
-            "Golden edition",
+            R.string.gold,
             0xff211c1a,
             0xff39302c,
             0xfffff1cc,
@@ -169,21 +161,21 @@ val styles =
         ),
     )
 
-fun achievementNames() =
+val achievementNames =
     listOf(
-        t("10 perfekte Level in Folge", "10 perfect levels in a row"),
-        t("Ein Kapitel abschließen", "Finish a chapter"),
-        t("100 Sterne sammeln", "Collect 100 stars"),
-        t("7 Tagesrätsel in Folge", "Solve 7 dailies in a row"),
-        t("Alle 300 Sterne sammeln", "Collect all 300 stars"),
+        R.string.perfect_run,
+        R.string.finish_chapter,
+        R.string.collect_hundred,
+        R.string.solve_seven,
+        R.string.collect_all,
     )
 
-fun chapterName(index: Int) =
+val chapterNames =
     listOf(
-        t("Erste Schritte", "First steps"),
-        t("Um die Ecke", "Around the bend"),
-        t("Über den Rand", "Wrap around"),
-        t("Verbindungen", "Connections"),
-        t("Vorausdenken", "Think ahead"),
-        t("Meisterwerke", "Masterworks"),
-    )[index]
+        R.string.first_steps,
+        R.string.around_bend,
+        R.string.wrap_around,
+        R.string.connections,
+        R.string.think_ahead,
+        R.string.masterworks,
+    )

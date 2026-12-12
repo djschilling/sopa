@@ -156,7 +156,9 @@ private struct ReminderSettings: View {
                 }
                 let content = UNMutableNotificationContent()
                 content.title = "SOPA"
-                content.body = localized("Ready for today’s puzzle?")
+                content.body = NSString.localizedUserNotificationString(
+                    forKey: "Ready for today’s puzzle?", arguments: nil
+                )
                 content.sound = .default
                 let components = Calendar.current.dateComponents([.hour, .minute], from: time)
                 let trigger = UNCalendarNotificationTrigger(dateMatching: components, repeats: true)

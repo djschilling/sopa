@@ -13,7 +13,7 @@ struct RatingNote: View {
                     Text(localized(extra == 1 ? "%d fewer move for 3 stars" : "%d fewer moves for 3 stars", extra))
                 }
                 if round.starLimit < 3 {
-                    Text(extra == 0 ? "Try without hints for 3 stars." : "You also need a run without hints.")
+                    Text(localized(extra == 0 ? "Try without hints for 3 stars." : "You also need a run without hints."))
                 }
             }
             .font(.rounded(width * 0.041))
@@ -48,7 +48,7 @@ struct ChapterCelebration: View {
                     Image(systemName: progress.perfect ? "medal.fill" : "trophy.fill")
                         .font(.system(size: w * 0.21)).foregroundStyle(palette.gold)
                         .shadow(color: Color(rgb: 0xd27518), radius: 0, y: 4)
-                    Text(progress.perfect ? "Perfect chapter!" : "Chapter complete!")
+                    Text(localized(progress.perfect ? "Perfect chapter!" : "Chapter complete!"))
                         .font(.rounded(w * 0.083, .heavy)).lineLimit(1).minimumScaleFactor(0.7)
                     HStack {
                         Label("\(progress.solved)/\(progress.chapter.ids.count)", systemImage: "checkmark.circle.fill")
@@ -57,7 +57,7 @@ struct ChapterCelebration: View {
                     }.padding(w * 0.05)
                         .background(Block(color: .mint, radius: w * 0.05, depth: 4))
                     HStack {
-                        Text("Level \(round.number)")
+                        Text(localized("Level %d", round.number))
                         Stars(count: result.stars, size: w * 0.05)
                     }
                     RatingNote(round: round, result: result, width: w)

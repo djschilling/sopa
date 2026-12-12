@@ -20,6 +20,7 @@ import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalResources
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
@@ -71,48 +72,45 @@ fun Game.Settings() {
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) {
             it?.let { uri -> sync(uri) }
         }
-    Sheet(t("Einstellungen", "Settings")) {
+    Sheet(stringResource(R.string.settings)) {
         CardBody {
-            Toggle(t("Ton", "Sound"), sound) { toggleSound() }
+            Toggle(stringResource(R.string.sound), sound) { toggleSound() }
             HorizontalDivider(color = palette.sand)
-            Toggle(t("Haptik", "Haptics"), haptics) { toggleHaptics() }
+            Toggle(stringResource(R.string.haptics), haptics) { toggleHaptics() }
         }
-        Key(t("Designs & Erfolge", "Designs & achievements"), icons.EmojiEvents, palette.mint) {
+        Key(stringResource(R.string.designs_achievements), icons.EmojiEvents, palette.mint) {
             go(Page.COLLECTION)
         }
-        Key(t("Statistik", "Statistics"), icons.BarChart, palette.orange) { go(Page.STATS) }
+        Key(stringResource(R.string.statistics), icons.BarChart, palette.orange) { go(Page.STATS) }
         CardBody {
-            Label(t("Spielstände abgleichen", "Sync progress"), 20)
+            Label(stringResource(R.string.sync_progress), 20)
             Label(
-                t(
-                    "Erstelle eine Datei im Cloud-Speicher und öffne sie auf deinem anderen Android-Gerät. Bestwerte, Tagesrätsel und Blitz-Rekorde werden zusammengeführt. Statistik und laufende Spiele bleiben lokal.",
-                    "Create a file in cloud storage and open it on your other Android device. Level records, daily results and Blitz scores merge. Statistics and unfinished puzzles stay local.",
-                ),
+                stringResource(R.string.sync_details),
                 15,
                 palette.secondary,
                 lines = 10,
             )
-            if (syncMessage.isNotEmpty()) Label(syncMessage, 16, palette.tint)
+            syncMessage?.let { Label(stringResource(it), 16, palette.tint) }
             if (syncPath == null) {
-                Key(t("Datei anlegen", "Create file"), icons.Add, palette.mint) {
+                Key(stringResource(R.string.create_file), icons.Add, palette.mint) {
                     create.launch("SOPA.json")
                 }
-                Key(t("Datei verbinden", "Connect file"), icons.FolderOpen, palette.purple) {
+                Key(stringResource(R.string.connect_file), icons.FolderOpen, palette.purple) {
                     open.launch(arrayOf("*/*"))
                 }
             } else {
-                Key(t("Jetzt abgleichen", "Sync now"), icons.Sync, palette.mint) { sync() }
+                Key(stringResource(R.string.sync_now), icons.Sync, palette.mint) { sync() }
                 TextButton(onClick = { disconnect() }) {
-                    Label(t("Verbindung trennen", "Disconnect"), 16)
+                    Label(stringResource(R.string.disconnect), 16)
                 }
             }
         }
-        Key("Credits", icons.People, palette.purple) { go(Page.CREDITS) }
-        Key(t("SOPA teilen", "Share SOPA"), icons.Share) {
-            context.share(t("Spiele SOPA!", "Play SOPA!") + " https://sopaapp.com/")
+        Key(stringResource(R.string.credits), icons.People, palette.purple) { go(Page.CREDITS) }
+        Key(stringResource(R.string.share_sopa), icons.Share) {
+            context.share(context.getString(R.string.play_sopa) + " " + context.getString(R.string.website))
         }
-        ExternalLink(t("Datenschutzerklärung", "Privacy policy"), "https://sopaapp.com/privacy/")
-        ExternalLink(t("@sopagame folgen", "Follow @sopagame"), "https://twitter.com/sopagame")
+        ExternalLink(stringResource(R.string.privacy_policy), stringResource(R.string.privacy_url))
+        ExternalLink(stringResource(R.string.follow), "https://twitter.com/sopagame")
     }
 }
 
@@ -120,12 +118,12 @@ fun Game.Settings() {
 fun Game.Credits() {
     val resources = LocalResources.current
     var license by remember { mutableStateOf(false) }
-    Sheet("Credits") {
+    Sheet(stringResource(R.string.credits)) {
         Logo(Modifier.fillMaxWidth(.88f))
         CardBody {
-            Label(t("Entwicklung", "Development"), 17, palette.secondary)
+            Label(stringResource(R.string.development), 17, palette.secondary)
             Label("David Schilling · @schillda710\nRaphael Schilling · @ubuntius", 17)
-            Label("Design", 17, palette.secondary)
+            Label(stringResource(R.string.design), 17, palette.secondary)
             Label("Raphael Schilling · @ubuntius", 17)
             TextButton(onClick = { license = !license }) {
                 Label("Nunito · SIL Open Font License", 15, palette.tint)
@@ -142,16 +140,16 @@ fun Game.Credits() {
                     align = TextAlign.Start,
                 )
         }
-        ExternalLink("sopaapp.com", "https://sopaapp.com/")
+        ExternalLink("sopaapp.com", stringResource(R.string.website))
     }
 }
 
 @Composable
 fun Game.Collection() {
     val count = progress.total
-    Sheet(t("Sammlung", "Collection")) {
+    Sheet(stringResource(R.string.collection)) {
         Label("$count / 300 ★", 30, palette.tint)
-        Label(t("Designs", "Designs"), 20)
+        Label(stringResource(R.string.designs), 20)
         styles.forEachIndexed { index, c ->
             val available = count >= c.threshold
             Block(
@@ -178,10 +176,10 @@ fun Game.Collection() {
                         }
                     }
                     Column(Modifier.weight(1f)) {
-                        Label(c.name, 18, c.ink, align = TextAlign.Start)
+                        Label(stringResource(c.nameRes), 18, c.ink, align = TextAlign.Start)
                         Label(
-                            if (index == style) t("Ausgewählt", "Selected")
-                            else if (available) t("Auswählen", "Select")
+                            if (index == style) stringResource(R.string.style_selected)
+                            else if (available) stringResource(R.string.select)
                             else c.threshold.toString() + " ★",
                             15,
                             c.secondary,
@@ -196,8 +194,7 @@ fun Game.Collection() {
                 }
             }
         }
-        Label(t("Erfolge", "Achievements"), 20)
-        val titles = achievementNames()
+        Label(stringResource(R.string.achievements), 20)
         progress.milestones(today).forEachIndexed { i, (amount, goal) ->
             CardBody {
                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -207,7 +204,7 @@ fun Game.Collection() {
                         color = if (amount >= goal) palette.gold else palette.sand,
                     )
                     Label(
-                        titles[i],
+                        stringResource(achievementNames[i]),
                         16,
                         modifier = Modifier.weight(1f).padding(horizontal = 8.dp),
                         align = TextAlign.Start,
@@ -240,45 +237,42 @@ fun Game.Statistics() {
     val all = levels + (-4..-1).map(::metrics)
     val wins = levels.sumOf { it.wins }
     val seconds = all.sumOf { it.millis } / 1000
-    Sheet(t("Statistik", "Statistics")) {
+    Sheet(stringResource(R.string.statistics)) {
         Row {
-            Stat(t("Perfekt", "Perfect"), progress.levels.count { it.value.stars == 3 }, 25)
-            Stat(t("Beste Serie", "Best streak"), progress.streaks(today).second, 25)
-            Stat(t("Blitz-Rekord", "Best Blitz"), progress.high, 25)
+            Stat(stringResource(R.string.perfect), progress.levels.count { it.value.stars == 3 }, 25)
+            Stat(stringResource(R.string.best_streak), progress.streaks(today).second, 25)
+            Stat(stringResource(R.string.best_blitz), progress.high, 25)
         }
         CardBody {
-            Label(t("Sterne je Kapitel", "Stars by chapter"), 20)
+            Label(stringResource(R.string.stars_by_chapter), 20)
             for (i in chapters.indices) {
                 val n = chapters[i].sumOf { progress.levels[it]?.stars ?: 0 }
                 val max = chapters[i].size * 3
-                DataLine(chapterName(i), "$n / $max")
+                DataLine(stringResource(chapterNames[i]), "$n / $max")
                 Meter(n, max)
             }
         }
         CardBody {
-            Label(t("Auf diesem Gerät", "On this device"), 20)
-            DataLine(t("Gelöste Rätsel", "Puzzles solved"), all.sumOf { it.wins }.toString())
-            DataLine(t("Züge", "Moves"), all.sumOf { it.moves }.toString())
+            Label(stringResource(R.string.local_stats), 20)
+            DataLine(stringResource(R.string.puzzles_solved), all.sumOf { it.wins }.toString())
+            DataLine(stringResource(R.string.moves), all.sumOf { it.moves }.toString())
             DataLine(
-                t("Spielzeit", "Play time"),
+                stringResource(R.string.play_time),
                 "%d:%02d:%02d".format(seconds / 3600, seconds / 60 % 60, seconds % 60),
             )
-            DataLine(t("Verwendete Tipps", "Hints used"), all.sumOf { it.hints }.toString())
+            DataLine(stringResource(R.string.hints_used), all.sumOf { it.hints }.toString())
             DataLine(
-                t("Level ohne Tipps gelöst", "Level solves without hints"),
+                stringResource(R.string.unassisted),
                 if (wins == 0) "—"
                 else (100.0 * levels.sumOf { it.unassisted } / wins).roundToInt().toString() + " %",
             )
         }
         Label(
-            t(
-                "Wiederholungen zählen mit. Der CSV-Bericht enthält deine lokalen Spieldaten pro Level.",
-                "Includes replays. The CSV report contains local play statistics for each level.",
-            ),
+            stringResource(R.string.report_info),
             15,
             palette.secondary,
         )
-        Key(t("CSV exportieren", "Export CSV"), icons.Share, palette.mint) {
+        Key(stringResource(R.string.export_csv), icons.Share, palette.mint) {
             context.report(this@Statistics)
         }
     }

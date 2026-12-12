@@ -18,6 +18,7 @@ import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
@@ -113,7 +114,7 @@ fun RoundKey(icon: ImageVector, desc: String, color: Color = palette.paper, clic
 fun Game.Sound() =
     RoundKey(
         if (sound) Icons.AutoMirrored.Filled.VolumeUp else Icons.AutoMirrored.Filled.VolumeOff,
-        if (sound) t("Ton aus", "Mute") else t("Ton an", "Unmute"),
+        if (sound) stringResource(R.string.mute) else stringResource(R.string.unmute),
     ) {
         toggleSound()
     }
@@ -159,7 +160,7 @@ fun Game.Header(
         Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        RoundKey(Icons.AutoMirrored.Filled.ArrowBack, t("Zurück", "Back"), click = onBack)
+        RoundKey(Icons.AutoMirrored.Filled.ArrowBack, stringResource(R.string.back), click = onBack)
         Label(
             title,
             20,
@@ -176,7 +177,7 @@ fun Game.Sheet(
     title: String,
     onBack: () -> Unit = { back() },
     end: @Composable () -> Unit = {
-        RoundKey(icons.Home, t("Hauptmenü", "Home")) { go(Page.HOME) }
+        RoundKey(icons.Home, stringResource(R.string.home)) { go(Page.HOME) }
     },
     body: @Composable ColumnScope.() -> Unit,
 ) {
@@ -229,7 +230,7 @@ fun RowScope.Stat(title: String, amount: Any, size: Int = 32) {
 
 @Composable
 fun Stars(count: Int, size: Int = 29, celebrate: Boolean = false) {
-    val desc = t("$count von 3 Sternen", "$count of 3 stars")
+    val desc = stringResource(R.string.star_count, count)
     Row(
         Modifier.semantics { contentDescription = desc },
         horizontalArrangement = Arrangement.spacedBy(3.dp),
@@ -388,11 +389,11 @@ fun Game.Home() {
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
                     ) {
-                        Symbol(icons.Star, 23, t("Sammlung", "Collection"), c.gold)
+                        Symbol(icons.Star, 23, stringResource(R.string.collection), c.gold)
                         Label(progress.total.toString() + " / 300", 17)
                     }
                 }
-                RoundKey(icons.Settings, t("Einstellungen", "Settings")) { go(Page.SETTINGS) }
+                RoundKey(icons.Settings, stringResource(R.string.settings)) { go(Page.SETTINGS) }
             }
             if (wide)
                 Row(
@@ -430,34 +431,34 @@ private fun Game.HomeKeys(w: Dp) {
                 Column(Modifier.weight(1f)) {
                     Label(
                         when {
-                            resumeLevel != null -> t("Fortsetzen", "Resume")
-                            progress.levels.isEmpty() -> t("Start", "Start")
-                            progress.levels.size == 100 -> t("Erneut spielen", "Replay")
-                            else -> t("Weiterspielen", "Continue")
+                            resumeLevel != null -> stringResource(R.string.resume_game)
+                            progress.levels.isEmpty() -> stringResource(R.string.start)
+                            progress.levels.size == 100 -> stringResource(R.string.replay)
+                            else -> stringResource(R.string.continue_game)
                         },
                         17,
                     )
-                    Label("Level $n", 28, weight = FontWeight.Black)
+                    Label(stringResource(R.string.level_number, n), 28, weight = FontWeight.Black)
                 }
                 Symbol(icons.PlayArrow, 35)
             }
         }
         Key(
-            t("Tagesrätsel", "Daily Puzzle"),
+            stringResource(R.string.daily_puzzle),
             if (today in progress.daily) icons.CheckCircle else icons.CalendarToday,
             c.mint,
             if (streak > 0) "🔥 $streak" else "#$today",
         ) {
             go(Page.DAILY)
         }
-        Key("SOPA Blitz", icons.Bolt, c.purple, t("Rekord ", "Best ") + progress.high) {
+        Key(stringResource(R.string.blitz), icons.Bolt, c.purple, stringResource(R.string.best_score_value, progress.high)) {
             prepareBlitz()
         }
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp)) {
-            Box(Modifier.weight(1f)) { Key("Levels", icons.GridView) { go(Page.LEVELS) } }
+            Box(Modifier.weight(1f)) { Key(stringResource(R.string.levels), icons.GridView) { go(Page.LEVELS) } }
             Block(Modifier.size(66.dp, 70.dp), radius = 22, click = { help() }) {
                 Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                    Symbol(Icons.AutoMirrored.Filled.HelpOutline, 28, t("Hilfe", "Help"))
+                    Symbol(Icons.AutoMirrored.Filled.HelpOutline, 28, stringResource(R.string.help))
                 }
             }
         }

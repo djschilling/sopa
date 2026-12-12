@@ -19,7 +19,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.*
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
@@ -28,44 +31,38 @@ import androidx.core.app.NotificationManagerCompat
 import java.time.*
 import java.time.format.DateTimeFormatter
 import java.time.format.TextStyle
-import java.util.Locale
 import kotlinx.coroutines.delay
 
 @Composable
 fun Game.Daily() {
     val context = LocalContext.current
+    val lang = LocalConfiguration.current.locales[0]
     val puzzle = catalog.daily(today)
     val result = progress.daily[today]
     val (current, longest) = progress.streaks(today)
-    Sheet(t("Tagesrätsel", "Daily puzzle")) {
+    Sheet(stringResource(R.string.daily_puzzle)) {
         Label(
             "#$today   ·   " +
                 dateOf(today)
-                    .format(DateTimeFormatter.ofPattern(t("d. MMMM yyyy", "MMMM d, yyyy"))),
+                    .format(DateTimeFormatter.ofPattern(stringResource(R.string.date_pattern), lang)),
             20,
         )
         CardBody {
             if (result == null) {
                 Symbol(icons.CalendarToday, 48, color = palette.tint)
-                Label(t("Ein Rätsel für alle", "One puzzle for everyone"), 24)
+                Label(stringResource(R.string.daily_title), 24)
                 Label(
-                    t("Ziel für 3 Sterne", "Three-star goal") +
-                        " · " +
-                        puzzle.target +
-                        t(" Züge", " moves"),
+                    pluralStringResource(R.plurals.daily_target, puzzle.target, puzzle.target),
                     17,
                 )
                 Label(
-                    t(
-                        "Ohne Tipps. Dein erstes Ergebnis zählt.",
-                        "No hints. Your first result counts.",
-                    ),
+                    stringResource(R.string.daily_rules),
                     15,
                     palette.secondary,
                 )
                 Key(
-                    if (hasDailyDraft) t("Fortsetzen", "Resume")
-                    else t("Jetzt spielen", "Play now"),
+                    if (hasDailyDraft) stringResource(R.string.resume_game)
+                    else stringResource(R.string.play_now),
                     icons.PlayArrow,
                     palette.orange,
                 ) {
@@ -74,10 +71,10 @@ fun Game.Daily() {
             } else {
                 Stars(stars(result, puzzle.target), 46, true)
                 Row {
-                    Stat(t("Züge", "Moves"), result)
-                    Stat(t("Ziel", "Goal"), puzzle.target)
+                    Stat(stringResource(R.string.moves), result)
+                    Stat(stringResource(R.string.goal), puzzle.target)
                 }
-                Key(t("Ergebnis teilen", "Share result"), icons.Share, palette.mint) {
+                Key(stringResource(R.string.share_result), icons.Share, palette.mint) {
                     context.shareDaily(today, result, puzzle.target, current)
                 }
             }
@@ -89,8 +86,7 @@ fun Game.Daily() {
                 }
             }
             Label(
-                t("Nächstes Rätsel in ", "Next puzzle in ") +
-                    "%02d:%02d:%02d".format(left / 3600, left / 60 % 60, left % 60),
+                stringResource(R.string.next_daily, "%02d:%02d:%02d".format(left / 3600, left / 60 % 60, left % 60)),
                 15,
                 palette.tint,
             )
@@ -98,9 +94,9 @@ fun Game.Daily() {
         Unlocks()
         CardBody {
             Row {
-                Stat(t("Serie", "Streak"), current, 26)
-                Stat(t("Beste Serie", "Best streak"), longest, 26)
-                Stat(t("Gelöst", "Solved"), progress.daily.size, 26)
+                Stat(stringResource(R.string.streak), current, 26)
+                Stat(stringResource(R.string.best_streak), longest, 26)
+                Stat(stringResource(R.string.solved), progress.daily.size, 26)
             }
             Row {
                 for (day in today - 6..today) {
@@ -111,7 +107,7 @@ fun Game.Daily() {
                         Label(
                             dateOf(day)
                                 .dayOfWeek
-                                .getDisplayName(TextStyle.SHORT, Locale.getDefault())
+                                .getDisplayName(TextStyle.SHORT, lang)
                                 .trimEnd('.'),
                             13,
                         )
@@ -125,7 +121,7 @@ fun Game.Daily() {
                 }
             }
         }
-        Key(t("Kalender & Üben", "Calendar & practice"), icons.CalendarMonth, palette.purple) {
+        Key(stringResource(R.string.calendar_practice), icons.CalendarMonth, palette.purple) {
             go(Page.CALENDAR)
         }
         ReminderPicker()
@@ -142,7 +138,7 @@ private fun Game.ReminderPicker() {
             else
                 Toast.makeText(
                         context,
-                        t("Benachrichtigungen sind deaktiviert.", "Notifications are disabled."),
+                        context.getString(R.string.notifications_disabled),
                         Toast.LENGTH_LONG,
                     )
                     .show()
@@ -160,10 +156,7 @@ private fun Game.ReminderPicker() {
                     else
                         Toast.makeText(
                                 context,
-                                t(
-                                    "Bitte Benachrichtigungen aktivieren.",
-                                    "Enable notifications in Settings.",
-                                ),
+                                context.getString(R.string.enable_notifications),
                                 Toast.LENGTH_LONG,
                             )
                             .show()
@@ -175,38 +168,38 @@ private fun Game.ReminderPicker() {
             .show()
     }
     Key(
-        t("Erinnerung", "Reminder"),
+        stringResource(R.string.reminder),
         icons.Notifications,
         detail =
-            if (reminder < 0) t("Aus", "Off") else "%02d:%02d".format(reminder / 60, reminder % 60),
+            if (reminder < 0) stringResource(R.string.off) else "%02d:%02d".format(reminder / 60, reminder % 60),
     ) {
         pick()
     }
     if (reminder >= 0)
         TextButton({ scheduleReminder(-1) }) {
-            Label(t("Erinnerung ausschalten", "Turn off reminder"), 16, palette.tint)
+            Label(stringResource(R.string.disable_reminder), 16, palette.tint)
         }
 }
 
 @Composable
 fun Game.Calendar() {
-    val lang = Locale.getDefault()
+    val lang = LocalConfiguration.current.locales[0]
     val maxMonth = YearMonth.from(dateOf(today))
     val earliest = YearMonth.from(epoch)
-    Sheet(t("Kalender", "Calendar")) {
+    Sheet(stringResource(R.string.calendar)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
             if (month > earliest)
-                RoundKey(icons.ChevronLeft, t("Vormonat", "Previous month")) {
+                RoundKey(icons.ChevronLeft, stringResource(R.string.previous_month)) {
                     month = month.minusMonths(1)
                 }
             else Spacer(Modifier.width(50.dp))
             Label(
-                month.format(DateTimeFormatter.ofPattern("MMMM yyyy")),
+                month.format(DateTimeFormatter.ofPattern(stringResource(R.string.month_pattern), lang)),
                 20,
                 modifier = Modifier.weight(1f),
             )
             if (month < maxMonth)
-                RoundKey(icons.ChevronRight, t("Folgemonat", "Next month")) {
+                RoundKey(icons.ChevronRight, stringResource(R.string.next_month)) {
                     month = month.plusMonths(1)
                 }
             else Spacer(Modifier.width(50.dp))
@@ -253,7 +246,7 @@ fun Game.Calendar() {
                                 if (score != null)
                                     Label("★".repeat(stars(score, catalog.daily(day).target)), 10)
                                 else if (day < today)
-                                    Symbol(icons.PlayArrow, 14, t("Üben", "Practice"))
+                                    Symbol(icons.PlayArrow, 14, stringResource(R.string.practice))
                             }
                         }
                     }
@@ -267,12 +260,9 @@ fun Game.Calendar() {
                 42,
                 color = if (progress.medal(month)) palette.gold else palette.sand,
             )
-            Label(t("Monatsmedaille", "Monthly medal") + "   $done / " + month.lengthOfMonth(), 19)
+            Label(stringResource(R.string.monthly_medal) + "   $done / " + month.lengthOfMonth(), 19)
             Label(
-                t(
-                    "Tippe auf einen vergangenen Tag zum Üben. Deine Ergebnisse und Serien bleiben erhalten.",
-                    "Tap any past day to practice. Results and streaks stay unchanged.",
-                ),
+                stringResource(R.string.practice_instructions),
                 15,
                 palette.secondary,
                 lines = 6,

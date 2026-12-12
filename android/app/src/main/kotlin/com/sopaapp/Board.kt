@@ -1,5 +1,6 @@
 package com.sopaapp
 
+import android.content.Context
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -13,19 +14,20 @@ import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.*
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
 import androidx.compose.ui.unit.*
 import kotlin.math.abs
 
-fun Move.description(): String {
+fun Move.description(context: Context): String {
     val n = line + 1
     return when (dir) {
-        0 -> t("Reihe $n nach rechts", "Row $n right")
-        1 -> t("Spalte $n nach unten", "Column $n down")
-        2 -> t("Reihe $n nach links", "Row $n left")
-        else -> t("Spalte $n nach oben", "Column $n up")
+        0 -> context.getString(R.string.row_right, n)
+        1 -> context.getString(R.string.column_down, n)
+        2 -> context.getString(R.string.row_left, n)
+        else -> context.getString(R.string.column_up, n)
     }
 }
 
@@ -53,10 +55,7 @@ fun Game.Board(modifier: Modifier, guide: Move?) {
         water.animateTo(1f, tween(if (r.solved) 580 else 310))
     }
     val desc =
-        t(
-            "Spielfeld. Verbinde alle Rohre vom Pfeil zum Ziel.",
-            "Board. Connect all pipes from the arrow to the target.",
-        ) + (guide?.let { " " + it.description() } ?: "")
+        stringResource(R.string.board_instructions) + (guide?.let { " " + it.description(app) } ?: "")
     Canvas(
         modifier
             .semantics {
@@ -65,7 +64,7 @@ fun Game.Board(modifier: Modifier, guide: Move?) {
                     if (r.solved) emptyList()
                     else
                         Move.all(n).map { m ->
-                            CustomAccessibilityAction(m.description()) {
+                            CustomAccessibilityAction(m.description(app)) {
                                 move(m)
                                 true
                             }

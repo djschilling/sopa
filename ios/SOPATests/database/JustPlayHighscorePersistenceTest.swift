@@ -166,9 +166,12 @@ extension JustPlayHighscorePersistenceTest {
         relaunched.playDaily()
         guard case .daily = relaunched.screen else { return XCTFail("Duplicate attempt") }
         XCTAssertEqual(relaunched.dailyResults.count, 1)
-        let expected = Bundle.main.preferredLocalizations.first == "de"
-            ? "🧩 SOPA Tagesrätsel #1\n⭐⭐⭐\n4 Züge · Ziel 4\n🔥 1 Tag"
-            : "🧩 SOPA Daily #1\n⭐⭐⭐\n4 moves · Target 4\n🔥 1 day"
+        let expected = switch Bundle.main.preferredLocalizations.first {
+        case "de": "🧩 SOPA Tagesrätsel #1\n⭐⭐⭐\n4 Züge · Ziel 4\n🔥 1 Tag"
+        case "zh-Hans": "🧩 SOPA 每日一题 #1\n⭐⭐⭐\n4 步 · 目标 4 步\n🔥 1 天"
+        case "zh-Hant": "🧩 SOPA 每日一題 #1\n⭐⭐⭐\n4 步 · 目標 4 步\n🔥 1 天"
+        default: "🧩 SOPA Daily #1\n⭐⭐⭐\n4 moves · Target 4\n🔥 1 day"
+        }
         XCTAssertEqual(result.share(day: 1, streak: 1), expected)
     }
 

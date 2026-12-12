@@ -14,6 +14,8 @@ import androidx.compose.ui.draw.*
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
@@ -24,13 +26,13 @@ private fun Progress.chapterScore(i: Int) =
 
 @Composable
 fun Game.Levels() {
-    val missing = t("Fehlende Sterne", "Missing stars")
-    val drafts = t("Angefangen", "In progress")
+    val missing = stringResource(R.string.missing_stars)
+    val drafts = stringResource(R.string.levels_in_progress)
     key(filter, chapter) {
         Sheet(
             when (filter) {
-                Filter.OVERVIEW -> "Levels"
-                Filter.CHAPTER -> chapterName(chapter)
+                Filter.OVERVIEW -> stringResource(R.string.levels)
+                Filter.CHAPTER -> stringResource(chapterNames[chapter])
                 Filter.MISSING -> missing
                 Filter.DRAFTS -> drafts
             }
@@ -38,10 +40,10 @@ fun Game.Levels() {
             if (filter == Filter.OVERVIEW) {
                 val n = resumeLevel ?: progress.next
                 Key(
-                    if (resumeLevel == null) t("Spielen", "Play") else t("Fortsetzen", "Resume"),
+                    if (resumeLevel == null) stringResource(R.string.play) else stringResource(R.string.resume_game),
                     icons.PlayArrow,
                     palette.orange,
-                    "Level $n",
+                    stringResource(R.string.level_number, n),
                 ) {
                     level(n)
                 }
@@ -94,9 +96,9 @@ fun Game.Levels() {
                                 color = if (available) palette.tint else palette.secondary,
                             )
                             Column(Modifier.weight(1f)) {
-                                Label(chapterName(index), 18, align = TextAlign.Start)
+                                Label(stringResource(chapterNames[index]), 18, align = TextAlign.Start)
                                 Label(
-                                    "Level $first–" + (first + ids.size - 1),
+                                    stringResource(R.string.level_range, first, first + ids.size - 1),
                                     14,
                                     palette.secondary,
                                 )
@@ -105,7 +107,7 @@ fun Game.Levels() {
                         }
                     }
                 }
-                Key(t("Anleitung", "How to play"), Icons.AutoMirrored.Filled.HelpOutline) { help() }
+                Key(stringResource(R.string.how_to_play), Icons.AutoMirrored.Filled.HelpOutline) { help() }
             } else {
                 val ids =
                     when (filter) {
@@ -115,23 +117,23 @@ fun Game.Levels() {
                     }
                 if (filter == Filter.CHAPTER) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        RoundKey(icons.ChevronLeft, t("Zurückblättern", "Previous")) {
+                        RoundKey(icons.ChevronLeft, stringResource(R.string.previous)) {
                             chapter = (chapter + 5) % 6
                         }
                         Column(
                             Modifier.weight(1f),
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Label(t("Kapitel ", "Chapter ") + (chapter + 1), 17)
+                            Label(stringResource(R.string.chapter, chapter + 1), 17)
                             Label(progress.chapterScore(chapter), 21, palette.tint)
                         }
-                        RoundKey(icons.ChevronRight, t("Weiterblättern", "Next")) {
+                        RoundKey(icons.ChevronRight, stringResource(R.string.next_chapter)) {
                             chapter = (chapter + 1) % 6
                         }
                     }
                 }
                 if (ids.isEmpty())
-                    Key(t("Zur Übersicht", "All chapters"), icons.CheckCircle, palette.mint) {
+                    Key(stringResource(R.string.chapters), icons.CheckCircle, palette.mint) {
                         back()
                     }
                 ids.chunked(4).forEach { row ->
@@ -153,7 +155,7 @@ fun Game.Levels() {
                                 ) {
                                     Label(n.toString(), 22)
                                     if (open) Stars(progress.levels[id]?.stars ?: 0, 15)
-                                    else Symbol(icons.Lock, 16, t("Gesperrt", "Locked"))
+                                    else Symbol(icons.Lock, 16, stringResource(R.string.locked))
                                 }
                             }
                         }
@@ -162,19 +164,16 @@ fun Game.Levels() {
                 }
                 if (ids.any { it in draftIds })
                     Label(
-                        t(
-                            "Lila markierte Level kannst du fortsetzen.",
-                            "Resume the levels marked in purple.",
-                        ),
+                        stringResource(R.string.resume_purple),
                         15,
                         palette.secondary,
                     )
                 if (ids.none { progress.unlocked(campaign.indexOf(it) + 1) })
                     Key(
-                        t("Weiterspielen", "Continue"),
+                        stringResource(R.string.continue_game),
                         icons.PlayArrow,
                         palette.orange,
-                        "Level " + progress.next,
+                        stringResource(R.string.level_number, progress.next),
                     ) {
                         level(progress.next)
                     }
@@ -187,9 +186,9 @@ fun Game.Levels() {
 fun Game.Unlocks() {
     if (unlocked.isNotEmpty())
         CardBody {
-            Label(t("Freigeschaltet", "Unlocked"), 17, palette.tint)
-            unlocked.forEach { Label(it, 19) }
-            Key(t("Sammlung", "Collection"), icons.Palette, palette.purple) { go(Page.COLLECTION) }
+            Label(stringResource(R.string.unlocked), 17, palette.tint)
+            unlocked.forEach { Label(stringResource(it), 19) }
+            Key(stringResource(R.string.collection), icons.Palette, palette.purple) { go(Page.COLLECTION) }
         }
 }
 
@@ -199,86 +198,79 @@ fun Game.Result(screen: Page) {
     val practice = screen == Page.PRACTICED
     val context = LocalContext.current
     val index = completedChapter
-    Sheet(if (practice) t("Übung beendet", "Practice complete") else "Level " + r.number) {
+    Sheet(if (practice) stringResource(R.string.practice_complete) else stringResource(R.string.level_number, r.number)) {
         if (screen == Page.CHAPTER && index >= 0) {
             Symbol(icons.EmojiEvents, 68, color = palette.gold)
-            Label(chapterName(index), 28)
+            Label(stringResource(chapterNames[index]), 28)
             Label(
-                if (progress.perfectChapter(index)) t("Perfektes Kapitel!", "Perfect chapter!")
-                else t("Kapitel geschafft!", "Chapter complete!"),
+                if (progress.perfectChapter(index)) stringResource(R.string.perfect_chapter)
+                else stringResource(R.string.chapter_complete),
                 22,
                 palette.tint,
             )
             Label(progress.chapterScore(index), 20)
         }
         CardBody {
-            Label(if (r.stars == 3) t("Perfekt!", "Perfect!") else t("Geschafft!", "Solved!"), 30)
+            Label(if (r.stars == 3) stringResource(R.string.perfect_result) else stringResource(R.string.solved_result), 30)
             Stars(r.stars, 48, true)
             Row {
-                Stat(t("Züge", "Moves"), r.count)
-                Stat(t("Ziel", "Goal"), r.puzzle.target)
-                if (!practice) Stat(t("Tipps", "Hints"), r.hinted.size)
+                Stat(stringResource(R.string.moves), r.count)
+                Stat(stringResource(R.string.goal), r.puzzle.target)
+                if (!practice) Stat(stringResource(R.string.hints), r.hinted.size)
             }
             if (r.hinted.isNotEmpty())
                 Label(
-                    t("Mit Tipps waren höchstens ", "Hints capped this run at ") + r.limit + " ★",
+                    stringResource(R.string.hint_limit, r.limit),
                     16,
                     palette.secondary,
                 )
             val extra = r.count - r.puzzle.target
             if (extra > 0)
                 Label(
-                    if (extra == 1) t("Ein Zug weniger für 3 Sterne", "One fewer move for 3 stars")
-                    else t("$extra Züge weniger für 3 Sterne", "$extra fewer moves for 3 stars"),
+                    pluralStringResource(R.plurals.fewer_moves, extra, extra),
                     16,
                     palette.tint,
                 )
             if (r.hinted.isNotEmpty())
-                Label(t("Versuche es noch einmal ohne Tipps.", "Try again without hints."), 16)
+                Label(stringResource(R.string.try_no_hints), 16)
             if (practice)
                 Label(
-                    t("Üben ändert deine Serie nicht.", "Practice does not change your streak."),
+                    stringResource(R.string.practice_streak),
                     16,
                 )
         }
         if (practice) {
-            Key(t("Zum Kalender", "Calendar"), icons.CalendarMonth, palette.mint) {
+            Key(stringResource(R.string.calendar), icons.CalendarMonth, palette.mint) {
                 go(Page.CALENDAR)
             }
-            Key(t("Erneut üben", "Practice again"), icons.Refresh) { daily(r.number) }
+            Key(stringResource(R.string.practice_again), icons.Refresh) { daily(r.number) }
         } else {
             val next = nextLevel()
             if (next != null)
-                Key(t("Weiter", "Next"), icons.PlayArrow, palette.orange, "Level $next") {
+                Key(stringResource(R.string.next), icons.PlayArrow, palette.orange, stringResource(R.string.level_number, next)) {
                     level(next)
                 }
             else
                 Key(
-                    t("Alle Level geschafft!", "All levels complete!"),
+                    stringResource(R.string.levels_complete),
                     icons.EmojiEvents,
                     palette.mint,
                 ) {
                     go(Page.HOME)
                 }
             Unlocks()
-            Key(t("Erneut spielen", "Try again"), icons.Refresh) { level(r.number) }
-            Key("Levels", icons.GridView) { go(Page.LEVELS) }
+            Key(stringResource(R.string.try_again), icons.Refresh) { level(r.number) }
+            Key(stringResource(R.string.levels), icons.GridView) { go(Page.LEVELS) }
             if (progress.missing.isNotEmpty())
-                Key(t("Fehlende Sterne", "Missing stars"), icons.Star) {
+                Key(stringResource(R.string.missing_stars), icons.Star) {
                     filter = Filter.MISSING
                     go(Page.LEVELS)
                 }
-            Key(t("Ergebnis teilen", "Share result"), icons.Share) {
-                context.share(
-                    "SOPA · Level " +
-                        r.number +
-                        "\n" +
-                        "⭐".repeat(r.stars) +
-                        " · " +
-                        r.count +
-                        t(" Züge", " moves") +
-                        "\nhttps://sopaapp.com/"
-                )
+            val number = stringResource(R.string.level_number, r.number)
+            val moves = pluralStringResource(R.plurals.move_count, r.count, r.count)
+            val website = stringResource(R.string.website)
+            Key(stringResource(R.string.share_result), icons.Share) {
+                context.share("SOPA · $number\n${"⭐".repeat(r.stars)} · $moves\n$website")
             }
         }
     }
@@ -286,29 +278,23 @@ fun Game.Result(screen: Page) {
 
 @Composable
 fun Game.BlitzIntro() {
-    Sheet("SOPA Blitz") {
+    Sheet(stringResource(R.string.blitz)) {
         Symbol(icons.Bolt, 76, color = palette.gold)
-        Label(t("20 Sekunden. Los geht’s!", "Ready for 20 seconds?"), 26)
+        Label(stringResource(R.string.blitz_ready), 26)
         CardBody {
             Label(
-                t(
-                    "Verbinde alle Rohre. Jedes gelöste Rätsel schenkt dir Zeit, bis zu 35 Sekunden auf der Uhr.",
-                    "Connect all pipes. Each solved board adds time, up to 35 seconds on the clock.",
-                ),
+                stringResource(R.string.blitz_rules),
                 18,
                 lines = 6,
             )
             Label(
-                t(
-                    "Erreichst du das Zugziel, wächst deine Combo bis ×5. Zusätzliche Züge oder ein Neustart unterbrechen die Serie.",
-                    "Hit the move target to build a combo up to ×5. Extra moves or a restart break the streak.",
-                ),
+                stringResource(R.string.blitz_combo),
                 17,
                 palette.secondary,
                 lines = 7,
             )
         }
-        Key(t("Starten", "Start"), icons.PlayArrow, palette.orange) { countdown() }
+        Key(stringResource(R.string.start), icons.PlayArrow, palette.orange) { countdown() }
     }
 }
 
@@ -321,7 +307,7 @@ fun Game.Countdown() {
             val scale by
                 animateFloatAsState(if (show) 1f else .5f, spring(.48f, 250f), label = "countdown")
             Label(
-                if (countdown == 0) t("Los!", "Go!") else countdown.toString(),
+                if (countdown == 0) stringResource(R.string.go) else countdown.toString(),
                 116,
                 palette.tint,
                 Modifier.scale(scale),
@@ -333,39 +319,33 @@ fun Game.Countdown() {
 @Composable
 fun Game.BlitzResult() {
     val context = LocalContext.current
-    Sheet("SOPA Blitz") {
+    Sheet(stringResource(R.string.blitz)) {
         Symbol(if (record) icons.EmojiEvents else icons.Bolt, 70, color = palette.gold)
-        Label(if (record) t("Neuer Rekord!", "New record!") else t("Zeit um!", "Time’s up!"), 28)
+        Label(if (record) stringResource(R.string.new_record) else stringResource(R.string.time_up), 28)
         CardBody {
             Row {
-                Stat(t("Punkte", "Score"), blitz.points)
-                Stat(t("Rekord", "Best"), progress.high)
+                Stat(stringResource(R.string.score), blitz.points)
+                Stat(stringResource(R.string.best), progress.high)
             }
             if (!record) {
                 val gap = progress.high - blitz.points + 1
                 Label(
-                    if (gap == 1) t("Noch 1 Punkt zum Rekord", "1 point to a new record")
-                    else t("Noch $gap Punkte zum Rekord", "$gap points to a new record"),
+                    pluralStringResource(R.plurals.points_to_record, gap, gap),
                     16,
                     palette.tint,
                 )
             }
-            DataLine(t("Gelöst", "Solved"), blitz.solved.toString())
-            DataLine(t("Perfekt", "Perfect"), blitz.perfect.toString())
-            DataLine(t("Beste Combo", "Peak combo"), "×" + blitz.peak)
-            DataLine(t("Zeitbonus", "Time bonus"), "+" + blitz.bonus + " s")
+            DataLine(stringResource(R.string.solved), blitz.solved.toString())
+            DataLine(stringResource(R.string.perfect), blitz.perfect.toString())
+            DataLine(stringResource(R.string.peak_combo), "×" + blitz.peak)
+            DataLine(stringResource(R.string.time_bonus), stringResource(R.string.bonus_seconds, blitz.bonus))
         }
-        Key(t("Noch einmal", "Play again"), icons.Refresh, palette.orange) { countdown() }
-        Key(t("Ergebnis teilen", "Share result"), icons.Share) {
-            context.share(
-                "SOPA Blitz · " +
-                    blitz.solved +
-                    t(" Rätsel · ", " puzzles · ") +
-                    blitz.points +
-                    t(" Punkte", " points") +
-                    "\nhttps://sopaapp.com/"
-            )
+        Key(stringResource(R.string.play_again), icons.Refresh, palette.orange) { countdown() }
+        val score = pluralStringResource(R.plurals.blitz_share, blitz.solved, blitz.solved, blitz.points)
+        val website = stringResource(R.string.website)
+        Key(stringResource(R.string.share_result), icons.Share) {
+            context.share("$score\n$website")
         }
-        Key(t("Spielregeln", "Rules"), icons.Info) { go(Page.INTRO) }
+        Key(stringResource(R.string.rules), icons.Info) { go(Page.INTRO) }
     }
 }

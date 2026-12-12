@@ -11,7 +11,7 @@ struct LevelComplete: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            TopBar(layout: layout, title: "Level \(round.number)", back: session.showLevels) {
+            TopBar(layout: layout, title: localized("Level %d", round.number), back: session.showLevels) {
                 SoundKey(layout: layout)
             }
             if layout.wide {
@@ -51,7 +51,7 @@ struct LevelComplete: View {
 
     private var actions: some View {
         VStack(spacing: w * 0.04) {
-            ActionKey(title: next.map { "Level \($0)" } ?? "Main menu",
+            ActionKey(title: next.map { localized("Level %d", $0) } ?? "Main menu",
                       icon: next == nil ? "house" : "arrow.right", layout: layout) {
                 if let next { session.play(next) } else { session.home() }
             }
@@ -124,7 +124,7 @@ struct TimedResult: View {
             }
             HStack {
                 statistic("Top combo", "×\(session.blitzStats.peak)")
-                statistic("Time gained", "+\(session.blitzStats.bonus) s")
+                statistic("Time gained", localized("+%d s", session.blitzStats.bonus))
             }
             if !record {
                 let difference = session.bestScore - result.score + 1

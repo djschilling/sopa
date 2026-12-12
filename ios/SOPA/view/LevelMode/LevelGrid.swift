@@ -159,7 +159,7 @@ struct LevelGrid: View {
         }
         .buttonStyle(.plain)
         .disabled(info.locked)
-        .accessibilityLabel("Level \(number)")
+        .accessibilityLabel(localized("Level %d", number))
         .accessibilityValue(info.locked ? localized("Locked") : current ? localized("Play") :
                                 info.stars == 1 ? localized("1 star") : localized("%d stars", info.stars))
     }

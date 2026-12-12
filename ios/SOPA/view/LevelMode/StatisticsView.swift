@@ -89,7 +89,7 @@ struct StatisticsView: View {
             }
         }
         .fileExporter(isPresented: $exporting, document: PlayReport(session.insights.csv(infos: session.infos)),
-                      contentType: .commaSeparatedText, defaultFilename: "SOPA-Leveltest") { result in
+                      contentType: .commaSeparatedText, defaultFilename: localized("SOPA-Leveltest")) { result in
             if case .failure = result { failed = true }
         }
         .alert("Export failed", isPresented: $failed) { Button("OK") {} }

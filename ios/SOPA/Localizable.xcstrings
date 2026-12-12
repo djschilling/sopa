@@ -15,6 +15,18 @@
             "state": "translated",
             "value": "%d by %d puzzle"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d×%d 拼图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d×%d 拼圖"
+          }
         }
       }
     },
@@ -31,6 +43,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d day"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 天"
           }
         }
       }
@@ -49,6 +73,18 @@
             "state": "translated",
             "value": "%d days"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 天"
+          }
         }
       }
     },
@@ -65,6 +101,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d fewer move for 3 stars"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再少用 %d 步即可获得三星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再少用 %d 步即可獲得三星"
           }
         }
       }
@@ -83,6 +131,18 @@
             "state": "translated",
             "value": "%d fewer moves for 3 stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再少用 %d 步即可获得三星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再少用 %d 步即可獲得三星"
+          }
         }
       }
     },
@@ -99,6 +159,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d hint"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用了 %d 次提示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用了 %d 次提示"
           }
         }
       }
@@ -117,6 +189,18 @@
             "state": "translated",
             "value": "%d hints"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用了 %d 次提示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用了 %d 次提示"
+          }
         }
       }
     },
@@ -133,6 +217,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d more star for %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还差 %d 颗星即可解锁「%@」"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還差 %d 顆星即可解鎖「%@」"
           }
         }
       }
@@ -151,6 +247,18 @@
             "state": "translated",
             "value": "%d more stars for %@"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还差 %d 颗星即可解锁「%@」"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還差 %d 顆星即可解鎖「%@」"
+          }
         }
       }
     },
@@ -167,6 +275,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d move · Target %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 步 · 目标 %d 步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 步 · 目標 %d 步"
           }
         }
       }
@@ -185,6 +305,18 @@
             "state": "translated",
             "value": "%d moves · Target %d"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 步 · 目标 %d 步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 步 · 目標 %d 步"
+          }
         }
       }
     },
@@ -201,6 +333,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d of %d days toward the month medal"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度奖章进度：%d / %d 天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "月度獎章進度：%d / %d 天"
           }
         }
       }
@@ -219,6 +363,18 @@
             "state": "translated",
             "value": "%d of 3 stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获得 %d 颗星，满分三星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獲得 %d 顆星，滿分三星"
+          }
         }
       }
     },
@@ -235,6 +391,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d point to a new record"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再得 %d 分就能打破纪录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再得 %d 分就能打破紀錄"
           }
         }
       }
@@ -253,6 +421,18 @@
             "state": "translated",
             "value": "%d points to a new record"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再得 %d 分就能打破纪录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再得 %d 分就能打破紀錄"
+          }
         }
       }
     },
@@ -269,6 +449,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d seconds left"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还剩 %d 秒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還剩 %d 秒"
           }
         }
       }
@@ -287,6 +479,18 @@
             "state": "translated",
             "value": "%d stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 颗星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 顆星"
+          }
         }
       }
     },
@@ -303,6 +507,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "1 star"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 颗星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1 顆星"
           }
         }
       }
@@ -321,6 +537,18 @@
             "state": "translated",
             "value": "Account changed. Enable sync again to merge progress."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "账号已切换。请重新开启同步以合并进度。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "帳號已切換。請重新開啟同步以合併進度。"
+          }
         }
       }
     },
@@ -337,6 +565,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Achievements"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成就"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "成就"
           }
         }
       }
@@ -355,6 +595,18 @@
             "state": "translated",
             "value": "All connected!"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部接通！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部接通！"
+          }
         }
       }
     },
@@ -371,6 +623,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "All designs unlocked"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁全部主题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解鎖所有主題"
           }
         }
       }
@@ -389,6 +653,18 @@
             "state": "translated",
             "value": "All levels"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部关卡"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有關卡"
+          }
         }
       }
     },
@@ -405,6 +681,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "All levels solved!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部通关！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部過關！"
           }
         }
       }
@@ -423,6 +711,18 @@
             "state": "translated",
             "value": "Almost! Use all %d pipes."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就差一点！请用上全部 %d 根水管。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "就差一點！請用上全部 %d 根水管。"
+          }
         }
       }
     },
@@ -439,6 +739,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Around the bend"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "转个弯"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "轉個彎"
           }
         }
       }
@@ -457,6 +769,18 @@
             "state": "translated",
             "value": "Back"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "返回"
+          }
         }
       }
     },
@@ -473,6 +797,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Baukasten"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "积木"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "積木"
           }
         }
       }
@@ -491,6 +827,18 @@
             "state": "translated",
             "value": "Beat the clock"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "争分夺秒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "爭分奪秒"
+          }
         }
       }
     },
@@ -507,6 +855,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高 %d 分"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高 %d 分"
           }
         }
       }
@@ -525,6 +885,18 @@
             "state": "translated",
             "value": "Best Blitz"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "闪电战纪录"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "閃電戰紀錄"
+          }
         }
       }
     },
@@ -541,6 +913,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best score"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高分"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高分"
           }
         }
       }
@@ -559,6 +943,18 @@
             "state": "translated",
             "value": "Calendar"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日历"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日曆"
+          }
         }
       }
     },
@@ -575,6 +971,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Calendar & reminders"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日历与提醒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "日曆與提醒"
           }
         }
       }
@@ -593,6 +1001,18 @@
             "state": "translated",
             "value": "Cancel"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "取消"
+          }
         }
       }
     },
@@ -609,6 +1029,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chapter %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 章"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 章"
           }
         }
       }
@@ -627,6 +1059,18 @@
             "state": "translated",
             "value": "Chapter complete!"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本章完成！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本章完成！"
+          }
         }
       }
     },
@@ -643,6 +1087,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choose"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "选择"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選擇"
           }
         }
       }
@@ -661,6 +1117,18 @@
             "state": "translated",
             "value": "Collect 100 stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集 100 颗星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集 100 顆星"
+          }
         }
       }
     },
@@ -677,6 +1145,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collect all 300 stars"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集齐 300 颗星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集齊 300 顆星"
           }
         }
       }
@@ -695,6 +1175,18 @@
             "state": "translated",
             "value": "Collect stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集星星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "收集星星"
+          }
         }
       }
     },
@@ -711,6 +1203,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Combo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连击"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連擊"
           }
         }
       }
@@ -729,6 +1233,18 @@
             "state": "translated",
             "value": "Connect the gates"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连通出入口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接通出入口"
+          }
         }
       }
     },
@@ -745,6 +1261,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connected path"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已连通的路径"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已接通的路徑"
           }
         }
       }
@@ -763,6 +1291,18 @@
             "state": "translated",
             "value": "Connected!"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接通了！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "接通了！"
+          }
         }
       }
     },
@@ -779,6 +1319,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Connections"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "环环相扣"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "環環相扣"
           }
         }
       }
@@ -797,6 +1349,18 @@
             "state": "translated",
             "value": "Continue"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續"
+          }
         }
       }
     },
@@ -813,6 +1377,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Continue with %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续挑战「%@」"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續挑戰「%@」"
           }
         }
       }
@@ -831,6 +1407,18 @@
             "state": "translated",
             "value": "Could not set reminder."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法设置提醒。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法設定提醒。"
+          }
         }
       }
     },
@@ -847,6 +1435,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Counts include replays since tracking started. Export a local CSV with attempts, time, moves, hints, restarts, undos, exits and stars per level."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计包含开始记录以来的重复挑战。可将各关的尝试次数、用时、步数、提示、重玩、撤销、退出和星数导出为本地 CSV 文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "統計包含開始記錄以來的重複挑戰。可將各關的嘗試次數、用時、步數、提示、重玩、復原、退出和星數匯出為本機 CSV 檔案。"
           }
         }
       }
@@ -865,6 +1465,18 @@
             "state": "translated",
             "value": "Credits"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "制作人员"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "製作團隊"
+          }
         }
       }
     },
@@ -881,6 +1493,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日一题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日一題"
           }
         }
       }
@@ -899,6 +1523,18 @@
             "state": "translated",
             "value": "Daily #%d solved!"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解开每日一题第 %d 题！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解開每日一題第 %d 題！"
+          }
         }
       }
     },
@@ -915,6 +1551,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily Puzzle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日一题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日一題"
           }
         }
       }
@@ -933,6 +1581,18 @@
             "state": "translated",
             "value": "Daily reminder"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日提醒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "每日提醒"
+          }
         }
       }
     },
@@ -949,6 +1609,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Design"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设计"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設計"
           }
         }
       }
@@ -967,6 +1639,18 @@
             "state": "translated",
             "value": "Designs"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主題"
+          }
         }
       }
     },
@@ -983,6 +1667,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Designs & achievements"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主题与成就"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主題與成就"
           }
         }
       }
@@ -1001,6 +1697,18 @@
             "state": "translated",
             "value": "Development"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开发"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開發"
+          }
         }
       }
     },
@@ -1017,6 +1725,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Done"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成"
           }
         }
       }
@@ -1035,6 +1755,18 @@
             "state": "translated",
             "value": "Enable sounds"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启音效"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟音效"
+          }
         }
       }
     },
@@ -1051,6 +1783,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Export failed"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出失败"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出失敗"
           }
         }
       }
@@ -1069,6 +1813,18 @@
             "state": "translated",
             "value": "Export test report"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "导出测试报告"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "匯出測試報告"
+          }
         }
       }
     },
@@ -1085,6 +1841,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Extra moves or a restart break the combo."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超过目标步数或重新开始会中断连击。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "超過目標步數或重新開始會中斷連擊。"
           }
         }
       }
@@ -1103,6 +1871,18 @@
             "state": "translated",
             "value": "Finish a chapter"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成一个章节"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完成一個章節"
+          }
         }
       }
     },
@@ -1119,6 +1899,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "First steps"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初试身手"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "初試身手"
           }
         }
       }
@@ -1137,6 +1929,18 @@
             "state": "translated",
             "value": "Follow @sopagame"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关注 @sopagame"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "追蹤 @sopagame"
+          }
         }
       }
     },
@@ -1153,6 +1957,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "For 3 stars"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三星目标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三星目標"
           }
         }
       }
@@ -1171,6 +1987,18 @@
             "state": "translated",
             "value": "Game over"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏结束"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遊戲結束"
+          }
         }
       }
     },
@@ -1187,6 +2015,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Go!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始！"
           }
         }
       }
@@ -1205,6 +2045,18 @@
             "state": "translated",
             "value": "Golden edition"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黄金版"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "黃金版"
+          }
         }
       }
     },
@@ -1221,6 +2073,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Haptics"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "触感反馈"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "觸覺回饋"
           }
         }
       }
@@ -1239,6 +2103,18 @@
             "state": "translated",
             "value": "Hint"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示"
+          }
         }
       }
     },
@@ -1255,6 +2131,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hints used"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示次数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "提示次數"
           }
         }
       }
@@ -1273,6 +2161,18 @@
             "state": "translated",
             "value": "Hit the target in a row to multiply points up to ×5."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续在目标步数内解题，得分最高可达 5 倍。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連續在目標步數內解題，得分最高可達 5 倍。"
+          }
         }
       }
     },
@@ -1289,6 +2189,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hit the target to build a combo"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在目标步数内解题即可连击"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在目標步數內解題即可連擊"
           }
         }
       }
@@ -1307,6 +2219,18 @@
             "state": "translated",
             "value": "How to play"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "玩法说明"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "玩法說明"
+          }
         }
       }
     },
@@ -1323,6 +2247,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "I solved %d puzzles and scored %d points in SOPA Blitz!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我在 SOPA 闪电战中解开了 %d 道谜题，获得 %d 分！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "我在 SOPA 閃電戰中解開了 %d 道謎題，獲得 %d 分！"
           }
         }
       }
@@ -1341,6 +2277,18 @@
             "state": "translated",
             "value": "In progress"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进行中"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進行中"
+          }
         }
       }
     },
@@ -1357,6 +2305,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Level"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关卡"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關卡"
           }
         }
       }
@@ -1375,6 +2335,18 @@
             "state": "translated",
             "value": "Level mode"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "闯关模式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "闖關模式"
+          }
         }
       }
     },
@@ -1391,6 +2363,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Level solves without hints"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无提示通关率"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無提示過關率"
           }
         }
       }
@@ -1409,6 +2393,18 @@
             "state": "translated",
             "value": "Levels"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关卡"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關卡"
+          }
         }
       }
     },
@@ -1425,6 +2421,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Locked"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未解锁"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未解鎖"
           }
         }
       }
@@ -1443,6 +2451,18 @@
             "state": "translated",
             "value": "Locked until %d stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集满 %d 颗星即可解锁"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "集滿 %d 顆星即可解鎖"
+          }
         }
       }
     },
@@ -1459,6 +2479,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Longest"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最长连续天数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最長連續天數"
           }
         }
       }
@@ -1477,6 +2509,18 @@
             "state": "translated",
             "value": "Longest streak"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最长连续天数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最長連續天數"
+          }
         }
       }
     },
@@ -1493,6 +2537,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "MTWTFSS"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一二三四五六日"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一二三四五六日"
           }
         }
       }
@@ -1511,6 +2567,18 @@
             "state": "translated",
             "value": "Main menu"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主菜单"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "主選單"
+          }
         }
       }
     },
@@ -1527,6 +2595,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Masterworks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巅峰之作"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巔峰之作"
           }
         }
       }
@@ -1545,6 +2625,18 @@
             "state": "translated",
             "value": "Menu music"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "菜单音乐"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "選單音樂"
+          }
         }
       }
     },
@@ -1561,6 +2653,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Merge level records, daily results and Blitz high scores. Designs and achievements follow your progress. Reports stay local."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合并关卡纪录、每日一题成绩和闪电战最高分。主题和成就随进度解锁。报告仅保存在本机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "合併關卡紀錄、每日一題成績和閃電戰最高分。主題和成就隨進度解鎖。報告僅儲存在本機。"
           }
         }
       }
@@ -1579,6 +2683,18 @@
             "state": "translated",
             "value": "Missing stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未集齐的星星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未集齊的星星"
+          }
         }
       }
     },
@@ -1595,6 +2711,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Month medal earned!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "获得月度奖章！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獲得月度獎章！"
           }
         }
       }
@@ -1613,6 +2741,18 @@
             "state": "translated",
             "value": "Moves"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "步數"
+          }
         }
       }
     },
@@ -1629,6 +2769,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Multiplier %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 倍"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d 倍"
           }
         }
       }
@@ -1647,6 +2799,18 @@
             "state": "translated",
             "value": "Mute sounds"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭音效"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉音效"
+          }
         }
       }
     },
@@ -1663,6 +2827,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "New design: %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新主题：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新主題：%@"
           }
         }
       }
@@ -1681,6 +2857,18 @@
             "state": "translated",
             "value": "New high score"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新纪录！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新紀錄！"
+          }
         }
       }
     },
@@ -1697,6 +2885,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next chapter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一章"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一章"
           }
         }
       }
@@ -1715,6 +2915,18 @@
             "state": "translated",
             "value": "Next month"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下个月"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下個月"
+          }
         }
       }
     },
@@ -1731,6 +2943,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Next page"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一页"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下一頁"
           }
         }
       }
@@ -1749,6 +2973,18 @@
             "state": "translated",
             "value": "Next puzzle in"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距下一题还有"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "距下一題還有"
+          }
         }
       }
     },
@@ -1765,6 +3001,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Night blocks"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜色积木"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "夜色積木"
           }
         }
       }
@@ -1783,6 +3031,18 @@
             "state": "translated",
             "value": "No missing stars on solved levels."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已通关的关卡都拿到了三星。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已過關的關卡都拿到了三星。"
+          }
         }
       }
     },
@@ -1799,6 +3059,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "No puzzles in progress."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "暂无进行中的谜题。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目前沒有進行中的謎題。"
           }
         }
       }
@@ -1817,6 +3089,18 @@
             "state": "translated",
             "value": "Notifications are disabled."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知已关闭。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "通知已關閉。"
+          }
         }
       }
     },
@@ -1833,6 +3117,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Off"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉"
           }
         }
       }
@@ -1851,6 +3147,18 @@
             "state": "translated",
             "value": "On this device"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本机统计"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本機統計"
+          }
         }
       }
     },
@@ -1867,6 +3175,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "One path joins both gates\nand uses every pipe."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一条路连通出入口，\n每根水管都用上了。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一條路接通出入口，\n每根水管都用上了。"
           }
         }
       }
@@ -1885,6 +3205,18 @@
             "state": "translated",
             "value": "One puzzle for everyone.\nSolve it without hints."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有人挑战同一道题。\n试试不用提示解开它。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "所有人挑戰同一道題。\n試試不用提示解開它。"
+          }
         }
       }
     },
@@ -1901,6 +3233,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Open settings"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "打开设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟設定"
           }
         }
       }
@@ -1919,6 +3263,18 @@
             "state": "translated",
             "value": "Pastel"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "柔彩"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "柔彩"
+          }
         }
       }
     },
@@ -1935,6 +3291,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perfect"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完美"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "完美"
           }
         }
       }
@@ -1953,6 +3321,18 @@
             "state": "translated",
             "value": "Perfect chapter!"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本章全三星！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "本章全三星！"
+          }
         }
       }
     },
@@ -1969,6 +3349,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Perfect levels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三星关卡"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "三星關卡"
           }
         }
       }
@@ -1987,6 +3379,18 @@
             "state": "translated",
             "value": "Play"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始游戏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始遊戲"
+          }
         }
       }
     },
@@ -2002,7 +3406,19 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Play SOPA! https://sopaapp.com"
+            "value": "Play SOPA! https://sopaapp.com/en/"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一起来玩 SOPA！https://sopaapp.com/en/"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "一起來玩 SOPA！https://sopaapp.com/en/"
           }
         }
       }
@@ -2021,6 +3437,18 @@
             "state": "translated",
             "value": "Play again"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再玩一次"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再玩一次"
+          }
         }
       }
     },
@@ -2037,6 +3465,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Play level %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挑战第 %d 关"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挑戰第 %d 關"
           }
         }
       }
@@ -2055,6 +3495,18 @@
             "state": "translated",
             "value": "Play time"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "游戏时长"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遊戲時間"
+          }
         }
       }
     },
@@ -2071,6 +3523,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Play today’s puzzle"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挑战今日谜题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "挑戰今日謎題"
           }
         }
       }
@@ -2089,6 +3553,18 @@
             "state": "translated",
             "value": "Points"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分"
+          }
         }
       }
     },
@@ -2105,6 +3581,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Practice"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "练习"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "練習"
           }
         }
       }
@@ -2123,6 +3611,18 @@
             "state": "translated",
             "value": "Previous chapter"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一章"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一章"
+          }
         }
       }
     },
@@ -2139,6 +3639,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Previous month"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上个月"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上個月"
           }
         }
       }
@@ -2157,6 +3669,18 @@
             "state": "translated",
             "value": "Previous page"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一页"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "上一頁"
+          }
         }
       }
     },
@@ -2173,6 +3697,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Progress"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度"
           }
         }
       }
@@ -2191,6 +3727,18 @@
             "state": "translated",
             "value": "Progress, %d of 300 stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "进度：已收集 %d 颗星，共 300 颗"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "進度：已收集 %d 顆星，共 300 顆"
+          }
         }
       }
     },
@@ -2207,6 +3755,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Puzzles solved"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解题数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解題數"
           }
         }
       }
@@ -2225,6 +3785,18 @@
             "state": "translated",
             "value": "Ready for today’s puzzle?"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "准备好挑战今天的谜题了吗？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "準備好挑戰今天的謎題了嗎？"
+          }
         }
       }
     },
@@ -2241,6 +3813,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Replay"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重玩"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重玩"
           }
         }
       }
@@ -2259,6 +3843,18 @@
             "state": "translated",
             "value": "Restart"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新开始"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "重新開始"
+          }
         }
       }
     },
@@ -2275,6 +3871,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Resume"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续游戏"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續遊戲"
           }
         }
       }
@@ -2293,6 +3901,18 @@
             "state": "translated",
             "value": "Resume puzzle"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "继续解题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "繼續解題"
+          }
         }
       }
     },
@@ -2309,6 +3929,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "SOPA Daily #%d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA 每日一题 #%d"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA 每日一題 #%d"
           }
         }
       }
@@ -2327,6 +3959,18 @@
             "state": "translated",
             "value": "Score"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "得分"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "得分"
+          }
         }
       }
     },
@@ -2343,6 +3987,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Selected"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已选用"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已選用"
           }
         }
       }
@@ -2361,6 +4017,18 @@
             "state": "translated",
             "value": "Settings"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设置"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定"
+          }
         }
       }
     },
@@ -2377,6 +4045,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share SOPA"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享 SOPA"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享 SOPA"
           }
         }
       }
@@ -2395,6 +4075,18 @@
             "state": "translated",
             "value": "Share result"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享结果"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享結果"
+          }
         }
       }
     },
@@ -2411,6 +4103,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Share score"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享得分"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "分享得分"
           }
         }
       }
@@ -2429,6 +4133,18 @@
             "state": "translated",
             "value": "Show hint"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "显示提示"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顯示提示"
+          }
         }
       }
     },
@@ -2445,6 +4161,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Show move"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "演示移动"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "示範移動"
           }
         }
       }
@@ -2463,6 +4191,18 @@
             "state": "translated",
             "value": "Slide a row or column to connect the gates"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑动整行或整列，连通出入口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑動整行或整列，接通出入口"
+          }
         }
       }
     },
@@ -2479,6 +4219,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slide column %d down"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将第 %d 列向下滑"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將第 %d 直行往下滑"
           }
         }
       }
@@ -2497,6 +4249,18 @@
             "state": "translated",
             "value": "Slide column %d up"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将第 %d 列向上滑"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將第 %d 直行往上滑"
+          }
         }
       }
     },
@@ -2513,6 +4277,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slide down. The pipe wraps to the top."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向下滑，水管会从顶部出现。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "往下滑，水管會從頂部出現。"
           }
         }
       }
@@ -2531,6 +4307,18 @@
             "state": "translated",
             "value": "Slide row %d left"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将第 %d 行向左滑"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將第 %d 橫列往左滑"
+          }
         }
       }
     },
@@ -2547,6 +4335,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slide row %d right"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "将第 %d 行向右滑"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "將第 %d 橫列往右滑"
           }
         }
       }
@@ -2565,6 +4365,18 @@
             "state": "translated",
             "value": "Slide rows or columns.\nUse every pipe in one path."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑动整行或整列，\n把所有水管连成一条路。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑動整行或整列，\n把所有水管接成一條路。"
+          }
         }
       }
     },
@@ -2581,6 +4393,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Slide the row"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑动这一行"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "滑動這一橫列"
           }
         }
       }
@@ -2599,6 +4423,18 @@
             "state": "translated",
             "value": "Solve 7 dailies in a row"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 7 天解开每日一题"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連續 7 天解開每日一題"
+          }
         }
       }
     },
@@ -2615,6 +4451,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Solved"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解開"
           }
         }
       }
@@ -2633,6 +4481,18 @@
             "state": "translated",
             "value": "Sounds"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音效"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "音效"
+          }
         }
       }
     },
@@ -2649,6 +4509,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Stars by chapter"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各章星数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "各章星數"
           }
         }
       }
@@ -2667,6 +4539,18 @@
             "state": "translated",
             "value": "Start"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始"
+          }
         }
       }
     },
@@ -2683,6 +4567,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start Blitz"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开始闪电战"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開始閃電戰"
           }
         }
       }
@@ -2701,6 +4597,18 @@
             "state": "translated",
             "value": "Start with 20 seconds. Each solved board adds time, up to 35 seconds."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开局有 20 秒。每解开一道题就能加时，剩余时间最多 35 秒。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開局有 20 秒。每解開一道題就能加時，剩餘時間最多 35 秒。"
+          }
         }
       }
     },
@@ -2717,6 +4625,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Statistics"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "统计"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "統計"
           }
         }
       }
@@ -2735,6 +4655,18 @@
             "state": "translated",
             "value": "Streak"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续天数"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連續天數"
+          }
         }
       }
     },
@@ -2751,6 +4683,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Swipe left. The first tile\ncomes back on the right."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向左滑，最左边的方块\n会从右边回来。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "往左滑，最左邊的方塊\n會從右邊回來。"
           }
         }
       }
@@ -2769,6 +4713,18 @@
             "state": "translated",
             "value": "Swipe the row left to connect"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向左滑动这一行，接通水管"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "往左滑動這一橫列，接通水管"
+          }
         }
       }
     },
@@ -2785,6 +4741,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Swipe this column up"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "向上滑动这一列"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "往上滑動這一直行"
           }
         }
       }
@@ -2803,6 +4771,18 @@
             "state": "translated",
             "value": "Sync pending"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待同步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "等待同步"
+          }
         }
       }
     },
@@ -2819,6 +4799,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "TODAY"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "今天"
           }
         }
       }
@@ -2837,6 +4829,18 @@
             "state": "translated",
             "value": "Tap an earlier day to practice. Your streak and daily scores stay unchanged."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "点按之前的日期即可练习，不影响连续天数和每日成绩。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "點選之前的日期即可練習，不影響連續天數和每日成績。"
+          }
         }
       }
     },
@@ -2853,6 +4857,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Target"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目標"
           }
         }
       }
@@ -2871,6 +4887,18 @@
             "state": "translated",
             "value": "Think ahead"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未雨绸缪"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未雨綢繆"
+          }
         }
       }
     },
@@ -2887,6 +4915,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Three stars on 10 consecutive levels"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "连续 10 关获得三星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "連續 10 關獲得三星"
           }
         }
       }
@@ -2905,6 +4945,18 @@
             "state": "translated",
             "value": "Time"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "時間"
+          }
         }
       }
     },
@@ -2921,6 +4973,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Time gained"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "奖励时间"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "獎勵時間"
           }
         }
       }
@@ -2939,6 +5003,18 @@
             "state": "translated",
             "value": "Top combo"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高连击"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最高連擊"
+          }
         }
       }
     },
@@ -2955,6 +5031,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Transit map"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "线路图"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "路線圖"
           }
         }
       }
@@ -2973,6 +5061,18 @@
             "state": "translated",
             "value": "Try again"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再试一次"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "再試一次"
+          }
         }
       }
     },
@@ -2989,6 +5089,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try without hints for 3 stars."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不用提示再试一次，争取三星。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不用提示再試一次，爭取三星。"
           }
         }
       }
@@ -3007,6 +5119,18 @@
             "state": "translated",
             "value": "Undo"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復原"
+          }
         }
       }
     },
@@ -3023,6 +5147,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Undo a move to get back on track"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "撤销上一步再试试"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "復原上一步再試試"
           }
         }
       }
@@ -3041,6 +5177,18 @@
             "state": "translated",
             "value": "Unlocked"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解锁"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解鎖"
+          }
         }
       }
     },
@@ -3057,6 +5205,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Unsolved"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未解开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "未解開"
           }
         }
       }
@@ -3075,6 +5235,18 @@
             "state": "translated",
             "value": "Up to %d of 3 stars"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多可获得 %d 颗星，满分三星"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最多可獲得 %d 顆星，滿分三星"
+          }
         }
       }
     },
@@ -3091,6 +5263,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Use a hint?"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要使用提示吗？"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "要使用提示嗎？"
           }
         }
       }
@@ -3109,6 +5293,18 @@
             "state": "translated",
             "value": "Use every pipe to join the gates"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用上所有水管，连通出入口"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "用上所有水管，接通出入口"
+          }
         }
       }
     },
@@ -3125,6 +5321,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "Wooden toys"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "木制玩具"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "木製玩具"
           }
         }
       }
@@ -3143,6 +5351,18 @@
             "state": "translated",
             "value": "Wrap around"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "穿越边界"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "穿越邊界"
+          }
         }
       }
     },
@@ -3159,6 +5379,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "You also need a run without hints."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "还需要在不使用提示的情况下通关。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "還需要在不使用提示的情況下過關。"
           }
         }
       }
@@ -3177,6 +5409,18 @@
             "state": "translated",
             "value": "You can earn up to 2 stars with one hint and 1 star with two or more. Restart the level to try for 3 stars again."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用一次提示最多可得两颗星，使用两次或以上最多可得一颗星。重新开始本关即可再次挑战三星。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "使用一次提示最多可得兩顆星，使用兩次以上最多可得一顆星。重新開始本關即可再次挑戰三星。"
+          }
         }
       }
     },
@@ -3193,6 +5437,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud storage limit reached"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 储存空间已满"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 儲存空間已滿"
           }
         }
       }
@@ -3211,6 +5467,18 @@
             "state": "translated",
             "value": "iCloud sync"
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 同步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 同步"
+          }
         }
       }
     },
@@ -3227,6 +5495,18 @@
           "stringUnit": {
             "state": "translated",
             "value": "iCloud sync enabled"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启 iCloud 同步"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已開啟 iCloud 同步"
           }
         }
       }
@@ -3245,6 +5525,18 @@
             "state": "translated",
             "value": "iCloud unavailable. Progress stays on this device."
           }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 不可用。进度将保留在本机。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud 無法使用。進度將保留在本機。"
+          }
         }
       }
     },
@@ -3261,6 +5553,192 @@
           "stringUnit": {
             "state": "translated",
             "value": "solved"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已解開"
+          }
+        }
+      }
+    },
+    "Level %d": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %d"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level %d"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 关"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "第 %d 關"
+          }
+        }
+      }
+    },
+    "SOPA Blitz": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA Blitz"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA Blitz"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA 闪电战"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA 閃電戰"
+          }
+        }
+      }
+    },
+    "+%d s": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%d s"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%d s"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%d 秒"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%d 秒"
+          }
+        }
+      }
+    },
+    "OK": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "好"
+          }
+        }
+      }
+    },
+    "https://sopaapp.com/": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://sopaapp.com/"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://sopaapp.com/en/"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://sopaapp.com/en/"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "https://sopaapp.com/en/"
+          }
+        }
+      }
+    },
+    "SOPA-Leveltest": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA-Leveltest"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA-Level-Test"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA-关卡测试"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "SOPA-關卡測試"
           }
         }
       }

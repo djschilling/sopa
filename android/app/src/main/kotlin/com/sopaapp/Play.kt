@@ -14,6 +14,7 @@ import androidx.compose.ui.draw.*
 import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
@@ -35,38 +36,29 @@ fun Game.Play() {
         }
     val message =
         when {
-            timed && r.solved -> "+" + blitz.lastPoints + "   ·   +" + blitz.lastBonus + " s"
-            r.solved -> t("Verbunden!", "Connected!")
+            timed && r.solved -> "+" + blitz.lastPoints + "   ·   " + stringResource(R.string.bonus_seconds, blitz.lastBonus)
+            r.solved -> stringResource(R.string.connected)
             help && r.count == 0 ->
-                t(
-                    "Wische die zweite Reihe nach links. Verbinde alle Rohre vom Pfeil bis zum Ziel.",
-                    "Slide the second row left. Connect every pipe from the arrow to the target.",
-                )
+                stringResource(R.string.tutorial_start)
             help ->
-                t(
-                    "Nutze alle Rohre. Am Rand kommen sie gegenüber wieder ins Spiel.",
-                    "Use every pipe. Tiles wrap around to the opposite side.",
-                )
+                stringResource(R.string.tutorial_wrap)
             hintVisible && guide == null ->
-                t("Umweg! Nimm den letzten Zug zurück.", "Detour! Undo your last move.")
-            hintVisible && guide != null -> guide.description()
+                stringResource(R.string.detour)
+            hintVisible && guide != null -> guide.description(app)
             lesson ->
                 when (r.number) {
-                    1 -> t("Wische die Reihe nach links.", "Slide the row left.")
-                    2 -> t("Wische die Spalte nach oben.", "Slide the column up.")
+                    1 -> stringResource(R.string.slide_left)
+                    2 -> stringResource(R.string.slide_up)
                     else ->
-                        t(
-                            "Wische nach unten. Das Rohr erscheint oben.",
-                            "Slide down. The pipe wraps to the top.",
-                        )
+                        stringResource(R.string.slide_down)
                 }
-            r.flow.incomplete -> t("Fast! Verbinde alle Rohre.", "Almost! Use every pipe.")
+            r.flow.incomplete -> stringResource(R.string.almost)
             level && r.number <= 3 && r.id !in progress.levels ->
-                t("Verbinde beide Tore mit allen Rohren.", "Connect both gates using every pipe.")
+                stringResource(R.string.connect_gates)
             timed && r.number == 1 && r.count == 0 ->
-                t("Erreiche das Zugziel für die Combo.", "Hit the target to build a combo.")
+                stringResource(R.string.combo_tip)
             level && r.hinted.isNotEmpty() ->
-                t("Tipps genutzt", "Hints used") + " · " + r.hinted.size
+                stringResource(R.string.hints_used) + " · " + r.hinted.size
             else -> ""
         }
     var confirm by remember { mutableStateOf(false) }
@@ -74,13 +66,10 @@ fun Game.Play() {
         AlertDialog(
             onDismissRequest = { confirm = false },
             containerColor = palette.paper,
-            title = { Label(t("Tipp anzeigen?", "Show a hint?"), 22) },
+            title = { Label(stringResource(R.string.show_hint_question), 22) },
             text = {
                 Label(
-                    t(
-                        "Ein Tipp begrenzt diesen Versuch auf zwei Sterne, der nächste auf einen. Derselbe Tipp ist kostenlos. Ein Neustart setzt das Limit zurück.",
-                        "One hint limits this attempt to two stars, the next to one. Repeating a hint is free. Restart to reset the limit.",
-                    ),
+                    stringResource(R.string.hint_cost),
                     16,
                     lines = 8,
                 )
@@ -90,22 +79,22 @@ fun Game.Play() {
                     confirm = false
                     hint()
                 }) {
-                    Label(t("Tipp zeigen", "Show hint"), 16, palette.tint)
+                    Label(stringResource(R.string.show_hint), 16, palette.tint)
                 }
             },
             dismissButton = {
-                TextButton({ confirm = false }) { Label(t("Abbrechen", "Cancel"), 16) }
+                TextButton({ confirm = false }) { Label(stringResource(R.string.cancel), 16) }
             },
         )
     }
     val head: @Composable () -> Unit = {
         Header(
             when (r.mode) {
-                Mode.LEVEL -> t("Levelmodus", "Level mode")
-                Mode.DAILY -> t("Tagesrätsel", "Daily puzzle")
-                Mode.PRACTICE -> t("Üben", "Practice")
-                Mode.BLITZ -> "SOPA Blitz"
-                Mode.HELP -> t("Anleitung", "How to play")
+                Mode.LEVEL -> stringResource(R.string.level_mode)
+                Mode.DAILY -> stringResource(R.string.daily_puzzle)
+                Mode.PRACTICE -> stringResource(R.string.practice)
+                Mode.BLITZ -> stringResource(R.string.blitz)
+                Mode.HELP -> stringResource(R.string.how_to_play)
             }
         )
     }
@@ -113,11 +102,11 @@ fun Game.Play() {
         if (!help) {
             val size = if (small) 24 else 35
             Row(Modifier.fillMaxWidth()) {
-                if (timed) Stat(t("Punkte", "Score"), blitz.points, size)
-                else Stat(if (level) "Level" else t("Rätsel", "Puzzle"), r.number, size)
-                Stat(t("Züge", "Moves"), r.count, size)
+                if (timed) Stat(stringResource(R.string.score), blitz.points, size)
+                else Stat(if (level) stringResource(R.string.level) else stringResource(R.string.puzzle), r.number, size)
+                Stat(stringResource(R.string.moves), r.count, size)
                 Stat(
-                    if (level) t("Für 3 Sterne", "For 3 stars") else t("Ziel", "Goal"),
+                    if (level) stringResource(R.string.three_stars) else stringResource(R.string.goal),
                     r.puzzle.target,
                     size,
                 )
@@ -126,7 +115,7 @@ fun Game.Play() {
         if (level) Stars(potential, if (small) 19 else 25)
         if (timed)
             Label(
-                blitz.seconds.toString() + " s    ·    Combo ×" + maxOf(1, blitz.combo),
+                stringResource(R.string.blitz_clock, blitz.seconds, maxOf(1, blitz.combo)),
                 if (small) 20 else 26,
                 if (blitz.seconds <= 5) palette.orange else palette.tint,
             )
@@ -136,20 +125,20 @@ fun Game.Play() {
             val n = progress.next
             when {
                 r.solved ->
-                    Key(t("Level $n spielen", "Play level $n"), icons.PlayArrow, palette.orange) {
+                    Key(stringResource(R.string.play_level, n), icons.PlayArrow, palette.orange) {
                         level(n)
                     }
                 r.count == 0 ->
-                    Key(t("Zug zeigen", "Show move"), icons.PlayArrow, palette.mint) {
+                    Key(stringResource(R.string.show_move), icons.PlayArrow, palette.mint) {
                         move(Move(1, 2))
                     }
-                else -> Key(t("Erneut versuchen", "Try again"), icons.Refresh) { restart() }
+                else -> Key(stringResource(R.string.try_again), icons.Refresh) { restart() }
             }
         } else
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                 if (!timed)
                     PlayKey(
-                        t("Rückgängig", "Undo"),
+                        stringResource(R.string.undo),
                         Icons.AutoMirrored.Filled.Undo,
                         r.count > 0 && !r.solved,
                         if (hintVisible && guide == null) palette.purple else palette.paper,
@@ -158,7 +147,7 @@ fun Game.Play() {
                     }
                 if (level)
                     PlayKey(
-                        if (hintVisible) t("Ausblenden", "Hide") else t("Tipp", "Hint"),
+                        if (hintVisible) stringResource(R.string.hide) else stringResource(R.string.hint),
                         icons.Lightbulb,
                         !r.solved && !lesson,
                         if (hintVisible) palette.purple else palette.paper,
@@ -166,7 +155,7 @@ fun Game.Play() {
                         if (!hintVisible && r.limit == 3 && r.board !in r.hinted) confirm = true
                         else hint()
                     }
-                PlayKey(t("Neustart", "Restart"), icons.Refresh, !r.solved) { restart() }
+                PlayKey(stringResource(R.string.restart), icons.Refresh, !r.solved) { restart() }
             }
     }
     BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {

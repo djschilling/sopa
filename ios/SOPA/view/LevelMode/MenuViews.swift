@@ -52,7 +52,7 @@ struct StartMenu: View {
                     VStack(alignment: .leading, spacing: 1) {
                         Text(localized(playLabel))
                             .font(.rounded(w * 0.044))
-                        Text("Level \(session.resumeNumber ?? session.latest)").font(.rounded(w * 0.069, .heavy))
+                        Text(localized("Level %d", session.resumeNumber ?? session.latest)).font(.rounded(w * 0.069, .heavy))
                     }
                     Spacer()
                     Image(systemName: "play.fill").font(.rounded(w * 0.059))
@@ -171,7 +171,7 @@ struct CreditsView: View {
                     credit("Development", "David Schilling · @schillda710\nRaphael Schilling · @ubuntius")
                     credit("Design", "Raphael Schilling · @ubuntius")
                     credit("Menu music", "axtoncrolley · opengameart.org")
-                    Link("sopaapp.com", destination: URL(string: "https://sopaapp.com")!)
+                    Link("sopaapp.com", destination: URL(string: localized("https://sopaapp.com/"))!)
                         .frame(minHeight: 44)
                 }.frame(maxWidth: .infinity)
             }

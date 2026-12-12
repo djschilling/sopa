@@ -227,7 +227,7 @@ struct PlayView: View {
         if let result = session.award {
             let gain = points ? result.score - result.lastScore : result.extraTime
             if gain > 0 {
-                BlitzAward(text: points ? "+\(gain)" : "+\(gain)s",
+                BlitzAward(text: points ? "+\(gain)" : localized("+%d s", gain),
                            width: w, points: points)
             }
         }
