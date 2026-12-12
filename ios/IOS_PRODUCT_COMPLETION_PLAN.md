@@ -133,3 +133,14 @@ Die iOS-Version soll sich in der **Spiellogik** wie die Android-Version verhalte
 - Alle relevanten Nutzerflüsse vollständig bedienbar.
 - Testabdeckung für Kernlogik vorhanden und grün.
 - Release-Build erfolgreich, produktionsreif.
+
+## Für später vorgemerkt – 12. Dezember 2026
+
+- **Freunde herausfordern (Punkt 5)**. Nach dem Lösen einen Link mit Rätsel,
+  Zugzahl, Sternen und Hinweis auf genutzte Tipps teilen. Der Link soll in der
+  App oder als direkt spielbares Rätsel auf der Website aufgehen. Stabile
+  Rätsel-IDs und Versionsangaben für alle drei Plattformen mitplanen.
+- **Optionale In-App-Käufe (Idee zu Punkt 10)**. Später prüfen, welche
+  zusätzlichen kosmetischen Inhalte, etwa alternative App-Icons, Designs
+  oder Effekte, sich anbieten. Umfang und Preise sind offen. Die bestehenden
+  Freischaltungen bleiben vorerst unverändert.

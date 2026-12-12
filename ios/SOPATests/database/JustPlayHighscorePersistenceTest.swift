@@ -96,7 +96,10 @@ extension JustPlayHighscorePersistenceTest {
             guard case .play(let round) = session.screen else { return XCTFail("Missing level") }
             XCTAssertEqual(round.number, number)
             XCTAssertTrue(Campaign.pages[session.page].indices.contains(number - 1))
-            for _ in 0..<round.target { session.move(try XCTUnwrap(PuzzleHints.next(round.level))) }
+            for _ in 0..<round.target {
+                session.move(try XCTUnwrap(PuzzleHints.next(round.level)))
+                XCTAssertEqual(round.availableStars, 3, "Level \(number), move \(round.moves)")
+            }
             XCTAssertEqual(session.solvedCount, number)
             XCTAssertEqual(session.nextLevel(after: round), number == 100 ? nil : number + 1)
         }
@@ -212,6 +215,9 @@ extension JustPlayHighscorePersistenceTest {
         XCTAssertTrue(round.solved)
         XCTAssertEqual(session.seconds, 25)
         XCTAssertEqual(session.points, 5)
+        XCTAssertEqual(session.blitzStats.bonus, 5)
+        XCTAssertEqual(session.blitzStats.peak, 1)
+        XCTAssertEqual(session.blitzStats.perfect, 1)
         let advanced = expectation(description: "Next board appears automatically")
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.9) {
             if case .play(let next) = session.screen, next.number == 2, next.moves == 0 {
@@ -305,5 +311,137 @@ extension JustPlayHighscorePersistenceTest {
         let best = sut.persistLevelResult(levelResult: assisted)
         XCTAssertEqual(best.fewestMoves, 2)
         XCTAssertEqual(best.stars, 2)
+    }
+}
+
+extension JustPlayHighscorePersistenceTest {
+    func testStarPotentialForDetourHintAndUndo() throws {
+        sut.updateLevelInfos()
+        let game = GameSession(levels: sut, records: records)
+        game.play(1)
+        guard case .play(let round) = game.screen else { return XCTFail("Missing level") }
+        XCTAssertEqual(round.availableStars, 3)
+        game.move(Shift.tutorial.inverse)
+        XCTAssertEqual(round.availableStars, 1)
+        XCTAssertTrue(round.undo())
+        XCTAssertEqual(round.availableStars, 3)
+        round.useHint()
+        game.move(Shift.tutorial.inverse)
+        XCTAssertTrue(round.undo())
+        XCTAssertEqual(round.availableStars, 2)
+        round.restart()
+        XCTAssertEqual(round.availableStars, 3)
+        game.move(.tutorial)
+        XCTAssertEqual(round.availableStars, 3)
+    }
+
+    func testFiltersChapterProgressAndMedalAfterReplay() throws {
+        sut.updateLevelInfos()
+        let game = GameSession(levels: sut, records: records)
+        for number in 1...10 {
+            game.play(number)
+            guard case .play(let round) = game.screen else { return XCTFail("Missing level") }
+            if number == 1 { round.useHint() }
+            XCTAssertEqual(game.drafts, number == 1 ? [1] : [])
+            for _ in 0..<round.target {
+                game.move(try XCTUnwrap(PuzzleHints.next(round.level)))
+                XCTAssertEqual(round.moveRating, 3)
+            }
+        }
+        XCTAssertEqual(game.celebration?.stars, 29)
+        XCTAssertEqual(game.celebration?.perfect, false)
+        XCTAssertEqual(game.missing, [1])
+        XCTAssertTrue(game.drafts.isEmpty)
+        game.collectStars()
+        game.move(.tutorial)
+        XCTAssertEqual(game.celebration?.perfect, true)
+        XCTAssertTrue(game.missing.isEmpty)
+        game.play(1)
+        game.move(.tutorial)
+        XCTAssertNil(game.celebration)
+    }
+
+    func testMetricsIgnoreBackgroundTimeAndExportLocalCampaign() throws {
+        sut.updateLevelInfos()
+        var now = Date()
+        let session = GameSession(levels: sut, records: records, now: { now })
+        session.play(1)
+        guard case .play(let round) = session.screen else { return XCTFail("Missing level") }
+        now.addTimeInterval(5)
+        session.setActive(false)
+        now.addTimeInterval(100)
+        session.setActive(true)
+        round.useHint()
+        round.useHint()
+        session.move(Shift.tutorial.inverse)
+        XCTAssertTrue(round.undo())
+        round.restart()
+        now.addTimeInterval(3)
+        session.showLevels()
+        session.play(1)
+        session.move(.tutorial)
+        let log = GameSession(levels: sut, records: records).insights
+        let row = try XCTUnwrap(log.totals[1])
+        XCTAssertEqual(row.seconds, 8)
+        XCTAssertEqual(row.exits, 1)
+        XCTAssertEqual(row.attempts, 3)
+        XCTAssertEqual(row.moves, 2)
+        XCTAssertEqual(row.hints, 1)
+        XCTAssertEqual(row.undos, 1)
+        XCTAssertEqual(row.restarts, 1)
+        XCTAssertEqual(row.solved, 1)
+        XCTAssertEqual(row.unassisted, 1)
+        let csv = log.csv(infos: session.infos)
+        XCTAssertEqual(csv.split(separator: "\n").count, 101)
+        XCTAssertTrue(csv.contains("\n1,1,3,8,2,1,1,1,1,1,1,3,3\n"))
+    }
+
+    func testMonthlyMedalAndPracticeCannotRewriteScores() throws {
+        let month = PuzzleMonth(day: 1)
+        XCTAssertEqual(month.days, 1..<32)
+        XCTAssertEqual(month.leading, 3)
+        let score = DailyResult(moves: 8, target: 4)
+        var results = Dictionary(uniqueKeysWithValues: month.days.map { ($0, score) })
+        XCTAssertTrue(month.complete(results))
+        results[2] = nil
+        XCTAssertFalse(month.complete(results))
+        records.results = results
+        let game = GameSession(levels: sut, records: records, now: { DailyPuzzle.end(of: 32) })
+        game.openCalendar()
+        game.practice(game.today)
+        guard case .calendar = game.screen else { return XCTFail("Today must not be a practice board") }
+        game.practice(1)
+        guard case .play(let round) = game.screen else { return XCTFail("Missing practice") }
+        for (index, step) in [(0, 1), (1, -1), (2, -1), (3, 1)] {
+            game.move(Shift(horizontal: false, index: index, step: step))
+        }
+        XCTAssertTrue(round.solved)
+        XCTAssertEqual(records.results, results)
+        XCTAssertEqual(game.dailyResults, results)
+        XCTAssertFalse(game.hasDailyDraft)
+        XCTAssertEqual(game.rewards.stars, 0)
+    }
+
+    func testMergingOfflineDevicesKeepsBestsAndUnlocksWithoutMetrics() throws {
+        sut.updateLevelInfos()
+        let game = GameSession(levels: sut, records: records)
+        XCTAssertFalse(game.cloud.enabled)
+        let a = ProgressSnapshot(levels: [1: .init(moves: 1, stars: 2)],
+                                 days: [1: DailyResult(moves: 6, target: 4)], points: 90, solved: 5)
+        let b = ProgressSnapshot(levels: [1: .init(moves: 2, stars: 1), 2: .init(moves: 1, stars: 3)],
+                                 days: [1: DailyResult(moves: 4, target: 4)], points: 60, solved: 4)
+        var first = a, second = b
+        first.merge(b)
+        second.merge(a)
+        XCTAssertEqual(first, second)
+        game.apply(first)
+        game.apply(first)
+        XCTAssertEqual(game.snapshot, first)
+        XCTAssertEqual(game.rewards.stars, 5)
+        XCTAssertEqual(game.bestScore, 90)
+        XCTAssertEqual(game.latest, 3)
+        XCTAssertFalse(game.infos[2].locked)
+        XCTAssertEqual(records.results[1]?.moves, 4)
+        XCTAssertTrue(game.insights.totals.isEmpty)
     }
 }

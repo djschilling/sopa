@@ -81,7 +81,8 @@ def hints(file):
     # Meet in the middle: shifts are reversible, so we only need up to
     # three layers from either end to check all paths of length <= 6.
     front = distances([board], target // 2)
-    back = distances(solutions(rows, board, int(count)), (target + 1) // 2)
+    goals = list(solutions(rows, board, int(count)))
+    back = distances(goals, (target + 1) // 2)
     best = min((front[b] + back[b] for b in front.keys() & back.keys()), default=None)
     if best != target:
         raise ValueError(f"{file}: expected {target}, found {best or 'no solution in budget'}")
@@ -105,7 +106,7 @@ def hints(file):
         return key in steps
 
     assert walk(board, target)
-    return level_id, steps
+    return level_id, steps, ["".join(goal) for goal in goals]
 
 
 if __name__ == "__main__":
@@ -113,6 +114,9 @@ if __name__ == "__main__":
     boards = {tuple(f.read_text().splitlines()[4:]) for f in files}
     if len(boards) != len(files):
         raise ValueError("Duplicate puzzle")
-    result = dict(hints(f) for f in files)
+    puzzles = [hints(f) for f in files]
+    result = {key: steps for key, steps, _ in puzzles}
+    goals = {key: boards for key, _, boards in puzzles}
+    (LEVELS / "goals.json").write_text(json.dumps(goals, indent=2) + "\n")
     (LEVELS / "hints.json").write_text(json.dumps(result, indent=2) + "\n")
     print(f"Verified {len(files)} levels, {sum(map(len, result.values()))} positions")

@@ -17,12 +17,13 @@ struct PlayView: View {
     private var w: CGFloat { layout.width }
     private var tutorial: Bool { round.mode == .tutorial }
     private var timed: Bool { round.mode == .timed }
-    private var daily: Bool { round.mode == .daily }
+    private var daily: Bool { round.mode == .daily || round.mode == .practice }
     private var lesson: Bool { round.mode == .level && round.number <= 3 && !round.replay && !round.solved }
     private var title: String {
         switch round.mode {
         case .level: "Level mode"
         case .daily: "Daily Puzzle"
+        case .practice: "Practice"
         case .tutorial: "How to play"
         case .timed: "SOPA Blitz"
         }
@@ -71,6 +72,7 @@ struct PlayView: View {
         case .level: session.showLevels()
         case .timed: session.home()
         case .daily: session.showDaily()
+        case .practice: session.showCalendar()
         case .tutorial: session.leaveTutorial()
         }
     }
@@ -146,14 +148,14 @@ struct PlayView: View {
         } else {
             VStack(spacing: w * 0.026) {
                 if round.mode == .level {
-                    Stars(count: round.starLimit, size: w * 0.061, inactive: palette.secondary.opacity(0.36))
-                        .accessibilityLabel(localized("Up to %d of 3 stars", round.starLimit))
+                    Stars(count: round.availableStars, size: w * 0.061, inactive: palette.secondary.opacity(0.36))
+                        .accessibilityLabel(localized("Up to %d of 3 stars", round.availableStars))
                 }
                 HStack(spacing: 0) {
                     stat(timed ? "Score" : daily ? "Daily" : "Level", timed ? session.points : round.number)
                         .overlay { if timed { reward(points: true) } }
                     stat("Moves", round.moves)
-                    stat(timed || round.starLimit < 3 ? "Target" : "For 3 stars", round.target)
+                    stat(timed || round.availableStars < 3 ? "Target" : "For 3 stars", round.target)
                 }
             }.frame(width: layout.panel)
         }

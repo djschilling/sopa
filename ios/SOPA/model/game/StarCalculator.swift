@@ -1,24 +1,11 @@
-//
-//  StarCalculator.swift
-//  SOPA
-//
-//  Created by Raphael Schilling on 08.11.17.
-//  Copyright © 2017 David Schilling. All rights reserved.
-//
-
 import Foundation
+
 class StarCalculator {
-    
-    public func getStars(neededMoves: Int, minimumMoves: Int) -> Int {
-        var stars: Int;
-    
-        if ((minimumMoves - neededMoves) >= 0) {
-            stars = 3;
-        } else if ((Float(minimumMoves) / Float(neededMoves)) > 0.6) {
-            stars = 2;
-        } else {
-            stars = 1;
-        }
-        return stars;
+    // Two stars require target / moves > 0.6, strictly.
+    func twoStarBudget(_ target: Int) -> Int { (5 * target - 1) / 3 }
+
+    func getStars(neededMoves: Int, minimumMoves: Int) -> Int {
+        if neededMoves <= minimumMoves { return 3 }
+        return neededMoves <= twoStarBudget(minimumMoves) ? 2 : 1
     }
 }

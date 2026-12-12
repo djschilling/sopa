@@ -52,6 +52,40 @@
         }
       }
     },
+    "%d fewer move for 3 stars": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Zug weniger für 3 Sterne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d fewer move for 3 stars"
+          }
+        }
+      }
+    },
+    "%d fewer moves for 3 stars": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d Züge weniger für 3 Sterne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d fewer moves for 3 stars"
+          }
+        }
+      }
+    },
     "%d hint": {
       "extractionState": "manual",
       "localizations": {
@@ -154,6 +188,23 @@
         }
       }
     },
+    "%d of %d days toward the month medal": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monatsmedaille · %d von %d Tagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d of %d days toward the month medal"
+          }
+        }
+      }
+    },
     "%d of 3 stars": {
       "extractionState": "manual",
       "localizations": {
@@ -167,6 +218,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "%d of 3 stars"
+          }
+        }
+      }
+    },
+    "%d point to a new record": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %d Punkt bis zum neuen Rekord"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d point to a new record"
+          }
+        }
+      }
+    },
+    "%d points to a new record": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Noch %d Punkte bis zum neuen Rekord"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%d points to a new record"
           }
         }
       }
@@ -222,6 +307,23 @@
         }
       }
     },
+    "Account changed. Enable sync again to merge progress.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Konto gewechselt. Aktiviere den Abgleich erneut, um Spielstände zusammenzuführen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Account changed. Enable sync again to merge progress."
+          }
+        }
+      }
+    },
     "Achievements": {
       "extractionState": "manual",
       "localizations": {
@@ -269,6 +371,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "All designs unlocked"
+          }
+        }
+      }
+    },
+    "All levels": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alle Level"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All levels"
           }
         }
       }
@@ -358,6 +477,23 @@
         }
       }
     },
+    "Beat the clock": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gegen die Zeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beat the clock"
+          }
+        }
+      }
+    },
     "Best %d": {
       "extractionState": "manual",
       "localizations": {
@@ -375,6 +511,23 @@
         }
       }
     },
+    "Best Blitz": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blitz-Rekord"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Best Blitz"
+          }
+        }
+      }
+    },
     "Best score": {
       "extractionState": "manual",
       "localizations": {
@@ -388,6 +541,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Best score"
+          }
+        }
+      }
+    },
+    "Calendar": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar"
+          }
+        }
+      }
+    },
+    "Calendar & reminders": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kalender & Erinnerung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar & reminders"
           }
         }
       }
@@ -422,6 +609,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Chapter %d"
+          }
+        }
+      }
+    },
+    "Chapter complete!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kapitel geschafft!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chapter complete!"
           }
         }
       }
@@ -473,6 +677,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Collect all 300 stars"
+          }
+        }
+      }
+    },
+    "Collect stars": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sterne sammeln"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Collect stars"
           }
         }
       }
@@ -579,6 +800,57 @@
         }
       }
     },
+    "Continue with %@": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weiter mit „%@“"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continue with %@"
+          }
+        }
+      }
+    },
+    "Could not set reminder.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erinnerung konnte nicht eingerichtet werden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Could not set reminder."
+          }
+        }
+      }
+    },
+    "Counts include replays since tracking started. Export a local CSV with attempts, time, moves, hints, restarts, undos, exits and stars per level.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seit Beginn der Aufzeichnung zählen auch Wiederholungen. Die CSV-Datei enthält pro Level Versuche, Zeit, Züge, Tipps, Neustarts, rückgängig gemachte Züge, Abbrüche, Lösungen und Sterne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Counts include replays since tracking started. Export a local CSV with attempts, time, moves, hints, restarts, undos, exits and stars per level."
+          }
+        }
+      }
+    },
     "Credits": {
       "extractionState": "manual",
       "localizations": {
@@ -643,6 +915,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Daily Puzzle"
+          }
+        }
+      }
+    },
+    "Daily reminder": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tägliche Erinnerung"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Daily reminder"
           }
         }
       }
@@ -749,6 +1038,57 @@
         }
       }
     },
+    "Export failed": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export fehlgeschlagen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export failed"
+          }
+        }
+      }
+    },
+    "Export test report": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Testbericht exportieren"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export test report"
+          }
+        }
+      }
+    },
+    "Extra moves or a restart break the combo.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zusätzliche Züge oder ein Neustart beenden die Kombo."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Extra moves or a restart break the combo."
+          }
+        }
+      }
+    },
     "Finish a chapter": {
       "extractionState": "manual",
       "localizations": {
@@ -834,6 +1174,23 @@
         }
       }
     },
+    "Go!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Los!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Go!"
+          }
+        }
+      }
+    },
     "Golden edition": {
       "extractionState": "manual",
       "localizations": {
@@ -881,6 +1238,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Hint"
+          }
+        }
+      }
+    },
+    "Hints used": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Genutzte Tipps"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hints used"
+          }
+        }
+      }
+    },
+    "Hit the target in a row to multiply points up to ×5.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Erreiche mehrmals in Folge das Zugziel für bis zu fünffache Punkte."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hit the target in a row to multiply points up to ×5."
           }
         }
       }
@@ -936,6 +1327,23 @@
         }
       }
     },
+    "In progress": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Angefangen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In progress"
+          }
+        }
+      }
+    },
     "Level": {
       "extractionState": "manual",
       "localizations": {
@@ -966,6 +1374,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Level mode"
+          }
+        }
+      }
+    },
+    "Level solves without hints": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level ohne Tipps gelöst"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Level solves without hints"
           }
         }
       }
@@ -1038,6 +1463,23 @@
         }
       }
     },
+    "Longest streak": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Längste Serie"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Longest streak"
+          }
+        }
+      }
+    },
     "MTWTFSS": {
       "extractionState": "manual",
       "localizations": {
@@ -1102,6 +1544,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Menu music"
+          }
+        }
+      }
+    },
+    "Merge level records, daily results and Blitz high scores. Designs and achievements follow your progress. Reports stay local.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gleicht Levelrekorde, Tagesrätsel und Blitzrekorde ab. Designs und Erfolge ergeben sich aus dem Spielstand. Testberichte bleiben lokal."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Merge level records, daily results and Blitz high scores. Designs and achievements follow your progress. Reports stay local."
+          }
+        }
+      }
+    },
+    "Missing stars": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fehlende Sterne"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Missing stars"
+          }
+        }
+      }
+    },
+    "Month medal earned!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Monatsmedaille gewonnen!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Month medal earned!"
           }
         }
       }
@@ -1191,6 +1684,40 @@
         }
       }
     },
+    "Next chapter": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächstes Kapitel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next chapter"
+          }
+        }
+      }
+    },
+    "Next month": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nächster Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Next month"
+          }
+        }
+      }
+    },
     "Next page": {
       "extractionState": "manual",
       "localizations": {
@@ -1242,6 +1769,91 @@
         }
       }
     },
+    "No missing stars on solved levels.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In den gelösten Leveln fehlen keine Sterne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No missing stars on solved levels."
+          }
+        }
+      }
+    },
+    "No puzzles in progress.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keine angefangenen Level."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No puzzles in progress."
+          }
+        }
+      }
+    },
+    "Notifications are disabled.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mitteilungen sind deaktiviert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Notifications are disabled."
+          }
+        }
+      }
+    },
+    "Off": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Off"
+          }
+        }
+      }
+    },
+    "On this device": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Auf diesem Gerät"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "On this device"
+          }
+        }
+      }
+    },
     "One path joins both gates\nand uses every pipe.": {
       "extractionState": "manual",
       "localizations": {
@@ -1276,6 +1888,23 @@
         }
       }
     },
+    "Open settings": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einstellungen öffnen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open settings"
+          }
+        }
+      }
+    },
     "Pastel": {
       "extractionState": "manual",
       "localizations": {
@@ -1289,6 +1918,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Pastel"
+          }
+        }
+      }
+    },
+    "Perfect": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfekt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfect"
+          }
+        }
+      }
+    },
+    "Perfect chapter!": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfektes Kapitel!"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfect chapter!"
+          }
+        }
+      }
+    },
+    "Perfect levels": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfekte Level"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Perfect levels"
           }
         }
       }
@@ -1361,6 +2041,23 @@
         }
       }
     },
+    "Play time": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spielzeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Play time"
+          }
+        }
+      }
+    },
     "Play today’s puzzle": {
       "extractionState": "manual",
       "localizations": {
@@ -1391,6 +2088,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Points"
+          }
+        }
+      }
+    },
+    "Practice": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Üben"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Practice"
+          }
+        }
+      }
+    },
+    "Previous chapter": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorheriges Kapitel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous chapter"
+          }
+        }
+      }
+    },
+    "Previous month": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vorheriger Monat"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Previous month"
           }
         }
       }
@@ -1442,6 +2190,40 @@
           "stringUnit": {
             "state": "translated",
             "value": "Progress, %d of 300 stars"
+          }
+        }
+      }
+    },
+    "Puzzles solved": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gelöste Rätsel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Puzzles solved"
+          }
+        }
+      }
+    },
+    "Ready for today’s puzzle?": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit für das heutige Tagesrätsel?"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for today’s puzzle?"
           }
         }
       }
@@ -1854,6 +2636,23 @@
         }
       }
     },
+    "Stars by chapter": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sterne pro Kapitel"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stars by chapter"
+          }
+        }
+      }
+    },
     "Start": {
       "extractionState": "manual",
       "localizations": {
@@ -1867,6 +2666,57 @@
           "stringUnit": {
             "state": "translated",
             "value": "Start"
+          }
+        }
+      }
+    },
+    "Start Blitz": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blitz starten"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start Blitz"
+          }
+        }
+      }
+    },
+    "Start with 20 seconds. Each solved board adds time, up to 35 seconds.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Du startest mit 20 Sekunden. Jede Lösung bringt Zeit dazu, bis maximal 35 Sekunden."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start with 20 seconds. Each solved board adds time, up to 35 seconds."
+          }
+        }
+      }
+    },
+    "Statistics": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistik"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Statistics"
           }
         }
       }
@@ -1939,6 +2789,23 @@
         }
       }
     },
+    "Sync pending": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abgleich ausstehend"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sync pending"
+          }
+        }
+      }
+    },
     "TODAY": {
       "extractionState": "manual",
       "localizations": {
@@ -1952,6 +2819,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "TODAY"
+          }
+        }
+      }
+    },
+    "Tap an earlier day to practice. Your streak and daily scores stay unchanged.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tippe auf einen früheren Tag zum Üben. Deine Serie und deine Tagesergebnisse bleiben unverändert."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap an earlier day to practice. Your streak and daily scores stay unchanged."
           }
         }
       }
@@ -2007,6 +2891,57 @@
         }
       }
     },
+    "Time": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uhrzeit"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time"
+          }
+        }
+      }
+    },
+    "Time gained": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zeitbonus"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time gained"
+          }
+        }
+      }
+    },
+    "Top combo": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Beste Kombo"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top combo"
+          }
+        }
+      }
+    },
     "Transit map": {
       "extractionState": "manual",
       "localizations": {
@@ -2037,6 +2972,23 @@
           "stringUnit": {
             "state": "translated",
             "value": "Try again"
+          }
+        }
+      }
+    },
+    "Try without hints for 3 stars.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ohne Tipp schaffst du 3 Sterne."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Try without hints for 3 stars."
           }
         }
       }
@@ -2194,6 +3146,23 @@
         }
       }
     },
+    "You also need a run without hints.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Spiele außerdem ohne Tipps."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You also need a run without hints."
+          }
+        }
+      }
+    },
     "You can earn up to 2 stars with one hint and 1 star with two or more. Restart the level to try for 3 stars again.": {
       "extractionState": "manual",
       "localizations": {
@@ -2207,6 +3176,74 @@
           "stringUnit": {
             "state": "translated",
             "value": "You can earn up to 2 stars with one hint and 1 star with two or more. Restart the level to try for 3 stars again."
+          }
+        }
+      }
+    },
+    "iCloud storage limit reached": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-Speicherlimit erreicht"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud storage limit reached"
+          }
+        }
+      }
+    },
+    "iCloud sync": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-Abgleich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud sync"
+          }
+        }
+      }
+    },
+    "iCloud sync enabled": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud-Abgleich aktiv"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud sync enabled"
+          }
+        }
+      }
+    },
+    "iCloud unavailable. Progress stays on this device.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud nicht verfügbar. Dein Fortschritt bleibt auf diesem Gerät."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iCloud unavailable. Progress stays on this device."
           }
         }
       }

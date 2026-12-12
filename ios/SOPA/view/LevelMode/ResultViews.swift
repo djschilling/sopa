@@ -17,12 +17,12 @@ struct LevelComplete: View {
             if layout.wide {
                 HStack {
                     PuzzleBoard(round: round, size: w * 0.89)
-                    VStack(spacing: w * 0.09) { message; actions }
+                    ScrollView { VStack(spacing: w * 0.065) { message; actions }.padding(.vertical, w * 0.05) }
                 }.frame(maxHeight: .infinity)
             } else {
                 Spacer(minLength: w * 0.06)
                 message
-                PuzzleBoard(round: round, size: w * (session.unlocks.isEmpty ? 0.60 : 0.46)).padding(.top, w * 0.04)
+                PuzzleBoard(round: round, size: w * (session.unlocks.isEmpty && result.stars == 3 ? 0.60 : 0.44)).padding(.top, w * 0.04)
                 Spacer(minLength: w * 0.04)
                 actions
                 Spacer(minLength: 5)
@@ -44,6 +44,7 @@ struct LevelComplete: View {
             Text(hints == 0 ? score : "\(score) · \(detail)")
                 .font(.rounded(w * 0.048, .semibold)).foregroundStyle(palette.secondary)
                 .lineLimit(1).minimumScaleFactor(0.8)
+            RatingNote(round: round, result: result, width: w)
             UnlockNotice(messages: session.unlocks, width: w)
         }
     }
@@ -98,7 +99,7 @@ struct TimedResult: View {
     private var score: some View {
         VStack(spacing: w * 0.015) {
             Image(systemName: record ? "trophy.fill" : "timer")
-                .font(.rounded(w * 0.204))
+                .font(.rounded(w * 0.135))
                 .foregroundStyle(record == false ? palette.secondary : palette.gold)
                 .shadow(color: palette.sand, radius: 0, y: w * 0.012)
                 .background {
@@ -107,7 +108,7 @@ struct TimedResult: View {
                 .padding(.bottom, w * 0.042)
                 .accessibilityHidden(true)
             Text(localized(title)).font(.rounded(w * 0.098, .heavy)).lineLimit(1).minimumScaleFactor(0.7)
-            Text(String(result.score)).font(.rounded(w * 0.30, .heavy))
+            Text(String(result.score)).font(.rounded(w * 0.225, .heavy))
                 .foregroundStyle(palette.dark ? palette.gold : Color(rgb: 0xc8441e))
                 .lineLimit(1).minimumScaleFactor(0.42)
             Text("Points").font(.rounded(w * 0.047))
@@ -115,25 +116,38 @@ struct TimedResult: View {
     }
 
     private var stats: some View {
-        HStack(spacing: 0) {
-            statistic("Solved", result.levelCount - 1)
-            statistic("Best score", session.bestScore)
+        VStack(spacing: w * 0.031) {
+            HStack {
+                statistic("Solved", String(result.levelCount - 1))
+                statistic("Perfect", String(session.blitzStats.perfect))
+                statistic("Best score", String(session.bestScore))
+            }
+            HStack {
+                statistic("Top combo", "×\(session.blitzStats.peak)")
+                statistic("Time gained", "+\(session.blitzStats.bonus) s")
+            }
+            if !record {
+                let difference = session.bestScore - result.score + 1
+                Text(localized(difference == 1 ? "%d point to a new record" : "%d points to a new record", difference))
+                    .font(.rounded(w * 0.041)).foregroundStyle(palette.tint)
+            }
         }
-        .frame(width: layout.panel, height: w * 0.23)
+        .padding(.vertical, w * 0.036).frame(width: layout.panel)
         .background(Block(color: .ivory, radius: w * 0.06, depth: 4))
     }
 
-    private func statistic(_ key: String, _ value: Int) -> some View {
-        VStack {
-            Text(localized(key)).font(.rounded(w * 0.042)).foregroundStyle(palette.secondary)
-            Text(String(value)).font(.rounded(w * 0.063, .heavy))
+    private func statistic(_ key: String, _ value: String) -> some View {
+        VStack(spacing: 1) {
+            Text(localized(key)).font(.rounded(w * 0.039)).foregroundStyle(palette.secondary)
+                .lineLimit(1).minimumScaleFactor(0.72)
+            Text(value).font(.rounded(w * 0.056, .heavy))
         }.frame(maxWidth: .infinity)
     }
 
     private var actions: some View {
         VStack(spacing: w * 0.04) {
             ActionKey(title: "Play again", icon: "arrow.counterclockwise", layout: layout,
-                      action: session.startTimed)
+                      action: session.prepareBlitz)
             ShareLink(item: localized("I solved %d puzzles and scored %d points in SOPA Blitz!", result.levelCount - 1, result.score)) {
                 Label("Share score", systemImage: "square.and.arrow.up").frame(minHeight: 44)
             }

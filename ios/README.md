@@ -38,7 +38,10 @@ better result is retained on 42. File 101 is a new puzzle at position 97.
 
 After editing any puzzle, run `python3 Tools/BuildHints.py` from `ios/`.
 It verifies the minimum move counts by a bidirectional search and generates
-`SOPA/levels/hints.json` for offline use. The level test plays all 100 boards
+both `hints.json` and `goals.json` in `SOPA/levels/` for offline use.
+`StarPotential` searches from the current board and the valid goals to show
+the best achievable rating after a move. Undo recalculates that rating while
+preserving the hint cap. The level test plays all 100 boards
 with the generated hints and checks completion, water flow and star awards.
 
 The first three puzzles teach sliding a row, sliding a column and wrapping a
@@ -50,6 +53,8 @@ three stars available.
 
 ### SOPA Blitz ###
 
+The first launch explains the rules. A 3–2–1 countdown precedes each run.
+The result includes perfect boards, peak combo and seconds actually awarded.
 Blitz starts with 20 seconds. The clock continues across boards, pauses when
 the app leaves the foreground and caps time bonuses at 35 seconds total.
 Solving at the target move count builds a multiplier up to ×5. A longer solution
@@ -68,8 +73,31 @@ Run `python3 -B Tools/BuildDaily.py` to reproduce and verify the schedule.
 Keep the published catalogue stable so saved games and shared results agree.
 
 The daily board has Undo and Restart, with no hints. The first solved result is
-final for the day. Drafts, results and streaks are local to the device.
-Only the day number, stars, move count, target and streak are shared.
+final for the day on that device. The UTC calendar awards a medal for every
+complete month. Replaying a past day in Practice leaves results, drafts and
+streaks intact. Players can schedule a repeating local notification for their
+preferred local time. The share image omits the solution.
+
+## Progress and statistics ##
+
+Levels opens a six-chapter overview. Missing stars filters solved boards below
+three stars. In progress uses the saved drafts, including hints before move one.
+A chapter celebrates its first completion and its first perfect score.
+
+Settings → Statistics shows local activity since recording began. The optional
+CSV export has one row per campaign level and no player identifier. Attempts
+count visits (including resumes) and restarts. Exits count leaving an unfinished
+board. Time excludes periods when the app is inactive. Moves include shifts that
+were later undone. Stars total sums ratings on completed attempts, while best
+stars shows the persisted best, including pre-existing or synced results.
+
+iCloud sync is opt-in. The app uses the signed iCloud key-value store with
+one key per installation. It merges the fewest moves and best stars independently,
+the highest Blitz score and the better result for a day solved offline on two
+devices. Streaks, achievements, medals and available designs follow the results.
+Drafts, the selected style, local reminders and play metrics stay on the device.
+Turning sync off stops the exchange and retains both copies. Verify on two
+devices with the same iCloud account before distribution.
 
 ## Baukasten UI ##
 

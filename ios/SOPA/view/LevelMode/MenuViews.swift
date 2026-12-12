@@ -62,12 +62,12 @@ struct StartMenu: View {
             }
             .buttonStyle(BlockButton(color: .orange, radius: w * 0.06, depth: 6))
             mode("Daily Puzzle", icon: session.dailyResult == nil ? "calendar" : "checkmark.circle.fill",
-                 detail: session.dailyResult == nil ? "#\(session.today)" : localized("Done"), color: .mint,
+                 detail: session.dailyStats.streak > 0 ? "🔥 \(session.dailyStats.streak)" : "#\(session.today)", color: .mint,
                  action: session.showDaily)
             mode("SOPA Blitz", icon: "bolt.fill", detail: localized("Best %d", session.bestScore), color: .lilac,
-                 action: session.startTimed)
+                 action: session.prepareBlitz)
             HStack(spacing: w * 0.04) {
-                Button(action: session.showLevels) {
+                Button(action: session.openLevels) {
                     HStack {
                         Image(systemName: "square.grid.2x2")
                         Text("Levels")
@@ -133,6 +133,9 @@ struct SettingsView: View {
                     .background(Block(color: .ivory, radius: w * 0.06, depth: 5))
                     ActionKey(title: "Designs & achievements", icon: "chevron.right", layout: layout,
                               color: .mint, leading: "trophy.fill") { session.showCollection(fromSettings: true) }
+                    ActionKey(title: "Statistics", icon: "chevron.right", layout: layout,
+                              color: .orange, leading: "chart.bar.fill", action: session.statistics)
+                    CloudSettings(session: session, width: w)
                     ActionKey(title: "Credits", icon: "chevron.right", layout: layout,
                               color: .lilac, leading: "person.2", action: session.showCredits)
                     ShareLink(item: localized("Play SOPA! https://sopaapp.com")) {

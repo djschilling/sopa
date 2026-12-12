@@ -2,7 +2,6 @@ import SwiftUI
 
 struct SopaView: View {
     let session: GameSession
-    @Environment(\.scenePhase) private var phase
 
     @AppStorage("sopa.style") private var savedStyle = GameStyle.classic.rawValue
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -29,18 +28,36 @@ struct SopaView: View {
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in
             session.refreshDay()
         }
-        .onChange(of: phase) { _, value in session.setActive(value == .active) }
+        .onAppear { session.cloud.synchronize(session) }
+        .onReceive(NotificationCenter.default.publisher(for: NSUbiquitousKeyValueStore.didChangeExternallyNotification)
+            .receive(on: RunLoop.main)) { session.cloud.changed($0, session: session) }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.willResignActiveNotification)) { _ in
+            session.setActive(false)
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.didBecomeActiveNotification)) { _ in
+            session.setActive(true)
+            session.cloud.synchronize(session)
+        }
     }
 
     @ViewBuilder private func screen(_ layout: LayoutSize) -> some View {
         switch session.screen {
+        case .statistics: StatisticsView(session: session, layout: layout)
+        case .calendar: DailyCalendar(session: session, layout: layout)
+        case .practiceDone(let round): PracticeResult(session: session, layout: layout, round: round)
+        case .blitzIntro: BlitzIntro(session: session, layout: layout)
         case .menu: StartMenu(session: session, layout: layout)
         case .collection(let settings): CollectionView(session: session, layout: layout, fromSettings: settings)
         case .settings: SettingsView(session: session, layout: layout)
         case .credits: CreditsView(session: session, layout: layout)
         case .levels: LevelGrid(session: session, layout: layout)
         case let .play(round): PlayView(session: session, layout: layout, round: round).id(ObjectIdentifier(round))
-        case let .completed(round, result): LevelComplete(session: session, layout: layout, round: round, result: result)
+        case let .completed(round, result):
+            if let progress = session.celebration {
+                ChapterCelebration(session: session, layout: layout, progress: progress, round: round, result: result)
+            } else {
+                LevelComplete(session: session, layout: layout, round: round, result: result)
+            }
         case .daily: DailyView(session: session, layout: layout)
         case let .gameOver(result, record): TimedResult(session: session, layout: layout, result: result, record: record)
         }
@@ -51,6 +68,10 @@ private extension GameSession.Screen {
     // Animate navigation, never the timer or successive Blitz boards.
     var pageName: String {
         switch self {
+        case .statistics: "statistics"
+        case .calendar: "calendar"
+        case .practiceDone: "practiceDone"
+        case .blitzIntro: "blitzIntro"
         case .menu: "menu"
         case .collection: "collection"
         case .levels: "levels"

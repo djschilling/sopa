@@ -214,3 +214,22 @@ final class RewardsTests: XCTestCase {
         XCTAssertEqual(after.stars, 0)
     }
 }
+
+extension GameServiceImplTest {
+    func testTwoStarBudgetOnARecoverableDetour() throws {
+        let round = Round(LevelFileService().getLevel(id: 86), mode: .level)
+        XCTAssertEqual(round.target, 4)
+        let first = try XCTUnwrap(PuzzleHints.next(round.level))
+        XCTAssertTrue(round.move(first))
+        XCTAssertTrue(round.move(first.inverse))
+        XCTAssertEqual(round.availableStars, 2)
+        XCTAssertTrue(round.undo())
+        XCTAssertEqual(round.availableStars, 3)
+        XCTAssertTrue(round.move(first.inverse))
+        for _ in 0..<4 {
+            XCTAssertTrue(round.move(try XCTUnwrap(PuzzleHints.next(round.level))))
+            XCTAssertEqual(round.availableStars, 2)
+        }
+        XCTAssertTrue(round.solved)
+    }
+}

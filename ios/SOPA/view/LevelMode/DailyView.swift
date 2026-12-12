@@ -31,11 +31,14 @@ struct DailyView: View {
     private var headline: some View {
         VStack(spacing: w * 0.033) {
             if let result {
-                Stars(count: result.stars, size: w * 0.13, celebrate: true)
+                Stars(count: result.stars, size: w * 0.11, celebrate: true)
                     .padding(.vertical, w * 0.05)
                 Text(localized("Daily #%d solved!", session.today)).lineLimit(1).minimumScaleFactor(0.72).font(.rounded(w * 0.079, .heavy))
                 Text(localized("%d moves · Target %d", result.moves, result.target))
                     .font(.rounded(w * 0.048)).foregroundStyle(palette.secondary)
+                if PuzzleMonth(day: session.today).complete(session.dailyResults) {
+                    Label("Month medal earned!", systemImage: "medal.fill").font(.rounded(w * 0.046))
+                }
                 UnlockNotice(messages: session.unlocks, width: w)
             } else {
                 VStack(spacing: 0) {
@@ -110,17 +113,16 @@ struct DailyView: View {
     }
 
     private var actions: some View {
-        VStack(spacing: w * 0.045) {
+        VStack(spacing: w * 0.024) {
             if let result {
-                ShareLink(item: result.share(day: session.today, streak: stats.streak)) {
-                    Label("Share result", systemImage: "square.and.arrow.up")
-                        .font(.rounded(w * 0.056, .heavy))
-                        .frame(width: layout.panel, height: layout.actionHeight)
-                }.buttonStyle(BlockButton(color: .mint, radius: w * 0.06, depth: 6))
+                DailyShare(session: session, result: result, layout: layout)
             } else {
                 ActionKey(title: session.hasDailyDraft ? "Resume puzzle" : "Play today’s puzzle",
                           icon: "play.fill", layout: layout, color: .mint, action: session.playDaily)
             }
+            Button(action: session.openCalendar) {
+                Label("Calendar & reminders", systemImage: "calendar").frame(minHeight: 44)
+            }.font(.rounded(w * 0.046))
             HStack(spacing: 5) {
                 Text("Next puzzle in")
                 Text(DailyPuzzle.end(of: session.today), style: .timer)

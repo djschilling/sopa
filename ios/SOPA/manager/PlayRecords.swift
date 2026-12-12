@@ -68,7 +68,7 @@ struct DailyStats {
 // Save moves rather than duplicating the mutable board. Replaying restores Undo
 // and the move count. Never replay a save on top of a changed level definition.
 final class PlayRecords {
-    private let defaults: UserDefaults
+    let defaults: UserDefaults
     private let dailyKey = "sopa.daily.results.v1"
     private let resumeKey = "sopa.resume.id"
     private struct Draft: Codable {
@@ -90,6 +90,10 @@ final class PlayRecords {
     }
 
     var resumeID: Int? { defaults.object(forKey: resumeKey) as? Int }
+
+    func hasDraft(_ id: Int) -> Bool {
+        defaults.data(forKey: "sopa.level.draft.\(id)") != nil
+    }
 
     func hasDailyDraft(for day: Int) -> Bool {
         guard let data = defaults.data(forKey: "sopa.daily.draft"),
