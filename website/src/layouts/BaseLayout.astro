@@ -5,11 +5,34 @@ import Menu from "@lucide/astro/icons/menu";
 interface Props {
   title: string;
   description: string;
-  lang?: string;
+  lang?: "de" | "en";
 }
 const { title, description, lang = "de" } = Astro.props;
 const year = new Date().getFullYear();
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const preview = new URL("/images/sopa-baukasten.png", Astro.site);
+const previewAlt = lang === "de"
+  ? "SOPA – Zwei Tore. Ein Weg. Auf dem Spielfeld fehlt ein Zug, um alle Rohre zu verbinden."
+  : "SOPA sliding puzzle with two gates and a pipe path one move away from completion.";
+const home = canonical.pathname === "/";
+const siteInfo = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  name: "SOPA",
+  url: Astro.site,
+  inLanguage: "de",
+  description,
+  image: preview,
+  about: {
+    "@type": "VideoGame",
+    name: "SOPA",
+    url: Astro.site,
+    description,
+    image: preview,
+    genre: "Schieberätsel",
+    gamePlatform: ["Webbrowser", "iPhone"],
+  },
+};
 const links = [
   ["/#anleitung", "So geht’s"],
   ["/#tagesraetsel", "Tagesrätsel"],
@@ -26,10 +49,25 @@ const links = [
     <title>{title}</title>
     <meta name="theme-color" content="#fff1d9" />
     <meta name="description" content={description} />
+    <meta name="robots" content="max-image-preview:large" />
+    <meta property="og:site_name" content="SOPA" />
+    <meta property="og:locale" content={lang === "de" ? "de_DE" : "en_US"} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={preview} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={previewAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={preview} />
+    <meta name="twitter:image:alt" content={previewAlt} />
+    <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
+    {home && <script is:inline type="application/ld+json" set:html={JSON.stringify(siteInfo).replaceAll("<", "\\u003c")} />}
     <link rel="icon" type="image/svg+xml" href="/images/icon.svg" />
     <link rel="canonical" href={canonical} />
   </head>

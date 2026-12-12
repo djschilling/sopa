@@ -74,7 +74,9 @@ button, .key, .pill { transition: transform .18s, background-color .18s; }
   font-size: clamp(60px, 8.15vw, 108px); font-weight: 1000;
   line-height: .98; letter-spacing: -.043em; margin: .2em 0 .28em;
 }
-.copy h1 span { color: #d94927; }
+.copy h1 { margin-top: 0; }
+.copy h1 .eyebrow { margin-bottom: 1.4em; line-height: 1.5; }
+.copy h1 span:last-child { color: #d94927; }
 .lead, .app p:not(.eyebrow) {
   font-size: clamp(16px, 1.9vw, 23px); color: #634652; line-height: 1.46;
   max-width: 20em; margin-bottom: 1.5em;
@@ -256,7 +258,7 @@ footer { border-top: 1px solid #39243f52; }
   .hero { padding: 22px 0 42px; }
   .feature, .studio .wrap, .app { grid-template-columns: 1fr; gap: 24px; text-align: center; }
   .feature .eyebrow, .actions { justify-content: center; }
-  .copy h1 { font-size: clamp(47px, 13.5vw, 78px); margin: .23em 0; }
+  .copy h1 { font-size: clamp(47px, 13.5vw, 78px); margin: 0 0 .23em; }
   .lead { max-width: 23em; margin: 0 auto 20px; font-size: clamp(16px, 4.3vw, 19px); }
   .toy { max-width: 450px; margin: auto; width: 100%; }
   .toy .nudge { margin-top: -9px; }

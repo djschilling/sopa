@@ -11,12 +11,14 @@ import Play from "@lucide/astro/icons/play";
 import Smartphone from "@lucide/astro/icons/smartphone";
 import Zap from "@lucide/astro/icons/zap";
 ---
-<BaseLayout title="SOPA – Zwei Tore. Ein Weg." description="Verschiebe Reihen und Spalten und verbinde alle Rohre. Spiel SOPA und das tägliche Schieberätsel direkt im Browser.">
+<BaseLayout title="SOPA – Jeden Tag ein neues Schieberätsel online spielen" description="Verbinde in SOPA alle Rohre auf einem 4×4-Spielfeld. Spiele jeden Tag ein neues Schieberätsel direkt im Browser und teste die iPhone-Beta über TestFlight.">
   <div class="hero wrap">
     <section class="feature" id="anleitung">
       <div class="copy">
-        <p class="eyebrow flex items-center gap-3">Das Schieberätsel</p>
-        <h1>Zwei Tore.<br/><span>Ein Weg.</span></h1>
+        <h1>
+          <span class="eyebrow flex items-center gap-3">SOPA · Das Schieberätsel</span>
+          Zwei Tore. <br/><span>Ein Weg.</span>
+        </h1>
         <p class="lead">Schiebe ganze Reihen und Spalten, bis alle Rohre verbunden sind. Schaffst du es mit einem Zug?</p>
         <div class="actions flex flex-wrap gap-4">
           <a class="key primary" href="#tagesraetsel"><Play size={19}/> Tagesrätsel</a>
@@ -36,8 +38,10 @@ import Zap from "@lucide/astro/icons/zap";
     </nav>
   </div>
   <noscript>
-    <style is:inline>.toy,.daily,.swatches,.actions .primary,.modes,.mast a[href="/#tagesraetsel"]{display:none}</style>
-    <p class="wrap">Zum Spielen und Wechseln der Designs bitte JavaScript aktivieren.</p>
+    <style is:inline>.toy,.daily-date,.daily-game,.metrics,.swatches,.modes{display:none}
+      .feature,.daily-layout{grid-template-columns:1fr}
+      .daily-copy p{max-width:36em}</style>
+    <p class="wrap">Aktiviere JavaScript, um SOPA zu spielen und die Designs zu wechseln. Die <a class="underline" href="/support/">Spielanleitung</a> kannst du auch ohne JavaScript lesen.</p>
   </noscript>
   <Daily />
   <Designs />
