@@ -4,17 +4,23 @@ struct SopaView: View {
     let session: GameSession
     @Environment(\.scenePhase) private var phase
 
+    @AppStorage("sopa.style") private var savedStyle = GameStyle.classic.rawValue
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
     var body: some View {
+        let palette = Palette(GameStyle.available(savedStyle, stars: session.rewards.stars))
         GeometryReader { proxy in
             let layout = LayoutSize(proxy.size)
             screen(layout)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .foregroundStyle(Palette.ink)
+                .foregroundStyle(palette.ink)
                 .font(.rounded(layout.width * 0.05))
-                .tint(Palette.green)
-                .background(Palette.cream.ignoresSafeArea())
+                .tint(palette.tint)
+                .environment(\.sopaColors, palette)
+                .animation(reduceMotion ? nil : .easeInOut(duration: 0.19), value: session.screen.pageName)
+                .background(palette.cream.ignoresSafeArea())
         }
-        .preferredColorScheme(.light)
+        .preferredColorScheme(palette.dark ? .dark : .light)
         .task(id: session.today) {
             let delay = DailyPuzzle.end(of: session.today).timeIntervalSinceNow
             do { try await Task.sleep(for: .seconds(max(0.1, delay))) } catch { return }
@@ -29,6 +35,7 @@ struct SopaView: View {
     @ViewBuilder private func screen(_ layout: LayoutSize) -> some View {
         switch session.screen {
         case .menu: StartMenu(session: session, layout: layout)
+        case .collection(let settings): CollectionView(session: session, layout: layout, fromSettings: settings)
         case .settings: SettingsView(session: session, layout: layout)
         case .credits: CreditsView(session: session, layout: layout)
         case .levels: LevelGrid(session: session, layout: layout)
@@ -36,6 +43,23 @@ struct SopaView: View {
         case let .completed(round, result): LevelComplete(session: session, layout: layout, round: round, result: result)
         case .daily: DailyView(session: session, layout: layout)
         case let .gameOver(result, record): TimedResult(session: session, layout: layout, result: result, record: record)
+        }
+    }
+}
+
+private extension GameSession.Screen {
+    // Animate navigation, never the timer or successive Blitz boards.
+    var pageName: String {
+        switch self {
+        case .menu: "menu"
+        case .collection: "collection"
+        case .levels: "levels"
+        case .settings: "settings"
+        case .credits: "credits"
+        case .play: "play"
+        case .completed: "completed"
+        case .daily: "daily"
+        case .gameOver: "gameOver"
         }
     }
 }
@@ -53,7 +77,8 @@ struct TopBar<Trailing: View>: View {
             trailing()
         }
         .overlay {
-            Text(title).font(.rounded(layout.width * 0.064, .heavy))
+            Text(localized(title)).font(.rounded(layout.width * 0.064, .heavy))
+                .lineLimit(1).minimumScaleFactor(0.7).frame(maxWidth: layout.width * 0.56)
                 .accessibilityAddTraits(.isHeader)
         }
         .frame(width: layout.wide ? layout.width * 1.82 : layout.width * 0.86)

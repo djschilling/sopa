@@ -12,7 +12,7 @@ final class GameViewController: UIViewController {
         addChild(host)
         host.view.frame = view.bounds
         host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
-        host.view.backgroundColor = UIColor(Palette.cream)
+        host.view.backgroundColor = UIColor(Palette(.classic).cream)
         view.addSubview(host.view)
         host.didMove(toParent: self)
     }

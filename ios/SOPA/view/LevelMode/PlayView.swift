@@ -2,12 +2,13 @@ import SwiftUI
 
 extension Shift {
     var instruction: String {
-        if horizontal { return "Slide row \(index + 1) " + (step < 0 ? "left" : "right") }
-        return "Slide column \(index + 1) " + (step < 0 ? "up" : "down")
+        if horizontal { return localized(step < 0 ? "Slide row %d left" : "Slide row %d right", index + 1) }
+        return localized(step < 0 ? "Slide column %d up" : "Slide column %d down", index + 1)
     }
 }
 
 struct PlayView: View {
+    @Environment(\.sopaColors) private var palette
     @State private var showHint = false
     let session: GameSession
     let layout: LayoutSize
@@ -83,7 +84,7 @@ struct PlayView: View {
             }
         }
         if timed && round.number == 1 && round.moves == 0 { return "Hit the target to build a combo" }
-        if round.flow.incomplete { return "Almost! Use all \(round.flow.total) pipes." }
+        if round.flow.incomplete { return localized("Almost! Use all %d pipes.", round.flow.total) }
         return nil
     }
 
@@ -91,11 +92,13 @@ struct PlayView: View {
         PuzzleBoard(round: round, size: w, guide: hint, onMove: move)
             .overlay(alignment: .bottom) {
                 if let prompt {
-                    Text(prompt)
+                    Text(localized(prompt))
+                        .lineLimit(1).minimumScaleFactor(0.74)
                         .font(.rounded(w * 0.041))
-                        .foregroundStyle(Palette.ink)
+                        .foregroundStyle(palette.ink)
                         .padding(.horizontal, 12).padding(.vertical, 4)
-                        .background(Palette.gold.opacity(0.42), in: Capsule())
+                        .background(palette.gold.opacity(0.42), in: Capsule())
+                        .frame(maxWidth: w * 0.93)
                         .offset(y: w * 0.018)
                         .allowsHitTesting(false)
                 }
@@ -112,13 +115,14 @@ struct PlayView: View {
     @ViewBuilder private var details: some View {
         if tutorial {
             VStack(spacing: w * 0.014) {
-                Text(round.solved ? "All connected!" : guide ? "Slide the row" : "Connect the gates")
+                Text(localized(round.solved ? "All connected!" : guide ? "Slide the row" : "Connect the gates"))
+                    .lineLimit(1).minimumScaleFactor(0.8)
                     .font(.rounded(w * 0.081, .heavy))
-                Text(round.solved ? "One path joins both gates\nand uses every pipe." :
+                Text(localized(round.solved ? "One path joins both gates\nand uses every pipe." :
                         guide ? "Swipe left. The first tile\ncomes back on the right." :
-                        "Slide rows or columns.\nUse every pipe in one path.")
+                        "Slide rows or columns.\nUse every pipe in one path."))
                     .multilineTextAlignment(.center)
-                    .foregroundStyle(Palette.secondary)
+                    .foregroundStyle(palette.secondary)
                     .font(.rounded(w * 0.046, .semibold))
             }
         } else {
@@ -133,7 +137,7 @@ struct PlayView: View {
 
     private func stat(_ label: String, _ amount: Int) -> some View {
         VStack(spacing: 0) {
-            Text(label).font(.rounded(w * 0.044)).foregroundStyle(Palette.secondary)
+            Text(localized(label)).font(.rounded(w * 0.044)).foregroundStyle(palette.secondary)
             Text(String(amount))
                 .font(.rounded(w * 0.10, .heavy)).monospacedDigit()
                 .lineLimit(1).minimumScaleFactor(0.55)
@@ -142,7 +146,7 @@ struct PlayView: View {
 
     @ViewBuilder private var actions: some View {
         if tutorial {
-            ActionKey(title: round.solved ? "Play level \(session.latest)" : guide ? "Show move" : "Try again",
+            ActionKey(title: round.solved ? localized("Play level %d", session.latest) : guide ? "Show move" : "Try again",
                       icon: !guide && !round.solved ? "arrow.counterclockwise" : "arrow.right", layout: layout) {
                 if round.solved { session.play(session.latest) }
                 else if guide { move(.tutorial) }
@@ -154,11 +158,11 @@ struct PlayView: View {
                 Spacer()
                 VStack(spacing: w * 0.007) {
                     Text("×\(session.multiplier)").font(.rounded(w * 0.067, .heavy))
-                        .foregroundStyle(session.multiplier > 1 ? Palette.violet : Palette.ink)
+                        .foregroundStyle(session.multiplier > 1 ? palette.violet : palette.ink)
                         .contentTransition(.numericText())
                     Text("Combo").font(.rounded(w * 0.032))
                 }
-                .accessibilityLabel("Multiplier \(session.multiplier)")
+                .accessibilityLabel(localized("Multiplier %d", session.multiplier))
                 Spacer()
                 Button(action: session.restartTimed) {
                     VStack(spacing: w * 0.008) {
@@ -185,7 +189,8 @@ struct PlayView: View {
         Button(action: action) {
             VStack(spacing: w * 0.008) {
                 Image(systemName: icon).font(.rounded(w * 0.052))
-                Text(title).font(.rounded(w * 0.041))
+                Text(localized(title)).font(.rounded(w * 0.041))
+                    .lineLimit(1).minimumScaleFactor(0.78)
             }
             .frame(width: w * (daily ? 0.405 : 0.26), height: max(48, w * 0.16))
         }
@@ -204,14 +209,14 @@ struct PlayView: View {
 
     private var timer: some View {
         let urgent = session.seconds <= 5
-        let color = Color(rgb: urgent ? 0xb02127 : 0xab391f)
+        let color = palette.dark ? Color(rgb: urgent ? 0xff9187 : 0xffcd86) : Color(rgb: urgent ? 0xb02127 : 0xab391f)
         return VStack(spacing: w * 0.015) {
             Label(String(format: "0:%02d", session.seconds), systemImage: "timer")
                 .font(.rounded(w * 0.071, .heavy)).monospacedDigit()
                 .foregroundStyle(color)
-                .accessibilityLabel("\(session.seconds) seconds left")
+                .accessibilityLabel(localized("%d seconds left", session.seconds))
             ProgressView(value: Double(session.seconds), total: Double(JustPlayServiceImpl.timeLimit))
-                .tint(urgent ? color : Palette.orange)
+                .tint(urgent ? color : palette.orange)
                 .scaleEffect(x: 1, y: 1.6)
                 .accessibilityHidden(true)
         }.frame(width: w * 0.356)
@@ -220,6 +225,7 @@ struct PlayView: View {
 
 
 private struct BlitzAward: View {
+    @Environment(\.sopaColors) private var palette
     let text: String
     let width: CGFloat
     let points: Bool
@@ -231,7 +237,8 @@ private struct BlitzAward: View {
         Text(text)
             .font(.rounded(width * 0.055, .heavy))
             .padding(.horizontal, width * 0.038).padding(.vertical, width * 0.012)
-            .background(points ? Palette.gold : Palette.mint, in: Capsule())
+            .foregroundStyle(Color(rgb: 0x332139))
+            .background(points ? palette.gold : palette.highlight, in: Capsule())
             .offset(y: direction * width * (reduceMotion ? 0.12 : landed ? 0 : 0.30))
             .opacity(landed ? 0 : 1)
             .onAppear {

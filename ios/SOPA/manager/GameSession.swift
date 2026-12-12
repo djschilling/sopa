@@ -101,6 +101,7 @@ final class Round {
 final class GameSession: JustPlaySceneObserver {
     enum Screen {
         case menu, settings, credits, levels
+        case collection(fromSettings: Bool)
         case play(Round)
         case completed(Round, LevelResult)
         case daily
@@ -108,6 +109,7 @@ final class GameSession: JustPlaySceneObserver {
     }
 
     private(set) var screen: Screen = .menu
+    private(set) var unlocks: [String] = []
     private(set) var infos: [LevelInfo]
     private(set) var seconds = 0
     private(set) var points = 0
@@ -123,6 +125,8 @@ final class GameSession: JustPlaySceneObserver {
     private var clock: TimeBasedGameService?
     private var returnToLevels = false
     var page = 0
+
+    var rewards: Rewards { Rewards(infos: infos, longestDaily: dailyStats.longest) }
 
     var latest: Int { Campaign.nextNumber(in: infos) }
     var solvedCount: Int { infos.filter { $0.fewestMoves >= 0 }.count }
@@ -152,6 +156,7 @@ final class GameSession: JustPlaySceneObserver {
         screen = .menu
     }
 
+    func showCollection(fromSettings: Bool = false) { screen = .collection(fromSettings: fromSettings) }
     func showSettings() { screen = .settings }
     func showCredits() { screen = .credits }
     func showLevels() { screen = .levels }
@@ -187,10 +192,12 @@ final class GameSession: JustPlaySceneObserver {
         let day = DailyPuzzle.number(at: now())
         guard day != today else { return }
         today = day
+        if case .daily = screen { unlocks = [] }
         if case .play(let round) = screen, round.mode == .daily { screen = .daily }
     }
 
     func showDaily() {
+        unlocks = []
         refreshDay()
         screen = .daily
     }
@@ -262,10 +269,13 @@ final class GameSession: JustPlaySceneObserver {
         case .tutorial:
             return
         case .daily:
+            let before = rewards
             dailyResults[today] = DailyResult(moves: round.moves, target: round.target)
             records.results = dailyResults
+            unlocks = rewards.unlocks(since: before)
             finish(round, with: .daily)
         case .level:
+            let before = rewards
             let result = levels.calculateLevelResult(level: round.level)
             result.time = Date().timeIntervalSince(round.startedAt)
             _ = levels.persistLevelResult(levelResult: result)
@@ -274,6 +284,7 @@ final class GameSession: JustPlaySceneObserver {
                 levels.unlockLevel(levelId: next.levelId)
                 next.locked = false
             }
+            unlocks = rewards.unlocks(since: before)
             finish(round, with: .completed(round, result))
         case .timed:
             let result = timed.calculateResult(justPlayLevelResult: JustPlayLevelResult(

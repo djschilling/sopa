@@ -67,6 +67,18 @@ Only the day number, stars, move count, target and streak are shared.
 
 ## Baukasten UI ##
 
+Tap the star meter on the main menu to see designs and achievements. The
+campaign total counts the best result per level. Pastel, Night blocks, Wooden
+toys, Transit map and Golden edition unlock at 30, 75, 150, 225 and 300 stars.
+The selected style is stored locally. Existing saves qualify automatically.
+The perfect run counts adjacent levels in campaign order. The daily achievement
+uses the longest streak, so missing a day preserves the achievement.
+
+The app follows the iOS language preference for English and German. Maintain
+both translations in `SOPA/Localizable.xcstrings`, including dynamic keys.
+The animated logo in `LetterBlocks.swift` and screen transitions respect
+Reduce Motion.
+
 The SwiftUI root is `SOPA/view/SopaView.swift`. The storyboard hosts it through
 `GameViewController`. Navigation and round state live in `SOPA/manager/GameSession.swift`.
 `PuzzleBoard.swift` draws the board from level data. The gameplay and persistence

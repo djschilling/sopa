@@ -25,6 +25,7 @@ struct BoardDrag {
 }
 
 struct PuzzleBoard: View {
+    @Environment(\.sopaColors) private var palette
     let round: Round
     let size: CGFloat
     var guide: Shift?
@@ -50,18 +51,18 @@ struct PuzzleBoard: View {
             if let guide, drag == nil {
                 let offset = (CGFloat(guide.index) + 0.5 - CGFloat(count) / 2) * cell
                 RoundedRectangle(cornerRadius: cell * 0.14)
-                    .fill(Palette.gold.opacity(0.20))
+                    .fill(palette.gold.opacity(0.20))
                     .overlay {
                         RoundedRectangle(cornerRadius: cell * 0.14)
-                            .strokeBorder(Palette.ink, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
+                            .strokeBorder(palette.ink, style: StrokeStyle(lineWidth: 2, dash: [6, 5]))
                     }
                     .frame(width: size * 0.69, height: cell)
                     .overlay {
                         Image(systemName: "arrow.right")
                             .font(.rounded(cell * 0.34, .heavy))
-                            .foregroundStyle(Palette.paper)
+                            .foregroundStyle(palette.paper)
                             .frame(width: cell * 0.58, height: cell * 0.58)
-                            .background(Palette.ink, in: Circle())
+                            .background(palette.ink, in: Circle())
                             .offset(x: cell * 0.54)
                     }
                     .rotationEffect(.degrees((guide.horizontal ? 0 : 90) + (guide.step < 0 ? 180 : 0)))
@@ -80,8 +81,8 @@ struct PuzzleBoard: View {
             returnDistance = 0
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel(round.solved ? "Connected path" : "\(count) by \(count) puzzle")
-        .accessibilityHint(guide?.instruction ?? "Slide a row or column to connect the gates")
+        .accessibilityLabel(round.solved ? localized("Connected path") : localized("%d by %d puzzle", count, count))
+        .accessibilityHint(guide?.instruction ?? localized("Slide a row or column to connect the gates"))
     }
 
     private var slide: some Gesture {
@@ -95,6 +96,7 @@ struct PuzzleBoard: View {
                     returning = nil
                     returnDistance = 0
                     drag = next
+                    Feedback.shared.slide()
                 } else {
                     drag?.update(value.translation, cell: cell)
                 }
@@ -120,6 +122,7 @@ struct PuzzleBoard: View {
 // One revision per committed move. A partially dragged line is already
 // partway to that revision, so snapping animates just the remaining distance.
 private struct BoardDrawing: View, Animatable {
+    @Environment(\.sopaColors) private var palette
     let tiles: [[Tile]]
     let flow: FlowPath
     let solved: Bool
@@ -150,10 +153,10 @@ private struct BoardDrawing: View, Animatable {
         let board = CGRect(x: inset, y: inset, width: side * 0.8, height: side * 0.8)
         let rim = board.insetBy(dx: -side * 0.028, dy: -side * 0.028)
         context.fill(Path(roundedRect: rim.offsetBy(dx: 0, dy: side * 0.015), cornerRadius: side * 0.072),
-                     with: .color(Color(rgb: 0xd0a079)))
-        context.fill(Path(roundedRect: rim, cornerRadius: side * 0.072), with: .color(Color(rgb: 0xecc6a3)))
+                     with: .color(palette.rim.mix(with: .black, by: 0.19)))
+        context.fill(Path(roundedRect: rim, cornerRadius: side * 0.072), with: .color(palette.rim))
         context.fill(Path(roundedRect: board.insetBy(dx: -4, dy: -4), cornerRadius: cell * 0.20),
-                     with: .color(Color(rgb: 0xb1866b)))
+                     with: .color(palette.tray))
 
         var tray = context
         tray.clip(to: Path(roundedRect: board, cornerRadius: cell * 0.15))
@@ -196,8 +199,8 @@ private struct BoardDrawing: View, Animatable {
             let radius = cell * (0.065 + 0.03 * pulse)
             let dot = Path(ellipseIn: CGRect(x: center.x - radius, y: center.y - radius,
                                               width: radius * 2, height: radius * 2))
-            context.fill(dot, with: .color(Palette.mint))
-            context.stroke(dot, with: .color(Palette.green), lineWidth: 1.5)
+            context.fill(dot, with: .color(palette.mint))
+            context.stroke(dot, with: .color(palette.green), lineWidth: 1.5)
         }
 
         for x in tiles.indices {
@@ -211,7 +214,7 @@ private struct BoardDrawing: View, Animatable {
                 gate.rotate(by: .degrees(x == 0 ? 0 : y == 0 ? 90 : x == count + 1 ? 180 : -90))
                 let r = side * 0.044
                 let start = tile.tileType == .START
-                let color = start ? Palette.green : Palette.violet
+                let color = start ? palette.green : palette.violet
                 func disk(_ radius: CGFloat, _ fill: Color) {
                     gate.fill(Path(ellipseIn: CGRect(x: -radius, y: -radius, width: radius * 2, height: radius * 2)),
                               with: .color(fill))
@@ -220,19 +223,19 @@ private struct BoardDrawing: View, Animatable {
                     let t = (time - 0.66) / 0.34
                     let radius = r * (1.2 + t * 1.3)
                     gate.stroke(Path(ellipseIn: CGRect(x: -radius, y: -radius, width: radius * 2, height: radius * 2)),
-                                with: .color(Palette.green.opacity(1 - t)), lineWidth: r * 0.18)
+                                with: .color(palette.green.opacity(1 - t)), lineWidth: r * 0.18)
                 }
-                disk(r * 1.18, Palette.paper)
+                disk(r * 1.18, palette.paper)
                 disk(r, color)
                 if start {
                     var arrow = Path()
                     arrow.move(to: CGPoint(x: -r * 0.24, y: -r * 0.45))
                     arrow.addLine(to: CGPoint(x: r * 0.28, y: 0))
                     arrow.addLine(to: CGPoint(x: -r * 0.24, y: r * 0.45))
-                    gate.stroke(arrow, with: .color(Palette.paper),
+                    gate.stroke(arrow, with: .color(palette.paper),
                                 style: StrokeStyle(lineWidth: r * 0.28, lineCap: .round, lineJoin: .round))
                 } else {
-                    disk(r * 0.58, Palette.paper)
+                    disk(r * 0.58, palette.paper)
                     disk(r * 0.28, color)
                 }
             }
@@ -250,13 +253,36 @@ private struct BoardDrawing: View, Animatable {
                    with: .color(color))
         }
         if raised {
-            layer(2, 98, Palette.ink.opacity(0.32))
+            var shadow = g
+            shadow.addFilter(.shadow(color: .black.opacity(0.34 * lift), radius: 3, x: 0, y: 4))
+            shadow.fill(Path(roundedRect: CGRect(x: 2, y: 2, width: 96, height: 94), cornerRadius: 14),
+                        with: .color(palette.tray))
             g.translateBy(x: 0, y: -4 * lift)
         }
-        layer(1, 99, Color(rgb: empty ? 0xcca98a : 0xd8b287))
-        layer(0, 94, Color(rgb: empty ? 0xf3dbbf : 0xfff9e9))
+        let face = empty ? palette.empty : palette.tile
+        if palette.style == .transit {
+            g.fill(Path(CGRect(x: 1, y: 1, width: 98, height: 98)), with: .color(face))
+        } else {
+            let edge = palette.style == .classic ? Color(rgb: empty ? 0xcca98a : 0xd8b287)
+                                                 : face.mix(with: .black, by: 0.21)
+            layer(1, 99, edge)
+            layer(0, 94, face)
+        }
+        if palette.style == .wood {
+            for i in 1...8 {
+                let y = CGFloat(i * 10)
+                var grain = Path()
+                grain.move(to: CGPoint(x: 5, y: y))
+                grain.addCurve(to: CGPoint(x: 95, y: y - 2), control1: CGPoint(x: 46, y: y + sin(y) * 11),
+                               control2: CGPoint(x: 53, y: y - 5))
+                g.stroke(grain, with: .color(palette.tray.opacity(0.17)), lineWidth: 1.4)
+            }
+        } else if palette.style == .gold {
+            g.stroke(Path(roundedRect: CGRect(x: 5, y: 4, width: 90, height: 86), cornerRadius: 11),
+                     with: .color(palette.gold.opacity(empty ? 0.22 : 0.68)), lineWidth: 1.7)
+        }
         if empty {
-            g.fill(Path(ellipseIn: CGRect(x: 45, y: 43, width: 10, height: 10)), with: .color(Palette.sand))
+            g.fill(Path(ellipseIn: CGRect(x: 45, y: 43, width: 10, height: 10)), with: .color(palette.sand))
             return
         }
         let ends = [(tile.top, CGPoint(x: 50, y: 0)), (tile.bottom, CGPoint(x: 50, y: 100)),
@@ -272,28 +298,43 @@ private struct BoardDrawing: View, Animatable {
         func stroke(_ path: Path, _ color: Color, _ width: CGFloat) {
             g.stroke(path, with: .color(color), lineWidth: width)
         }
-        stroke(pipe, Color(rgb: 0xb1856c), 32)
-        stroke(pipe, Color(rgb: 0xbf3d19), 28)
-        stroke(pipe, Palette.orange, 23)
-        stroke(pipe, Color(rgb: 0xffb27b), 8)
+        let transit = palette.style == .transit
+        if transit {
+            stroke(pipe, palette.pipe, 18)
+        } else {
+            stroke(pipe, palette.outline, 32)
+            stroke(pipe, palette.pipe.mix(with: .black, by: 0.31), 28)
+            stroke(pipe, palette.pipe, 23)
+            stroke(pipe, palette.pipe.mix(with: .white, by: 0.38), 8)
+        }
         if let segment {
             let amount = min(1, max(0, fill - Double(segment.index)))
             let water = segment.reversed ? pipe.trimmedPath(from: 1 - amount, to: 1)
                                          : pipe.trimmedPath(from: 0, to: amount)
-            stroke(water, Color(rgb: 0x00554e), 28)
-            stroke(water, Palette.green, 23)
-            stroke(water, Palette.mint.opacity(0.76 + 0.24 * pulse), 9)
+            if transit {
+                stroke(water, palette.water, 18)
+            } else {
+                stroke(water, palette.water.mix(with: .black, by: 0.32), 28)
+                stroke(water, palette.water, 23)
+                stroke(water, palette.highlight.opacity(0.76 + 0.24 * pulse), 9)
+            }
             let head = glint - Double(segment.index)
             if head > 0 && head < 1.26 {
                 let from = max(0, head - 0.26)
                 let to = min(1, head)
                 let ripple = segment.reversed ? pipe.trimmedPath(from: 1 - to, to: 1 - from)
                                                : pipe.trimmedPath(from: from, to: to)
-                stroke(ripple, Palette.paper.opacity(0.72), 5)
+                stroke(ripple, Color.white.opacity(0.72), 5)
             }
         } else if flow.incomplete {
             let outline = Path(roundedRect: CGRect(x: 4, y: 3, width: 92, height: 89), cornerRadius: 12)
-            stroke(outline, Palette.orange.opacity(0.35 + pulse * 0.65), 5)
+            stroke(outline, palette.pipe.opacity(0.35 + pulse * 0.65), 5)
+        }
+
+        if transit {
+            let stop = Path(ellipseIn: CGRect(x: 39, y: 39, width: 22, height: 22))
+            g.fill(stop, with: .color(palette.paper))
+            stroke(stop, palette.ink, 4)
         }
     }
 }

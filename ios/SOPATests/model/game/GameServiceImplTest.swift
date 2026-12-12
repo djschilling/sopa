@@ -173,3 +173,44 @@ extension CampaignPlayTests {
         }
     }
 }
+
+final class RewardsTests: XCTestCase {
+    func testStyleThresholdsAndUnavailableSavedStyle() {
+        XCTAssertEqual(GameStyle.allCases.map(\.threshold), [0, 30, 75, 150, 225, 300])
+        XCTAssertEqual(GameStyle.available("unknown", stars: 300), .classic)
+        for style in GameStyle.allCases.dropFirst() {
+            XCTAssertEqual(GameStyle.available(style.rawValue, stars: style.threshold - 1), .classic)
+            XCTAssertEqual(GameStyle.available(style.rawValue, stars: style.threshold), style)
+        }
+        XCTAssertNotNil(NSDataAsset(name: "Snap"))
+    }
+
+    func testPerfectChapterUnlocksDesignAndTwoMilestonesOnlyOnce() {
+        func rewards(last: Int) -> Rewards {
+            let infos = Campaign.ids.enumerated().map { index, id in
+                let stars = index < 9 ? 3 : (index == 9 ? last : 0)
+                return LevelInfo(levelId: id, locked: false, fewestMoves: stars > 0 ? 2 : -1,
+                                 stars: stars, time: 0)
+            }
+            return Rewards(infos: infos, longestDaily: 0)
+        }
+        let before = rewards(last: 0)
+        XCTAssertEqual(before.nextStyle, .pastel)
+        XCTAssertEqual(rewards(last: 2).earned, 1)
+        let after = rewards(last: 3)
+        XCTAssertEqual(after.stars, 30)
+        XCTAssertEqual(after.earned, 2)
+        XCTAssertEqual(after.nextStyle, .night)
+        XCTAssertEqual(after.unlocks(since: before).count, 3)
+        XCTAssertTrue(after.unlocks(since: after).isEmpty)
+    }
+
+    func testDailyStreakEarnsMilestoneWithoutCampaignStars() {
+        let before = Rewards(infos: [], longestDaily: 6)
+        let after = Rewards(infos: [], longestDaily: 7)
+        XCTAssertEqual(before.earned, 0)
+        XCTAssertEqual(after.earned, 1)
+        XCTAssertEqual(after.unlocks(since: before).count, 1)
+        XCTAssertEqual(after.stars, 0)
+    }
+}

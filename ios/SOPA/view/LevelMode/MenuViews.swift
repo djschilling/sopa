@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct StartMenu: View {
+    @Environment(\.sopaColors) private var palette
     let session: GameSession
     let layout: LayoutSize
     private var w: CGFloat { layout.width }
@@ -15,6 +16,11 @@ struct StartMenu: View {
         VStack(spacing: 0) {
             HStack {
                 SoundKey(layout: layout)
+                Spacer()
+                Button { session.showCollection() } label: {
+                    StarMeter(rewards: session.rewards, width: w)
+                }
+                .buttonStyle(BlockButton(radius: w * 0.065, depth: 4))
                 Spacer()
                 RoundButton("Settings", "gearshape", layout.key, action: session.showSettings)
             }
@@ -34,9 +40,7 @@ struct StartMenu: View {
     }
 
     private var logo: some View {
-        Image("Blocks").resizable().scaledToFit()
-            .frame(width: w)
-            .accessibilityLabel("SOPA")
+        LetterBlocks(width: w)
     }
 
     private var controls: some View {
@@ -46,7 +50,7 @@ struct StartMenu: View {
             } label: {
                 HStack {
                     VStack(alignment: .leading, spacing: 1) {
-                        Text(playLabel)
+                        Text(localized(playLabel))
                             .font(.rounded(w * 0.044))
                         Text("Level \(session.resumeNumber ?? session.latest)").font(.rounded(w * 0.069, .heavy))
                     }
@@ -58,9 +62,9 @@ struct StartMenu: View {
             }
             .buttonStyle(BlockButton(color: .orange, radius: w * 0.06, depth: 6))
             mode("Daily Puzzle", icon: session.dailyResult == nil ? "calendar" : "checkmark.circle.fill",
-                 detail: session.dailyResult == nil ? "#\(session.today)" : "Done", color: .mint,
+                 detail: session.dailyResult == nil ? "#\(session.today)" : localized("Done"), color: .mint,
                  action: session.showDaily)
-            mode("SOPA Blitz", icon: "bolt.fill", detail: "Best \(session.bestScore)", color: .lilac,
+            mode("SOPA Blitz", icon: "bolt.fill", detail: localized("Best %d", session.bestScore), color: .lilac,
                  action: session.startTimed)
             HStack(spacing: w * 0.04) {
                 Button(action: session.showLevels) {
@@ -91,10 +95,10 @@ struct StartMenu: View {
         Button(action: action) {
             HStack(spacing: w * 0.028) {
                 Image(systemName: icon).frame(width: w * 0.06)
-                Text(title)
+                Text(localized(title))
                 Spacer(minLength: 0)
                 Text(detail).font(.rounded(w * 0.04)).padding(.horizontal, w * 0.023)
-                    .padding(.vertical, w * 0.01).background(Palette.paper.opacity(0.55), in: Capsule())
+                    .padding(.vertical, w * 0.01).background(palette.paper.opacity(0.55), in: Capsule())
             }
             .font(.rounded(w * 0.053, .heavy))
             .lineLimit(1).minimumScaleFactor(0.68)
@@ -127,9 +131,11 @@ struct SettingsView: View {
                     .padding(.horizontal, w * 0.055)
                     .frame(width: layout.panel)
                     .background(Block(color: .ivory, radius: w * 0.06, depth: 5))
+                    ActionKey(title: "Designs & achievements", icon: "chevron.right", layout: layout,
+                              color: .mint, leading: "trophy.fill") { session.showCollection(fromSettings: true) }
                     ActionKey(title: "Credits", icon: "chevron.right", layout: layout,
                               color: .lilac, leading: "person.2", action: session.showCredits)
-                    ShareLink(item: "Play SOPA! https://sopaapp.com") {
+                    ShareLink(item: localized("Play SOPA! https://sopaapp.com")) {
                         HStack {
                             Label("Share SOPA", systemImage: "square.and.arrow.up")
                             Spacer()
@@ -139,7 +145,7 @@ struct SettingsView: View {
                     Link("Follow @sopagame", destination: URL(string: "https://twitter.com/sopagame")!)
                         .frame(minHeight: 44)
                 }
-                .padding(.top, w * (layout.wide ? 0.04 : 0.15))
+                .padding(.top, w * (layout.wide ? 0.04 : 0.08))
                 .frame(maxWidth: .infinity)
             }
         }
@@ -147,6 +153,7 @@ struct SettingsView: View {
 }
 
 struct CreditsView: View {
+    @Environment(\.sopaColors) private var palette
     let session: GameSession
     let layout: LayoutSize
 
@@ -157,8 +164,7 @@ struct CreditsView: View {
             }
             ScrollView {
                 VStack(spacing: layout.width * 0.075) {
-                    Image("Blocks").resizable().scaledToFit().frame(width: layout.width * 0.78)
-                        .accessibilityLabel("SOPA")
+                    LetterBlocks(width: layout.width * 0.78)
                     credit("Development", "David Schilling · @schillda710\nRaphael Schilling · @ubuntius")
                     credit("Design", "Raphael Schilling · @ubuntius")
                     credit("Menu music", "axtoncrolley · opengameart.org")
@@ -171,9 +177,9 @@ struct CreditsView: View {
 
     private func credit(_ role: String, _ people: String) -> some View {
         VStack(spacing: 6) {
-            Text(role).font(.rounded(layout.width * 0.057, .heavy))
+            Text(localized(role)).font(.rounded(layout.width * 0.057, .heavy))
             Text(people).font(.rounded(layout.width * 0.044, .semibold))
-                .foregroundStyle(Palette.secondary).multilineTextAlignment(.center)
+                .foregroundStyle(palette.secondary).multilineTextAlignment(.center)
         }
     }
 }

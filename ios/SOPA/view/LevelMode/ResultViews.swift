@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LevelComplete: View {
+    @Environment(\.sopaColors) private var palette
     let session: GameSession
     let layout: LayoutSize
     let round: Round
@@ -21,7 +22,7 @@ struct LevelComplete: View {
             } else {
                 Spacer(minLength: w * 0.06)
                 message
-                PuzzleBoard(round: round, size: w * 0.6).padding(.top, w * 0.04)
+                PuzzleBoard(round: round, size: w * (session.unlocks.isEmpty ? 0.60 : 0.46)).padding(.top, w * 0.04)
                 Spacer(minLength: w * 0.04)
                 actions
                 Spacer(minLength: 5)
@@ -33,11 +34,13 @@ struct LevelComplete: View {
         VStack(spacing: w * 0.025) {
             Stars(count: result.stars, size: w * 0.136, celebrate: true)
                 .padding(.bottom, w * 0.046)
-            Text(next == nil ? "All levels solved!" : "Connected!")
+            Text(localized(next == nil ? "All levels solved!" : "Connected!"))
+                .lineLimit(1).minimumScaleFactor(0.8)
                 .font(.rounded(w * (next == nil ? 0.09 : 0.115), .heavy))
-            let unit = result.moveCount == 1 ? "move" : "moves"
-            Text("\(result.moveCount) \(unit) · Target \(round.target)")
-                .font(.rounded(w * 0.048, .semibold)).foregroundStyle(Palette.secondary)
+            let format = result.moveCount == 1 ? "%d move · Target %d" : "%d moves · Target %d"
+            Text(localized(format, result.moveCount, round.target))
+                .font(.rounded(w * 0.048, .semibold)).foregroundStyle(palette.secondary)
+            UnlockNotice(messages: session.unlocks, width: w)
         }
     }
 
@@ -60,6 +63,7 @@ struct LevelComplete: View {
 }
 
 struct TimedResult: View {
+    @Environment(\.sopaColors) private var palette
     let session: GameSession
     let layout: LayoutSize
     let result: JustPlayResult
@@ -91,16 +95,16 @@ struct TimedResult: View {
         VStack(spacing: w * 0.015) {
             Image(systemName: record ? "trophy.fill" : "timer")
                 .font(.rounded(w * 0.204))
-                .foregroundStyle(record == false ? Palette.secondary : Palette.gold)
-                .shadow(color: Palette.sand, radius: 0, y: w * 0.012)
+                .foregroundStyle(record == false ? palette.secondary : palette.gold)
+                .shadow(color: palette.sand, radius: 0, y: w * 0.012)
                 .background {
                     if record { Confetti(width: w) }
                 }
                 .padding(.bottom, w * 0.042)
                 .accessibilityHidden(true)
-            Text(title).font(.rounded(w * 0.098, .heavy)).lineLimit(1).minimumScaleFactor(0.7)
+            Text(localized(title)).font(.rounded(w * 0.098, .heavy)).lineLimit(1).minimumScaleFactor(0.7)
             Text(String(result.score)).font(.rounded(w * 0.30, .heavy))
-                .foregroundStyle(Color(rgb: 0xe45a2c))
+                .foregroundStyle(palette.dark ? palette.gold : Color(rgb: 0xc8441e))
                 .lineLimit(1).minimumScaleFactor(0.42)
             Text("Points").font(.rounded(w * 0.047))
         }.frame(width: w * 0.92)
@@ -117,7 +121,7 @@ struct TimedResult: View {
 
     private func statistic(_ key: String, _ value: Int) -> some View {
         VStack {
-            Text(key).font(.rounded(w * 0.042)).foregroundStyle(Palette.secondary)
+            Text(localized(key)).font(.rounded(w * 0.042)).foregroundStyle(palette.secondary)
             Text(String(value)).font(.rounded(w * 0.063, .heavy))
         }.frame(maxWidth: .infinity)
     }
@@ -126,7 +130,7 @@ struct TimedResult: View {
         VStack(spacing: w * 0.04) {
             ActionKey(title: "Play again", icon: "arrow.counterclockwise", layout: layout,
                       action: session.startTimed)
-            ShareLink(item: "I solved \(result.levelCount - 1) puzzles and scored \(result.score) points in SOPA Blitz!") {
+            ShareLink(item: localized("I solved %d puzzles and scored %d points in SOPA Blitz!", result.levelCount - 1, result.score)) {
                 Label("Share score", systemImage: "square.and.arrow.up").frame(minHeight: 44)
             }
         }.buttonStyle(.plain)
@@ -134,12 +138,13 @@ struct TimedResult: View {
 }
 
 private struct Confetti: View {
+    @Environment(\.sopaColors) private var palette
     let width: CGFloat
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var burst = false
 
     var body: some View {
-        let colors = [Palette.mint, Palette.orange, Palette.violet, Palette.gold]
+        let colors = [palette.mint, palette.orange, palette.violet, palette.gold]
         ZStack {
             ForEach(0..<14, id: \.self) { i in
                 let side: CGFloat = i.isMultiple(of: 2) ? -1 : 1

@@ -38,8 +38,10 @@ struct DailyResult: Codable, Equatable {
 
     func share(day: Int, streak: Int) -> String {
         let rating = String(repeating: "⭐", count: stars)
-        let unit = streak == 1 ? "day" : "days"
-        return "🧩 SOPA Daily #\(day)\n\(rating)\n\(moves) moves · Target \(target)\n🔥 \(streak) \(unit)"
+        let title = localized("SOPA Daily #%d", day)
+        let score = localized("%d moves · Target %d", moves, target)
+        let days = localized(streak == 1 ? "%d day" : "%d days", streak)
+        return "🧩 \(title)\n\(rating)\n\(score)\n🔥 \(days)"
     }
 }
 

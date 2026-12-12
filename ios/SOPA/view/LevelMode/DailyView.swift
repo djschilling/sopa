@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct DailyView: View {
+    @Environment(\.sopaColors) private var palette
     let session: GameSession
     let layout: LayoutSize
     private var w: CGFloat { layout.width }
@@ -32,15 +33,16 @@ struct DailyView: View {
             if let result {
                 Stars(count: result.stars, size: w * 0.13, celebrate: true)
                     .padding(.vertical, w * 0.05)
-                Text("Daily #\(session.today) solved!").font(.rounded(w * 0.079, .heavy))
-                Text("\(result.moves) moves · Target \(result.target)")
-                    .font(.rounded(w * 0.048)).foregroundStyle(Palette.secondary)
+                Text(localized("Daily #%d solved!", session.today)).lineLimit(1).minimumScaleFactor(0.72).font(.rounded(w * 0.079, .heavy))
+                Text(localized("%d moves · Target %d", result.moves, result.target))
+                    .font(.rounded(w * 0.048)).foregroundStyle(palette.secondary)
+                UnlockNotice(messages: session.unlocks, width: w)
             } else {
                 VStack(spacing: 0) {
                     Text("TODAY").tracking(w * 0.007)
                         .font(.rounded(w * 0.038, .heavy))
                         .frame(maxWidth: .infinity).frame(height: w * 0.1)
-                        .background(Palette.mint)
+                        .background(palette.mint)
                     Text("#\(session.today)").font(.rounded(w * 0.094, .heavy))
                         .lineLimit(1).minimumScaleFactor(0.7)
                         .frame(width: w * 0.36, height: w * 0.176)
@@ -51,7 +53,7 @@ struct DailyView: View {
                 .overlay(alignment: .top) {
                     HStack(spacing: w * 0.18) {
                         ForEach(0..<2, id: \.self) { _ in
-                            Capsule().fill(Palette.ink).frame(width: w * 0.023, height: w * 0.057)
+                            Capsule().fill(palette.ink).frame(width: w * 0.023, height: w * 0.057)
                         }
                     }.offset(y: -w * 0.029)
                 }
@@ -67,9 +69,9 @@ struct DailyView: View {
     private var details: some View {
         VStack(spacing: w * 0.04) {
             HStack(spacing: 0) {
-                metric("Streak", stats.streak, icon: "flame.fill", color: Palette.orange)
-                metric("Longest", stats.longest, icon: "crown.fill", color: Palette.gold)
-                metric("Solved", stats.solved, icon: "checkmark.circle.fill", color: Palette.green)
+                metric("Streak", stats.streak, icon: "flame.fill", color: palette.pipe)
+                metric("Longest", stats.longest, icon: "crown.fill", color: palette.gold)
+                metric("Solved", stats.solved, icon: "checkmark.circle.fill", color: palette.green)
             }
             Divider()
             HStack(spacing: 0) {
@@ -77,20 +79,20 @@ struct DailyView: View {
                     let solved = session.dailyResults[day] != nil
                     let today = session.today == day
                     VStack(spacing: w * 0.015) {
-                        Text(["M", "T", "W", "T", "F", "S", "S"][((day + 2) % 7 + 7) % 7])
-                            .font(.rounded(w * 0.035)).foregroundStyle(Palette.secondary)
+                        Text(String(Array(localized("MTWTFSS"))[((day + 2) % 7 + 7) % 7]))
+                            .font(.rounded(w * 0.035)).foregroundStyle(palette.secondary)
                         ZStack {
-                            Circle().fill(solved ? Palette.green : Palette.cream)
+                            Circle().fill(solved ? palette.green : palette.cream)
                             if solved {
                                 Image(systemName: "checkmark").font(.rounded(w * 0.033, .heavy))
-                                    .foregroundStyle(Palette.paper)
+                                    .foregroundStyle(palette.paper)
                             }
-                            if today { Circle().stroke(Palette.ink, lineWidth: 2) }
+                            if today { Circle().stroke(palette.ink, lineWidth: 2) }
                         }.frame(width: w * 0.071, height: w * 0.071)
                     }
                     .frame(maxWidth: .infinity)
                     .accessibilityElement(children: .combine)
-                    .accessibilityValue(solved ? "Solved" : "Unsolved")
+                    .accessibilityValue(localized(solved ? "Solved" : "Unsolved"))
                 }
             }
         }
@@ -103,7 +105,7 @@ struct DailyView: View {
         VStack(spacing: w * 0.008) {
             Image(systemName: icon).foregroundStyle(color).font(.rounded(w * 0.052))
             Text(String(amount)).font(.rounded(w * 0.072, .heavy))
-            Text(label).font(.rounded(w * 0.038)).foregroundStyle(Palette.secondary)
+            Text(localized(label)).font(.rounded(w * 0.038)).foregroundStyle(palette.secondary)
         }.frame(maxWidth: .infinity)
     }
 
@@ -123,7 +125,7 @@ struct DailyView: View {
                 Text("Next puzzle in")
                 Text(DailyPuzzle.end(of: session.today), style: .timer)
                     .monospacedDigit().fixedSize()
-            }.font(.rounded(w * 0.04)).foregroundStyle(Palette.secondary)
+            }.font(.rounded(w * 0.04)).foregroundStyle(palette.secondary)
         }
     }
 }

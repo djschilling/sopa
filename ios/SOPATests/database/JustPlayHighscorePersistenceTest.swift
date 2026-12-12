@@ -102,6 +102,11 @@ extension JustPlayHighscorePersistenceTest {
         }
         sut.updateLevelInfos()
         XCTAssertEqual(sut.getLevelInfos().reduce(0) { $0 + $1.stars }, 300)
+        let restored = GameSession(levels: sut, records: records)
+        XCTAssertEqual(restored.rewards.stars, 300)
+        XCTAssertEqual(restored.rewards.earned, 4)
+        XCTAssertNil(restored.rewards.nextStyle)
+        XCTAssertTrue(restored.unlocks.isEmpty)
     }
 }
 
@@ -158,7 +163,10 @@ extension JustPlayHighscorePersistenceTest {
         relaunched.playDaily()
         guard case .daily = relaunched.screen else { return XCTFail("Duplicate attempt") }
         XCTAssertEqual(relaunched.dailyResults.count, 1)
-        XCTAssertEqual(result.share(day: 1, streak: 1), "🧩 SOPA Daily #1\n⭐⭐⭐\n4 moves · Target 4\n🔥 1 day")
+        let expected = Bundle.main.preferredLocalizations.first == "de"
+            ? "🧩 SOPA Tagesrätsel #1\n⭐⭐⭐\n4 Züge · Ziel 4\n🔥 1 Tag"
+            : "🧩 SOPA Daily #1\n⭐⭐⭐\n4 moves · Target 4\n🔥 1 day"
+        XCTAssertEqual(result.share(day: 1, streak: 1), expected)
     }
 
     func testUTCRolloverExpiresAnUnfinishedDailyWithoutCreditingTomorrow() {

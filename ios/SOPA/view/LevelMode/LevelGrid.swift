@@ -1,6 +1,7 @@
 import SwiftUI
 
 struct LevelGrid: View {
+    @Environment(\.sopaColors) private var palette
     let session: GameSession
     let layout: LayoutSize
     private var w: CGFloat { layout.width }
@@ -8,7 +9,7 @@ struct LevelGrid: View {
     private var page: Campaign.Page { Campaign.pages[session.page] }
     private var chapter: Campaign.Chapter { Campaign.chapters[page.chapter] }
     private var accent: Color {
-        [Palette.gold, Palette.mint, Palette.purple, Palette.orange, Color(rgb: 0x9bd9ff), Color(rgb: 0xffb4c7)][page.chapter]
+        [palette.gold, palette.highlight, Color(rgb: 0xd7c6ff), palette.pipe, Color(rgb: 0x9bd9ff), Color(rgb: 0xffb4c7)][page.chapter]
     }
 
     var body: some View {
@@ -22,16 +23,17 @@ struct LevelGrid: View {
                 Image(systemName: chapter.symbol)
                     .font(.rounded(w * 0.055))
                     .frame(width: w * 0.106, height: w * 0.106)
+                    .foregroundStyle(Color(rgb: 0x332139))
                     .background(accent, in: RoundedRectangle(cornerRadius: w * 0.035))
                 VStack(alignment: .leading, spacing: 2) {
-                    Text("Chapter \(page.chapter + 1)").font(.rounded(w * 0.035))
-                        .foregroundStyle(Palette.secondary)
-                    Text(chapter.title).font(.rounded(w * 0.052, .heavy))
+                    Text(localized("Chapter %d", page.chapter + 1)).font(.rounded(w * 0.035))
+                        .foregroundStyle(palette.secondary)
+                    Text(localized(chapter.title)).font(.rounded(w * 0.052, .heavy))
                 }
                 Spacer(minLength: 2)
                 VStack(alignment: .trailing, spacing: 2) {
                     Text("\(session.solvedCount) / \(session.infos.count)").font(.rounded(w * 0.044))
-                    Text("solved").font(.rounded(w * 0.035)).foregroundStyle(Palette.secondary)
+                    Text("solved").font(.rounded(w * 0.035)).foregroundStyle(palette.secondary)
                 }
             }
             .frame(width: layout.wide ? w * 1.62 : layout.panel)
@@ -97,10 +99,10 @@ struct LevelGrid: View {
                 }
             }
             .frame(width: side, height: side)
-            .foregroundStyle(info.locked ? Palette.secondary : Palette.ink)
+            .foregroundStyle(info.locked ? palette.secondary : palette.ink)
             .background {
                 if info.locked {
-                    RoundedRectangle(cornerRadius: w * 0.06).stroke(Palette.sand, lineWidth: 1.4)
+                    RoundedRectangle(cornerRadius: w * 0.06).stroke(palette.sand, lineWidth: 1.4)
                 } else {
                     Block(color: current ? .orange : .ivory, radius: w * 0.06, depth: w * 0.014)
                 }
@@ -110,6 +112,7 @@ struct LevelGrid: View {
         .buttonStyle(.plain)
         .disabled(info.locked)
         .accessibilityLabel("Level \(number)")
-        .accessibilityValue(info.locked ? "Locked" : current ? "Play" : "\(info.stars) stars")
+        .accessibilityValue(info.locked ? localized("Locked") : current ? localized("Play") :
+                                info.stars == 1 ? localized("1 star") : localized("%d stars", info.stars))
     }
 }
