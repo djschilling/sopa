@@ -21,15 +21,15 @@ SOPA iOS soll in der **Spiellogik** Android-Verhalten erreichen (UI darf abweich
 
 ## App im Simulator ansehen (visuelle Verifikation mit idb)
 Für UI-/Design-Arbeit lässt sich die App im Simulator fernsteuern (Taps/Swipes), um Screens
-gegen das Android-Design abzugleichen. Setup ist installiert (siehe unten bei Problemen).
+im Baukasten-Design zu prüfen. Setup ist installiert (siehe unten bei Problemen).
 
 Ablauf (Beispiel iPhone 17 Pro):
 ```bash
 export PATH="$HOME/.local/bin:$PATH"          # idb-CLI liegt in ~/.local/bin (pipx)
-UDID=$(xcrun simctl list devices booted | grep -oE '[0-9A-F-]{36}' | head -1)
+UDID=$(xcrun simctl list devices available | grep "iPhone 17 Pro (" | grep -oE '[0-9A-F-]{36}' | head -1)
 BUNDLE=de.davidschilling.SOPA
 
-xcrun simctl boot "iPhone 17 Pro" 2>/dev/null   # falls nicht gebootet
+xcrun simctl boot "$UDID" 2>/dev/null   # falls nicht gebootet
 xcrun simctl install "$UDID" "$(find ~/Library/Developer/Xcode/DerivedData/SOPA-*/Build/Products/Debug-iphonesimulator -maxdepth 1 -name SOPA.app | head -1)"
 xcrun simctl launch "$UDID" "$BUNDLE"
 
@@ -38,13 +38,13 @@ idb ui tap  --udid "$UDID" <x> <y>              # Koordinaten in POINTS (iPhone 
 idb ui swipe --udid "$UDID" <x1> <y1> <x2> <y2> # z.B. Reihe/Spalte im Spielfeld schieben
 xcrun simctl io "$UDID" screenshot out.png       # Screenshot zum Vergleich
 ```
-Menü-Tap-Punkte (Points, iPhone 17 Pro): LEVEL MODE ≈ (201,345), JUST PLAY ≈ (201,439),
-TUTORIAL ≈ (201,535), CREDITS ≈ (201,629).
+Menü (iPhone 17 Pro, Hochformat, 402 × 874 Punkte): Spielen ≈ (201,510),
+Just Play ≈ (201,615), Levels ≈ (201,715), Tutorial ≈ (201,795),
+Einstellungen ≈ (346,96). Dort liegen Credits, Teilen und Feedback-Optionen.
 
-Grenzen: Screens hinter Gameplay (Level Complete, JustPlay-Score) erscheinen erst nach
-gelöstem Puzzle und lassen sich per Blind-Swipe kaum reproduzierbar erreichen – dafür
-Quellcode heranziehen. JustPlay-Game-Over erreicht man einfach, indem man den Timer
-ablaufen lässt (~12 s ohne Lösung).
+Tutorial und Level 1 lassen sich mit einem Wisch nach links auf der zweiten
+Reihe lösen, z. B. von (240,445) nach (120,445). Der Tutorial-Spielstand ist
+unabhängig vom Levelmodus. Just Play startet mit zehn Sekunden.
 
 ### idb-Setup (falls nicht vorhanden)
 - `brew install facebook/fb/idb-companion`
@@ -55,15 +55,15 @@ ablaufen lässt (~12 s ohne Lösung).
 
 ## Wichtige Dateien
 - Produktplan: `IOS_PRODUCT_COMPLETION_PLAN.md`
-- Navigation/Flow: `SOPA/manager/StoryServiceImpl.swift`
-- JustPlay-Logik: `SOPA/JustPlay/JustPlayGameScene.swift`, `SOPA/model/game/*JustPlay*`
+- Navigation und Runden: `SOPA/manager/GameSession.swift`, `SOPA/view/SopaView.swift`
+- SwiftUI, Spielbrett und Design: `SOPA/view/PuzzleBoard.swift`, `SOPA/view/LevelMode/`, `SOPA/Baukasten.xcassets`
+- JustPlay-Logik: `SOPA/JustPlay/JustPlayService.swift`
 - Level/Unlocking: `SOPA/helper/LevelServiceImp.swift`
 - Level-Content: `SOPA/levels/`
 
 ## Bekannte Stolpersteine
 - **Tests in Xcode-Projekt eintragen**: neue Testdateien muessen in `SOPA.xcodeproj/project.pbxproj` als FileReference + BuildFile + Sources-Phase enthalten sein.
 - **CoreData Klassenkonflikt im Testhost**: `LevelInfoMO`/`JustPlayResults` werden in App + Test-Bundle geladen. Tests sollten CoreData-kritische Pfade moeglichst vermeiden oder als reine Logiktests gebaut werden.
-- **Asset-Warnung**: Doppelte Symbolauflosung fuer `restart` in Assets (`GeneratedAssetSymbols.swift` Warnung).
 
 ## Aktueller Teststatus (Stand)
 - Erweiterte Tests vorhanden fuer:
@@ -72,7 +72,7 @@ ablaufen lässt (~12 s ohne Lösung).
   - Unlocking-Regel (highest solved + 1) als pure Logik
   - StarCalculator Grenzwerte
   - GameService-Verhalten bei bereits geloestem Puzzle
-- Letzter gesamter Lauf: `19 tests, 0 failures`.
+  - Baukasten-Ressourcen, Tutorial, Neustart und Level 93
 
 ## Arbeitsregeln fuer Aenderungen
 - Keine unbeabsichtigten Aenderungen ausserhalb dieses iOS-Projekts.
@@ -81,8 +81,5 @@ ablaufen lässt (~12 s ohne Lösung).
 - Unlocking-Regel beibehalten: freigeschaltet = geloest + 1.
 
 ## Offene Schwerpunkte (naechste sinnvolle Schritte)
-- Settings (mind. Audio-Mute)
-- Credits
-- Tutorial/Onboarding
-- Optional Loading-Transition
+- Ton und Haptik auf einem echten Gerät prüfen
 - Release-Haertung (Dev-Flags, Info.plist-Aufraeumen, Signing/Versionierung)

@@ -36,6 +36,17 @@ For each level the player gets points. The number of points is calculated with t
 * harder game -> more points
 * more moves-> less points
 
+## Baukasten UI ##
+
+The SwiftUI root is `SOPA/view/SopaView.swift`. The storyboard hosts it through
+`GameViewController`. Navigation and round state live in `SOPA/manager/GameSession.swift`.
+`PuzzleBoard.swift` draws the board from level data. The gameplay and persistence
+services handle moves, scoring, unlocks and records.
+
+The app uses `SOPA/Baukasten.xcassets`. Run `swift Tools/RenderBrand.swift` from
+`ios/` on macOS to regenerate the logo and app icon. The original neon assets
+remain in the repository as references and are excluded from the build.
+
 ## Development ##
 
 Run the following commands from `ios/`.

@@ -13,7 +13,18 @@
                     <view key="view" contentMode="scaleToFill" id="Ze5-6b-2t3">
                         <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <color key="backgroundColor" red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" image="Blocks" translatesAutoresizingMaskIntoConstraints="NO" id="aLa-DI-SM4">
+                                <rect key="frame" x="0" y="146" width="375" height="375"/>
+                            </imageView>
+                        </subviews>
+                        <constraints>
+                            <constraint firstItem="aLa-DI-SM4" firstAttribute="centerX" secondItem="Ze5-6b-2t3" secondAttribute="centerX" id="a11-PP-G3r"/>
+                            <constraint firstItem="aLa-DI-SM4" firstAttribute="centerY" secondItem="Ze5-6b-2t3" secondAttribute="centerY" id="b13-PP-G3r"/>
+                            <constraint firstItem="aLa-DI-SM4" firstAttribute="width" secondItem="Ze5-6b-2t3" secondAttribute="width" id="c13-PP-G3r"/>
+                            <constraint firstItem="aLa-DI-SM4" firstAttribute="height" secondItem="Ze5-6b-2t3" secondAttribute="height" multiplier="0.55" id="d13-PP-G3r"/>
+                        </constraints>
+                        <color key="backgroundColor" red="1" green="0.94117647" blue="0.83921569" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
                         <viewLayoutGuide key="safeArea" id="6Tk-OE-BBY"/>
                     </view>
                 </viewController>
@@ -22,4 +33,7 @@
             <point key="canvasLocation" x="53" y="375"/>
         </scene>
     </scenes>
+    <resources>
+        <image name="Blocks" width="500" height="372"/>
+    </resources>
 </document>

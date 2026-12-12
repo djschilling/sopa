@@ -9,35 +9,20 @@
 /* Begin PBXBuildFile section */
 		63F661231F9B346E0043ABCF /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F661221F9B346E0043ABCF /* AppDelegate.swift */; };
 		E1AA11122602000100ABCDEF /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = E1AA11112602000100ABCDEF /* SceneDelegate.swift */; };
-		63F661291F9B346E0043ABCF /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F661281F9B346E0043ABCF /* GameScene.swift */; };
+		63F661291F9B346E0043ABCF /* SopaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F661281F9B346E0043ABCF /* SopaView.swift */; };
 		63F6612B1F9B346E0043ABCF /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F6612A1F9B346E0043ABCF /* GameViewController.swift */; };
 		63F6612E1F9B346E0043ABCF /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 63F6612C1F9B346E0043ABCF /* Main.storyboard */; };
 		63F661331F9B346E0043ABCF /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 63F661311F9B346E0043ABCF /* LaunchScreen.storyboard */; };
 		63F6615E1F9B41B30043ABCF /* LevelTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F6615D1F9B41B30043ABCF /* LevelTest.swift */; };
 		63F661611F9B48250043ABCF /* GameFieldServiceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F661601F9B48250043ABCF /* GameFieldServiceTest.swift */; };
 		63F661681F9B88440043ABCF /* LevelTranslatorTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F661671F9B88440043ABCF /* LevelTranslatorTest.swift */; };
-		64182B122082604300CF639A /* TileSpriteNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B112082604300CF639A /* TileSpriteNode.swift */; };
-		64182B142084BC7C00CF639A /* GameFieldNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B132084BC7C00CF639A /* GameFieldNode.swift */; };
-		64182B16208771A600CF639A /* SpriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B15208771A600CF639A /* SpriteButton.swift */; };
-		64182B17208771A600CF639A /* SpriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B15208771A600CF639A /* SpriteButton.swift */; };
-		64182B19208DCE0A00CF639A /* LevelModeGameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B18208DCE0A00CF639A /* LevelModeGameScene.swift */; };
-		64182B1A208DCE0A00CF639A /* LevelModeGameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B18208DCE0A00CF639A /* LevelModeGameScene.swift */; };
+		64182B142084BC7C00CF639A /* PuzzleBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B132084BC7C00CF639A /* PuzzleBoard.swift */; };
+		64182B19208DCE0A00CF639A /* PlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B18208DCE0A00CF639A /* PlayView.swift */; };
+		64182B1A208DCE0A00CF639A /* PlayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B18208DCE0A00CF639A /* PlayView.swift */; };
 		64182B1D208DDC4E00CF639A /* Impact.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 64182B1C208DDC4D00CF639A /* Impact.ttf */; };
 		64182B1E208DDC4E00CF639A /* Impact.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 64182B1C208DDC4D00CF639A /* Impact.ttf */; };
-		64206E6C240EBB71001151B4 /* JustPlayGameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64206E6B240EBB71001151B4 /* JustPlayGameScene.swift */; };
-		64206E6D240EBB71001151B4 /* JustPlayGameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64206E6B240EBB71001151B4 /* JustPlayGameScene.swift */; };
-		642E2B3C213AB33A002669E5 /* ResourcesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642E2B3B213AB33A002669E5 /* ResourcesManager.swift */; };
-		642E2B3D213AB33A002669E5 /* ResourcesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642E2B3B213AB33A002669E5 /* ResourcesManager.swift */; };
-		642E2B3F213B0B1E002669E5 /* LevelSelectButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642E2B3E213B0B1E002669E5 /* LevelSelectButton.swift */; };
-		642E2B40213B0B1E002669E5 /* LevelSelectButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642E2B3E213B0B1E002669E5 /* LevelSelectButton.swift */; };
-		642E2B42213D257C002669E5 /* LevelButtonPositioner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642E2B41213D257C002669E5 /* LevelButtonPositioner.swift */; };
-		642E2B43213D257C002669E5 /* LevelButtonPositioner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642E2B41213D257C002669E5 /* LevelButtonPositioner.swift */; };
-		642EE5BC22423AAF00680612 /* ProportionSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642EE5BB22423AAF00680612 /* ProportionSet.swift */; };
-		642EE5BD22423AAF00680612 /* ProportionSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642EE5BB22423AAF00680612 /* ProportionSet.swift */; };
-		642EE5BF22423CCE00680612 /* IPhone6PropotionSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642EE5BE22423CCE00680612 /* IPhone6PropotionSet.swift */; };
-		642EE5C022423CCE00680612 /* IPhone6PropotionSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642EE5BE22423CCE00680612 /* IPhone6PropotionSet.swift */; };
-		642EE5C2224254CF00680612 /* IPadProportionSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642EE5C1224254CF00680612 /* IPadProportionSet.swift */; };
-		642EE5C3224254CF00680612 /* IPadProportionSet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 642EE5C1224254CF00680612 /* IPadProportionSet.swift */; };
+		64206E6C240EBB71001151B4 /* JustPlayService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64206E6B240EBB71001151B4 /* JustPlayService.swift */; };
+		64206E6D240EBB71001151B4 /* JustPlayService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64206E6B240EBB71001151B4 /* JustPlayService.swift */; };
 		6446C2E11FAC802900806A10 /* GameEndService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6446C2D61FAC802600806A10 /* GameEndService.swift */; };
 		6446C2E31FAC802900806A10 /* GameService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6446C2D71FAC802700806A10 /* GameService.swift */; };
 		6446C2E51FAC802900806A10 /* PathState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6446C2D81FAC802700806A10 /* PathState.swift */; };
@@ -72,66 +57,47 @@
 		646902D0207F6B7D00283F71 /* LevelTranslator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6446C2FA1FAC80DB00806A10 /* LevelTranslator.swift */; };
 		646902D1207F6B7D00283F71 /* TileCharacterMapping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6446C2F61FAC80D900806A10 /* TileCharacterMapping.swift */; };
 		646902D3207F6B8200283F71 /* GameViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F6612A1F9B346E0043ABCF /* GameViewController.swift */; };
-		646902D4207F6B8200283F71 /* ResourceMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CB84D71F9BA2BF001AB1E3 /* ResourceMapper.swift */; };
 		646902D5207F6B8800283F71 /* GameSceneObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6446C2F31FAC809A00806A10 /* GameSceneObserver.swift */; };
 		646902D6207F6B8800283F71 /* Observer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6493FB182070D5E10044B4E0 /* Observer.swift */; };
 		646902D7207F6B8900283F71 /* GameSceneObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6446C2F31FAC809A00806A10 /* GameSceneObserver.swift */; };
 		646902D8207F6B8900283F71 /* Observer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6493FB182070D5E10044B4E0 /* Observer.swift */; };
 		646902D9207F6BA800283F71 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F661221F9B346E0043ABCF /* AppDelegate.swift */; };
-		646902DA207F6BD500283F71 /* GameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F661281F9B346E0043ABCF /* GameScene.swift */; };
-		646E6AE9213E80F7001D195B /* LevelButtonArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 646E6AE8213E80F7001D195B /* LevelButtonArea.swift */; };
-		646E6AEA213E80F7001D195B /* LevelButtonArea.swift in Sources */ = {isa = PBXBuildFile; fileRef = 646E6AE8213E80F7001D195B /* LevelButtonArea.swift */; };
+		646902DA207F6BD500283F71 /* SopaView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 63F661281F9B346E0043ABCF /* SopaView.swift */; };
 		64837B25214D0242004B9B05 /* LevelCreator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64837B24214D0242004B9B05 /* LevelCreator.swift */; };
 		64837B26214D0242004B9B05 /* LevelCreator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64837B24214D0242004B9B05 /* LevelCreator.swift */; };
-		64847A0B215A382B0012B732 /* LevelModeScoreScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D5B8CE20ADE2680007D982 /* LevelModeScoreScene.swift */; };
-		64847A0C215A38330012B732 /* LevelChoiceScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D5B8D020B46BD70007D982 /* LevelChoiceScene.swift */; };
-		64847A0D215A38530012B732 /* TileSpriteNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B112082604300CF639A /* TileSpriteNode.swift */; };
-		64847A0E215A38B70012B732 /* GameFieldNode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B132084BC7C00CF639A /* GameFieldNode.swift */; };
-		648558C321412BBD00B61C31 /* EffectSpriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 648558C221412BBD00B61C31 /* EffectSpriteButton.swift */; };
-		648558C421412BBD00B61C31 /* EffectSpriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 648558C221412BBD00B61C31 /* EffectSpriteButton.swift */; };
+		64847A0B215A382B0012B732 /* ResultViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D5B8CE20ADE2680007D982 /* ResultViews.swift */; };
+		64847A0C215A38330012B732 /* LevelGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D5B8D020B46BD70007D982 /* LevelGrid.swift */; };
+		64847A0E215A38B70012B732 /* PuzzleBoard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64182B132084BC7C00CF639A /* PuzzleBoard.swift */; };
 		649209971FB3216500ED019D /* StarCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649209961FB3216500ED019D /* StarCalculator.swift */; };
 		6493FB652073D6510044B4E0 /* SOPA.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 6493FB632073D6510044B4E0 /* SOPA.xcdatamodeld */; };
 		6493FB662073D6510044B4E0 /* SOPA.xcdatamodeld in Sources */ = {isa = PBXBuildFile; fileRef = 6493FB632073D6510044B4E0 /* SOPA.xcdatamodeld */; };
 		64996A1F2416B46300F5115E /* Configurations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64996A1E2416B46300F5115E /* Configurations.swift */; };
 		64996A202416B46300F5115E /* Configurations.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64996A1E2416B46300F5115E /* Configurations.swift */; };
-		64AD42AA213FBFB900B5A3FC /* StoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64AD42A9213FBFB900B5A3FC /* StoryService.swift */; };
-		64AD42AB213FBFB900B5A3FC /* StoryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64AD42A9213FBFB900B5A3FC /* StoryService.swift */; };
-		64AD42AD213FC45400B5A3FC /* StoryServiceImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64AD42AC213FC45400B5A3FC /* StoryServiceImpl.swift */; };
-		64AD42AE213FC45400B5A3FC /* StoryServiceImpl.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64AD42AC213FC45400B5A3FC /* StoryServiceImpl.swift */; };
+		64AD42AD213FC45400B5A3FC /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64AD42AC213FC45400B5A3FC /* GameSession.swift */; };
+		64AD42AE213FC45400B5A3FC /* GameSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64AD42AC213FC45400B5A3FC /* GameSession.swift */; };
 		64BCCC54207F97A9008B145D /* LevelServiceImp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64BCCC53207F97A9008B145D /* LevelServiceImp.swift */; };
 		64BCCC55207F97A9008B145D /* LevelServiceImp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64BCCC53207F97A9008B145D /* LevelServiceImp.swift */; };
-		64CA8A581FA7BE3A009BDBC2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A571FA7BE39009BDBC2 /* Assets.xcassets */; };
-		64CA8A591FA7BE3A009BDBC2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A571FA7BE39009BDBC2 /* Assets.xcassets */; };
+		64CA8A581FA7BE3A009BDBC2 /* Baukasten.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A571FA7BE39009BDBC2 /* Baukasten.xcassets */; };
+		64CA8A591FA7BE3A009BDBC2 /* Baukasten.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A571FA7BE39009BDBC2 /* Baukasten.xcassets */; };
 		64CA8A691FA7C569009BDBC2 /* levels in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A681FA7C568009BDBC2 /* levels */; };
 		64CA8A6A1FA7C569009BDBC2 /* levels in Resources */ = {isa = PBXBuildFile; fileRef = 64CA8A681FA7C568009BDBC2 /* levels */; };
 		64CA8A6C1FA7C605009BDBC2 /* FileHandlerTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64CA8A6B1FA7C605009BDBC2 /* FileHandlerTest.swift */; };
-		64D5B8CF20ADE2680007D982 /* LevelModeScoreScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D5B8CE20ADE2680007D982 /* LevelModeScoreScene.swift */; };
-		64D5B8D120B46BD70007D982 /* LevelChoiceScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D5B8D020B46BD70007D982 /* LevelChoiceScene.swift */; };
+		64D5B8CF20ADE2680007D982 /* ResultViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D5B8CE20ADE2680007D982 /* ResultViews.swift */; };
+		64D5B8D120B46BD70007D982 /* LevelGrid.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64D5B8D020B46BD70007D982 /* LevelGrid.swift */; };
 		64D66B1B21426B3000595BD3 /* progbot.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 64D66B1A21426ADC00595BD3 /* progbot.ttf */; };
 		64EFCB3D240E732F00714E7C /* LevelDestroyer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EFCB3C240E732F00714E7C /* LevelDestroyer.swift */; };
 		64EFCB3E240E732F00714E7C /* LevelDestroyer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EFCB3C240E732F00714E7C /* LevelDestroyer.swift */; };
 		64EFCB40240E763A00714E7C /* LevelSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EFCB3F240E763A00714E7C /* LevelSolver.swift */; };
 		64EFCB41240E763A00714E7C /* LevelSolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = 64EFCB3F240E763A00714E7C /* LevelSolver.swift */; };
-		A11E00012602000100AAB001 /* StartMenuScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA001 /* StartMenuScene.swift */; };
-		A11E00012602000100AAB002 /* StartMenuScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA001 /* StartMenuScene.swift */; };
-		A11E00012602000100AAB003 /* CreditsScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA002 /* CreditsScene.swift */; };
-		A11E00012602000100AAB004 /* CreditsScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA002 /* CreditsScene.swift */; };
-		A11E00012602000100AAB005 /* TutorialScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA003 /* TutorialScene.swift */; };
-		A11E00012602000100AAB006 /* TutorialScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA003 /* TutorialScene.swift */; };
-		A11E00012602000100AAB007 /* TutorialGameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA004 /* TutorialGameScene.swift */; };
-		A11E00012602000100AAB008 /* TutorialGameScene.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA004 /* TutorialGameScene.swift */; };
+		A11E00012602000100AAB001 /* MenuViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA001 /* MenuViews.swift */; };
+		A11E00012602000100AAB002 /* MenuViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA001 /* MenuViews.swift */; };
 		A11E00012602000100AAB009 /* SopaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA005 /* SopaTheme.swift */; };
 		A11E00012602000100AAB00A /* SopaTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA005 /* SopaTheme.swift */; };
-		A11E00012602000100AAB00B /* LabelSizing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA006 /* LabelSizing.swift */; };
-		A11E00012602000100AAB00C /* LabelSizing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA006 /* LabelSizing.swift */; };
-		A11E00012602000100AAB00D /* ButtonTextureFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA007 /* ButtonTextureFactory.swift */; };
-		A11E00012602000100AAB00E /* ButtonTextureFactory.swift in Sources */ = {isa = PBXBuildFile; fileRef = A11E00012602000100AAA007 /* ButtonTextureFactory.swift */; };
 		A1B2C3D424FA000100000001 /* JustPlayServiceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D424FA000100000011 /* JustPlayServiceTest.swift */; };
 		A1B2C3D424FA000100000002 /* helper/LevelServiceImplUnlockingTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D424FA000100000012 /* helper/LevelServiceImplUnlockingTest.swift */; };
 		A1B2C3D424FA000100000003 /* database/JustPlayHighscorePersistenceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D424FA000100000013 /* database/JustPlayHighscorePersistenceTest.swift */; };
 		A1B2C3D424FB000100000001 /* GameServiceImplTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D424FB000100000011 /* GameServiceImplTest.swift */; };
 		A1B2C3D424FB000100000002 /* StarCalculatorTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D424FB000100000012 /* StarCalculatorTest.swift */; };
-		D4CB84D81F9BA2BF001AB1E3 /* ResourceMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = D4CB84D71F9BA2BF001AB1E3 /* ResourceMapper.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -148,7 +114,7 @@
 		63F6611F1F9B346E0043ABCF /* SOPA.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SOPA.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		63F661221F9B346E0043ABCF /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		E1AA11112602000100ABCDEF /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
-		63F661281F9B346E0043ABCF /* GameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameScene.swift; sourceTree = "<group>"; };
+		63F661281F9B346E0043ABCF /* SopaView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SopaView.swift; sourceTree = "<group>"; };
 		63F6612A1F9B346E0043ABCF /* GameViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameViewController.swift; sourceTree = "<group>"; };
 		63F6612D1F9B346E0043ABCF /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		63F661321F9B346E0043ABCF /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/LaunchScreen.storyboard; sourceTree = "<group>"; };
@@ -158,18 +124,10 @@
 		63F6615D1F9B41B30043ABCF /* LevelTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelTest.swift; sourceTree = "<group>"; };
 		63F661601F9B48250043ABCF /* GameFieldServiceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFieldServiceTest.swift; sourceTree = "<group>"; };
 		63F661671F9B88440043ABCF /* LevelTranslatorTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelTranslatorTest.swift; sourceTree = "<group>"; };
-		64182B112082604300CF639A /* TileSpriteNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TileSpriteNode.swift; sourceTree = "<group>"; };
-		64182B132084BC7C00CF639A /* GameFieldNode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameFieldNode.swift; sourceTree = "<group>"; };
-		64182B15208771A600CF639A /* SpriteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpriteButton.swift; sourceTree = "<group>"; };
-		64182B18208DCE0A00CF639A /* LevelModeGameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelModeGameScene.swift; sourceTree = "<group>"; };
+		64182B132084BC7C00CF639A /* PuzzleBoard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PuzzleBoard.swift; sourceTree = "<group>"; };
+		64182B18208DCE0A00CF639A /* PlayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayView.swift; sourceTree = "<group>"; };
 		64182B1C208DDC4D00CF639A /* Impact.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = Impact.ttf; sourceTree = "<group>"; };
-		64206E6B240EBB71001151B4 /* JustPlayGameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JustPlayGameScene.swift; sourceTree = "<group>"; };
-		642E2B3B213AB33A002669E5 /* ResourcesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourcesManager.swift; sourceTree = "<group>"; };
-		642E2B3E213B0B1E002669E5 /* LevelSelectButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelSelectButton.swift; sourceTree = "<group>"; };
-		642E2B41213D257C002669E5 /* LevelButtonPositioner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelButtonPositioner.swift; sourceTree = "<group>"; };
-		642EE5BB22423AAF00680612 /* ProportionSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProportionSet.swift; sourceTree = "<group>"; };
-		642EE5BE22423CCE00680612 /* IPhone6PropotionSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPhone6PropotionSet.swift; sourceTree = "<group>"; };
-		642EE5C1224254CF00680612 /* IPadProportionSet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IPadProportionSet.swift; sourceTree = "<group>"; };
+		64206E6B240EBB71001151B4 /* JustPlayService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JustPlayService.swift; sourceTree = "<group>"; };
 		6446C2D61FAC802600806A10 /* GameEndService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameEndService.swift; sourceTree = "<group>"; };
 		6446C2D71FAC802700806A10 /* GameService.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = GameService.swift; sourceTree = "<group>"; };
 		6446C2D81FAC802700806A10 /* PathState.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = PathState.swift; sourceTree = "<group>"; };
@@ -187,37 +145,28 @@
 		6446C2FA1FAC80DB00806A10 /* LevelTranslator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelTranslator.swift; sourceTree = "<group>"; };
 		646902BA207E3AD000283F71 /* LevelInfo.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = LevelInfo.swift; sourceTree = "<group>"; };
 		646902BC207E60E800283F71 /* LevelInfoDataSource.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelInfoDataSource.swift; sourceTree = "<group>"; };
-		646E6AE8213E80F7001D195B /* LevelButtonArea.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelButtonArea.swift; sourceTree = "<group>"; };
 		64837B24214D0242004B9B05 /* LevelCreator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelCreator.swift; sourceTree = "<group>"; };
-		648558C221412BBD00B61C31 /* EffectSpriteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EffectSpriteButton.swift; sourceTree = "<group>"; };
 		649209961FB3216500ED019D /* StarCalculator.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = StarCalculator.swift; sourceTree = "<group>"; };
 		6493FB182070D5E10044B4E0 /* Observer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Observer.swift; sourceTree = "<group>"; };
 		6493FB642073D6510044B4E0 /* SOPA.xcdatamodel */ = {isa = PBXFileReference; lastKnownFileType = wrapper.xcdatamodel; path = SOPA.xcdatamodel; sourceTree = "<group>"; };
 		64996A1E2416B46300F5115E /* Configurations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configurations.swift; sourceTree = "<group>"; };
-		64AD42A9213FBFB900B5A3FC /* StoryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryService.swift; sourceTree = "<group>"; };
-		64AD42AC213FC45400B5A3FC /* StoryServiceImpl.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoryServiceImpl.swift; sourceTree = "<group>"; };
+		64AD42AC213FC45400B5A3FC /* GameSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameSession.swift; sourceTree = "<group>"; };
 		64BCCC53207F97A9008B145D /* LevelServiceImp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelServiceImp.swift; sourceTree = "<group>"; };
-		64CA8A571FA7BE39009BDBC2 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		64CA8A571FA7BE39009BDBC2 /* Baukasten.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Baukasten.xcassets; sourceTree = "<group>"; };
 		64CA8A681FA7C568009BDBC2 /* levels */ = {isa = PBXFileReference; lastKnownFileType = folder; path = levels; sourceTree = "<group>"; };
 		64CA8A6B1FA7C605009BDBC2 /* FileHandlerTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileHandlerTest.swift; sourceTree = "<group>"; };
-		64D5B8CE20ADE2680007D982 /* LevelModeScoreScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelModeScoreScene.swift; sourceTree = "<group>"; };
-		64D5B8D020B46BD70007D982 /* LevelChoiceScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelChoiceScene.swift; sourceTree = "<group>"; };
+		64D5B8CE20ADE2680007D982 /* ResultViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResultViews.swift; sourceTree = "<group>"; };
+		64D5B8D020B46BD70007D982 /* LevelGrid.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelGrid.swift; sourceTree = "<group>"; };
 		64D66B1A21426ADC00595BD3 /* progbot.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = progbot.ttf; sourceTree = "<group>"; };
 		64EFCB3C240E732F00714E7C /* LevelDestroyer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelDestroyer.swift; sourceTree = "<group>"; };
 		64EFCB3F240E763A00714E7C /* LevelSolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LevelSolver.swift; sourceTree = "<group>"; };
-		A11E00012602000100AAA001 /* StartMenuScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartMenuScene.swift; sourceTree = "<group>"; };
-		A11E00012602000100AAA002 /* CreditsScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CreditsScene.swift; sourceTree = "<group>"; };
-		A11E00012602000100AAA003 /* TutorialScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialScene.swift; sourceTree = "<group>"; };
-		A11E00012602000100AAA004 /* TutorialGameScene.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TutorialGameScene.swift; sourceTree = "<group>"; };
+		A11E00012602000100AAA001 /* MenuViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuViews.swift; sourceTree = "<group>"; };
 		A11E00012602000100AAA005 /* SopaTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SopaTheme.swift; sourceTree = "<group>"; };
-		A11E00012602000100AAA006 /* LabelSizing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LabelSizing.swift; sourceTree = "<group>"; };
-		A11E00012602000100AAA007 /* ButtonTextureFactory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ButtonTextureFactory.swift; sourceTree = "<group>"; };
 		A1B2C3D424FA000100000011 /* JustPlayServiceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JustPlayServiceTest.swift; sourceTree = "<group>"; };
 		A1B2C3D424FA000100000012 /* helper/LevelServiceImplUnlockingTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = helper/LevelServiceImplUnlockingTest.swift; sourceTree = "<group>"; };
 		A1B2C3D424FA000100000013 /* database/JustPlayHighscorePersistenceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = database/JustPlayHighscorePersistenceTest.swift; sourceTree = "<group>"; };
 		A1B2C3D424FB000100000011 /* GameServiceImplTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GameServiceImplTest.swift; sourceTree = "<group>"; };
 		A1B2C3D424FB000100000012 /* StarCalculatorTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StarCalculatorTest.swift; sourceTree = "<group>"; };
-		D4CB84D71F9BA2BF001AB1E3 /* ResourceMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ResourceMapper.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -283,7 +232,7 @@
 				63F661221F9B346E0043ABCF /* AppDelegate.swift */,
 				E1AA11112602000100ABCDEF /* SceneDelegate.swift */,
 				63F6612C1F9B346E0043ABCF /* Main.storyboard */,
-				64CA8A571FA7BE39009BDBC2 /* Assets.xcassets */,
+				64CA8A571FA7BE39009BDBC2 /* Baukasten.xcassets */,
 				63F661311F9B346E0043ABCF /* LaunchScreen.storyboard */,
 				63F661341F9B346E0043ABCF /* Info.plist */,
 			);
@@ -376,7 +325,7 @@
 		64206E6E240EBB7F001151B4 /* JustPlay */ = {
 			isa = PBXGroup;
 			children = (
-				64206E6B240EBB71001151B4 /* JustPlayGameScene.swift */,
+				64206E6B240EBB71001151B4 /* JustPlayService.swift */,
 			);
 			path = JustPlay;
 			sourceTree = "<group>";
@@ -384,9 +333,7 @@
 		642E2B3A213AB319002669E5 /* manager */ = {
 			isa = PBXGroup;
 			children = (
-				642E2B3B213AB33A002669E5 /* ResourcesManager.swift */,
-				64AD42A9213FBFB900B5A3FC /* StoryService.swift */,
-				64AD42AC213FC45400B5A3FC /* StoryServiceImpl.swift */,
+				64AD42AC213FC45400B5A3FC /* GameSession.swift */,
 				64996A1E2416B46300F5115E /* Configurations.swift */,
 			);
 			path = manager;
@@ -395,20 +342,11 @@
 		646E6AE7213E80D1001D195B /* LevelMode */ = {
 			isa = PBXGroup;
 			children = (
-				64182B18208DCE0A00CF639A /* LevelModeGameScene.swift */,
-				64D5B8CE20ADE2680007D982 /* LevelModeScoreScene.swift */,
-				64D5B8D020B46BD70007D982 /* LevelChoiceScene.swift */,
-				A11E00012602000100AAA001 /* StartMenuScene.swift */,
-				A11E00012602000100AAA002 /* CreditsScene.swift */,
-				A11E00012602000100AAA003 /* TutorialScene.swift */,
-				A11E00012602000100AAA004 /* TutorialGameScene.swift */,
-				642E2B3E213B0B1E002669E5 /* LevelSelectButton.swift */,
-				642E2B41213D257C002669E5 /* LevelButtonPositioner.swift */,
-				646E6AE8213E80F7001D195B /* LevelButtonArea.swift */,
-				648558C221412BBD00B61C31 /* EffectSpriteButton.swift */,
+				64182B18208DCE0A00CF639A /* PlayView.swift */,
+				64D5B8CE20ADE2680007D982 /* ResultViews.swift */,
+				64D5B8D020B46BD70007D982 /* LevelGrid.swift */,
+				A11E00012602000100AAA001 /* MenuViews.swift */,
 				A11E00012602000100AAA005 /* SopaTheme.swift */,
-				A11E00012602000100AAA006 /* LabelSizing.swift */,
-				A11E00012602000100AAA007 /* ButtonTextureFactory.swift */,
 			);
 			path = LevelMode;
 			sourceTree = "<group>";
@@ -424,14 +362,9 @@
 		D4CB84D51F9BA23E001AB1E3 /* view */ = {
 			isa = PBXGroup;
 			children = (
-				63F661281F9B346E0043ABCF /* GameScene.swift */,
-				64182B132084BC7C00CF639A /* GameFieldNode.swift */,
-				64182B112082604300CF639A /* TileSpriteNode.swift */,
-				64182B15208771A600CF639A /* SpriteButton.swift */,
+				63F661281F9B346E0043ABCF /* SopaView.swift */,
+				64182B132084BC7C00CF639A /* PuzzleBoard.swift */,
 				646E6AE7213E80D1001D195B /* LevelMode */,
-				642EE5BB22423AAF00680612 /* ProportionSet.swift */,
-				642EE5BE22423CCE00680612 /* IPhone6PropotionSet.swift */,
-				642EE5C1224254CF00680612 /* IPadProportionSet.swift */,
 			);
 			path = view;
 			sourceTree = "<group>";
@@ -440,7 +373,6 @@
 			isa = PBXGroup;
 			children = (
 				63F6612A1F9B346E0043ABCF /* GameViewController.swift */,
-				D4CB84D71F9BA2BF001AB1E3 /* ResourceMapper.swift */,
 			);
 			path = controller;
 			sourceTree = "<group>";
@@ -533,7 +465,7 @@
 				64D66B1B21426B3000595BD3 /* progbot.ttf in Resources */,
 				63F6612E1F9B346E0043ABCF /* Main.storyboard in Resources */,
 				64CA8A691FA7C569009BDBC2 /* levels in Resources */,
-				64CA8A581FA7BE3A009BDBC2 /* Assets.xcassets in Resources */,
+				64CA8A581FA7BE3A009BDBC2 /* Baukasten.xcassets in Resources */,
 				63F661331F9B346E0043ABCF /* LaunchScreen.storyboard in Resources */,
 				64182B1D208DDC4E00CF639A /* Impact.ttf in Resources */,
 			);
@@ -544,7 +476,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				64182B1E208DDC4E00CF639A /* Impact.ttf in Resources */,
-				64CA8A591FA7BE3A009BDBC2 /* Assets.xcassets in Resources */,
+				64CA8A591FA7BE3A009BDBC2 /* Baukasten.xcassets in Resources */,
 				64CA8A6A1FA7C569009BDBC2 /* levels in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -556,59 +488,42 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				642EE5BC22423AAF00680612 /* ProportionSet.swift in Sources */,
 				649209971FB3216500ED019D /* StarCalculator.swift in Sources */,
 				64BCCC54207F97A9008B145D /* LevelServiceImp.swift in Sources */,
 				646902D6207F6B8800283F71 /* Observer.swift in Sources */,
-				64182B16208771A600CF639A /* SpriteButton.swift in Sources */,
 				6446C2FD1FAC80DC00806A10 /* LevelService.swift in Sources */,
 				6446C2ED1FAC802900806A10 /* GameFieldService.swift in Sources */,
-				63F661291F9B346E0043ABCF /* GameScene.swift in Sources */,
+				63F661291F9B346E0043ABCF /* SopaView.swift in Sources */,
 				63F6612B1F9B346E0043ABCF /* GameViewController.swift in Sources */,
-				642E2B42213D257C002669E5 /* LevelButtonPositioner.swift in Sources */,
 				646902BB207E3AD100283F71 /* LevelInfo.swift in Sources */,
 				6446C2F11FAC802900806A10 /* LevelResult.swift in Sources */,
-				642EE5BF22423CCE00680612 /* IPhone6PropotionSet.swift in Sources */,
-				64D5B8D120B46BD70007D982 /* LevelChoiceScene.swift in Sources */,
+				64D5B8D120B46BD70007D982 /* LevelGrid.swift in Sources */,
 				6446C2E31FAC802900806A10 /* GameService.swift in Sources */,
 				64996A1F2416B46300F5115E /* Configurations.swift in Sources */,
-				64AD42AD213FC45400B5A3FC /* StoryServiceImpl.swift in Sources */,
-				646E6AE9213E80F7001D195B /* LevelButtonArea.swift in Sources */,
-				D4CB84D81F9BA2BF001AB1E3 /* ResourceMapper.swift in Sources */,
+				64AD42AD213FC45400B5A3FC /* GameSession.swift in Sources */,
 				6446C2E51FAC802900806A10 /* PathState.swift in Sources */,
 				646902BD207E60E800283F71 /* LevelInfoDataSource.swift in Sources */,
-				64182B19208DCE0A00CF639A /* LevelModeGameScene.swift in Sources */,
+				64182B19208DCE0A00CF639A /* PlayView.swift in Sources */,
 				646902D5207F6B8800283F71 /* GameSceneObserver.swift in Sources */,
-				642EE5C2224254CF00680612 /* IPadProportionSet.swift in Sources */,
-				64AD42AA213FBFB900B5A3FC /* StoryService.swift in Sources */,
 				64837B25214D0242004B9B05 /* LevelCreator.swift in Sources */,
-				648558C321412BBD00B61C31 /* EffectSpriteButton.swift in Sources */,
 				6446C2E11FAC802900806A10 /* GameEndService.swift in Sources */,
 				6446C2E71FAC802900806A10 /* Tile.swift in Sources */,
-				642E2B3C213AB33A002669E5 /* ResourcesManager.swift in Sources */,
-				64182B142084BC7C00CF639A /* GameFieldNode.swift in Sources */,
+				64182B142084BC7C00CF639A /* PuzzleBoard.swift in Sources */,
 				6446C2FF1FAC80DC00806A10 /* FileHandler.swift in Sources */,
 				64EFCB40240E763A00714E7C /* LevelSolver.swift in Sources */,
 				6493FB652073D6510044B4E0 /* SOPA.xcdatamodeld in Sources */,
-				64D5B8CF20ADE2680007D982 /* LevelModeScoreScene.swift in Sources */,
-				A11E00012602000100AAB003 /* CreditsScene.swift in Sources */,
-				A11E00012602000100AAB001 /* StartMenuScene.swift in Sources */,
-				A11E00012602000100AAB005 /* TutorialScene.swift in Sources */,
-				A11E00012602000100AAB007 /* TutorialGameScene.swift in Sources */,
+				64D5B8CF20ADE2680007D982 /* ResultViews.swift in Sources */,
+				A11E00012602000100AAB001 /* MenuViews.swift in Sources */,
 				63F661231F9B346E0043ABCF /* AppDelegate.swift in Sources */,
 				E1AA11122602000100ABCDEF /* SceneDelegate.swift in Sources */,
 				6446C3031FAC80DC00806A10 /* LevelTranslator.swift in Sources */,
 				64EFCB3D240E732F00714E7C /* LevelDestroyer.swift in Sources */,
-				64182B122082604300CF639A /* TileSpriteNode.swift in Sources */,
 				6446C2FB1FAC80DC00806A10 /* TileCharacterMapping.swift in Sources */,
 				6446C2EB1FAC802900806A10 /* TileType.swift in Sources */,
 				6446C2E91FAC802900806A10 /* Level.swift in Sources */,
 				6446C2EF1FAC802900806A10 /* GameServiceImpl.swift in Sources */,
-				642E2B3F213B0B1E002669E5 /* LevelSelectButton.swift in Sources */,
-				64206E6C240EBB71001151B4 /* JustPlayGameScene.swift in Sources */,
+				64206E6C240EBB71001151B4 /* JustPlayService.swift in Sources */,
 				A11E00012602000100AAB009 /* SopaTheme.swift in Sources */,
-				A11E00012602000100AAB00B /* LabelSizing.swift in Sources */,
-				A11E00012602000100AAB00D /* ButtonTextureFactory.swift in Sources */,
 				6446C3011FAC80DC00806A10 /* LevelFileService.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -618,18 +533,16 @@
 			buildActionMask = 2147483647;
 			files = (
 				646902C8207F6B7600283F71 /* LevelResult.swift in Sources */,
-				64182B17208771A600CF639A /* SpriteButton.swift in Sources */,
 				64996A202416B46300F5115E /* Configurations.swift in Sources */,
 				64EFCB41240E763A00714E7C /* LevelSolver.swift in Sources */,
-				64847A0C215A38330012B732 /* LevelChoiceScene.swift in Sources */,
+				64847A0C215A38330012B732 /* LevelGrid.swift in Sources */,
 				646902C3207F6B7600283F71 /* GameEndService.swift in Sources */,
 				646902C4207F6B7600283F71 /* GameFieldService.swift in Sources */,
 				646902C5207F6B7600283F71 /* GameService.swift in Sources */,
 				646902CC207F6B7600283F71 /* StarCalculator.swift in Sources */,
 				646902D3207F6B8200283F71 /* GameViewController.swift in Sources */,
 				64EFCB3E240E732F00714E7C /* LevelDestroyer.swift in Sources */,
-				64182B1A208DCE0A00CF639A /* LevelModeGameScene.swift in Sources */,
-				642E2B43213D257C002669E5 /* LevelButtonPositioner.swift in Sources */,
+				64182B1A208DCE0A00CF639A /* PlayView.swift in Sources */,
 				63F661611F9B48250043ABCF /* GameFieldServiceTest.swift in Sources */,
 				A1B2C3D424FB000100000001 /* GameServiceImplTest.swift in Sources */,
 				646902C9207F6B7600283F71 /* PathState.swift in Sources */,
@@ -638,47 +551,32 @@
 				A1B2C3D424FA000100000002 /* helper/LevelServiceImplUnlockingTest.swift in Sources */,
 				A1B2C3D424FA000100000003 /* database/JustPlayHighscorePersistenceTest.swift in Sources */,
 				A1B2C3D424FB000100000002 /* StarCalculatorTest.swift in Sources */,
-				642EE5C3224254CF00680612 /* IPadProportionSet.swift in Sources */,
 				646902D0207F6B7D00283F71 /* LevelTranslator.swift in Sources */,
-				64AD42AE213FC45400B5A3FC /* StoryServiceImpl.swift in Sources */,
-				646E6AEA213E80F7001D195B /* LevelButtonArea.swift in Sources */,
-				642EE5C022423CCE00680612 /* IPhone6PropotionSet.swift in Sources */,
+				64AD42AE213FC45400B5A3FC /* GameSession.swift in Sources */,
 				64CA8A6C1FA7C605009BDBC2 /* FileHandlerTest.swift in Sources */,
 				64BCCC55207F97A9008B145D /* LevelServiceImp.swift in Sources */,
 				646902CA207F6B7600283F71 /* Tile.swift in Sources */,
 				6493FB662073D6510044B4E0 /* SOPA.xcdatamodeld in Sources */,
 				646902D8207F6B8900283F71 /* Observer.swift in Sources */,
-				64AD42AB213FBFB900B5A3FC /* StoryService.swift in Sources */,
 				64837B26214D0242004B9B05 /* LevelCreator.swift in Sources */,
-				648558C421412BBD00B61C31 /* EffectSpriteButton.swift in Sources */,
 				646902BE207E60E800283F71 /* LevelInfoDataSource.swift in Sources */,
 				646902D1207F6B7D00283F71 /* TileCharacterMapping.swift in Sources */,
-				642E2B3D213AB33A002669E5 /* ResourcesManager.swift in Sources */,
 				646902CD207F6B7D00283F71 /* FileHandler.swift in Sources */,
 				646902C2207F6B7600283F71 /* LevelInfo.swift in Sources */,
 				646902D7207F6B8900283F71 /* GameSceneObserver.swift in Sources */,
 				646902CF207F6B7D00283F71 /* LevelService.swift in Sources */,
-				646902D4207F6B8200283F71 /* ResourceMapper.swift in Sources */,
-				64847A0D215A38530012B732 /* TileSpriteNode.swift in Sources */,
-				64847A0E215A38B70012B732 /* GameFieldNode.swift in Sources */,
+				64847A0E215A38B70012B732 /* PuzzleBoard.swift in Sources */,
 				646902D9207F6BA800283F71 /* AppDelegate.swift in Sources */,
 				646902CB207F6B7600283F71 /* TileType.swift in Sources */,
 				63F661681F9B88440043ABCF /* LevelTranslatorTest.swift in Sources */,
 				646902C6207F6B7600283F71 /* GameServiceImpl.swift in Sources */,
-				64847A0B215A382B0012B732 /* LevelModeScoreScene.swift in Sources */,
-				64206E6D240EBB71001151B4 /* JustPlayGameScene.swift in Sources */,
-				A11E00012602000100AAB004 /* CreditsScene.swift in Sources */,
-				A11E00012602000100AAB002 /* StartMenuScene.swift in Sources */,
-				A11E00012602000100AAB006 /* TutorialScene.swift in Sources */,
-				A11E00012602000100AAB008 /* TutorialGameScene.swift in Sources */,
+				64847A0B215A382B0012B732 /* ResultViews.swift in Sources */,
+				64206E6D240EBB71001151B4 /* JustPlayService.swift in Sources */,
+				A11E00012602000100AAB002 /* MenuViews.swift in Sources */,
 				646902CE207F6B7D00283F71 /* LevelFileService.swift in Sources */,
-				646902DA207F6BD500283F71 /* GameScene.swift in Sources */,
-				642E2B40213B0B1E002669E5 /* LevelSelectButton.swift in Sources */,
+				646902DA207F6BD500283F71 /* SopaView.swift in Sources */,
 				A11E00012602000100AAB00A /* SopaTheme.swift in Sources */,
-				A11E00012602000100AAB00C /* LabelSizing.swift in Sources */,
-				A11E00012602000100AAB00E /* ButtonTextureFactory.swift in Sources */,
 				646902C7207F6B7600283F71 /* Level.swift in Sources */,
-				642EE5BD22423AAF00680612 /* ProportionSet.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -826,7 +724,7 @@
 		63F6614E1F9B346E0043ABCF /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-1";
+				ASSETCATALOG_COMPILER_APPICON_NAME = Baukasten;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = S8SS3476QC;
@@ -845,7 +743,7 @@
 		63F6614F1F9B346E0043ABCF /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon-1";
+				ASSETCATALOG_COMPILER_APPICON_NAME = Baukasten;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = S8SS3476QC;

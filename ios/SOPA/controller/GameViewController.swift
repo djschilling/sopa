@@ -1,43 +1,21 @@
-//
-//  GameViewController.swift
-//  SOPA
-//
-//  Created by David Schilling on 21.10.17.
-//  Copyright © 2017 David Schilling. All rights reserved.
-//
-
+import SwiftUI
 import UIKit
-import SpriteKit
-import GameplayKit
 
-class GameViewController: UIViewController {
-    
+final class GameViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        ResourcesManager.prepareManager(appDelegate: UIApplication.shared.delegate as! AppDelegate, size: view.bounds.size, skView: view as! SKView)
-        ResourcesManager.getInstance().levelService?.updateLevelInfos()
-        ResourcesManager.getInstance().storyService?.loadStartMenuScene()
+        guard let app = UIApplication.shared.delegate as? AppDelegate else { return }
+        let levels = LevelServiceImpl(appDelegate: app)
+        levels.updateLevelInfos()
+        let root = SopaView(session: GameSession(levels: levels))
+        let host = UIHostingController(rootView: root)
+        addChild(host)
+        host.view.frame = view.bounds
+        host.view.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        host.view.backgroundColor = UIColor(Palette.cream)
+        view.addSubview(host.view)
+        host.didMove(toParent: self)
     }
-    
-    override var shouldAutorotate: Bool {
-        return false
-    }
-    
-    override var supportedInterfaceOrientations: UIInterfaceOrientationMask {
-        if UIDevice.current.userInterfaceIdiom == .phone {
-            return .allButUpsideDown
-        } else {
-            return .all
-        }
-    }
-    
-    override func didReceiveMemoryWarning() {
-        super.didReceiveMemoryWarning()
-        // Release any cached data, images, etc that aren't in use.
-    }
-    
-    override var prefersStatusBarHidden: Bool {
-        return true
-    }
+
+    override var prefersStatusBarHidden: Bool { true }
 }

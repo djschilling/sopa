@@ -1,0 +1,144 @@
+import SwiftUI
+
+struct StartMenu: View {
+    let session: GameSession
+    let layout: LayoutSize
+    private var w: CGFloat { layout.width }
+
+    private var playLabel: String {
+        if session.solvedCount == 0 { return "Start" }
+        return session.solvedCount == session.infos.count ? "Replay" : "Continue"
+    }
+
+    var body: some View {
+        VStack(spacing: 0) {
+            HStack {
+                SoundKey(layout: layout)
+                Spacer()
+                RoundButton("Settings", "gearshape", layout.key, action: session.showSettings)
+            }
+            .frame(width: w * (layout.wide ? 1.82 : 0.86))
+            .padding(.top, 6)
+            if layout.wide {
+                HStack(spacing: 0) { logo; controls }
+                    .frame(maxHeight: .infinity)
+            } else {
+                Spacer(minLength: 0)
+                logo
+                Spacer(minLength: 0)
+                controls
+                Spacer(minLength: 10)
+            }
+        }
+    }
+
+    private var logo: some View {
+        Image("Blocks").resizable().scaledToFit()
+            .frame(width: w)
+            .accessibilityLabel("SOPA")
+    }
+
+    private var controls: some View {
+        VStack(spacing: w * 0.052) {
+            Button {
+                session.play(session.latest)
+            } label: {
+                HStack {
+                    VStack(alignment: .leading, spacing: 1) {
+                        Text(playLabel)
+                            .font(.rounded(w * 0.044))
+                        Text("Level \(session.latest)").font(.rounded(w * 0.069, .heavy))
+                    }
+                    Spacer()
+                    Image(systemName: "play.fill").font(.rounded(w * 0.059))
+                }
+                .padding(.horizontal, w * 0.06)
+                .frame(width: layout.panel, height: w * 0.24)
+            }
+            .buttonStyle(BlockButton(color: .orange, radius: w * 0.06, depth: 6))
+            ActionKey(title: "Just Play", icon: "chevron.right", layout: layout,
+                      color: .lilac, leading: "timer", action: session.startTimed)
+            ActionKey(title: "Levels", icon: "chevron.right", layout: layout,
+                      color: .ivory, leading: "square.grid.2x2", action: session.showLevels)
+            Button { session.tutorial() } label: {
+                Label("How to play", systemImage: "graduationcap")
+                    .font(.rounded(max(16, w * 0.047)))
+                    .frame(minHeight: 44)
+            }.buttonStyle(.plain)
+        }
+        .frame(width: w)
+    }
+}
+
+struct SettingsView: View {
+    let session: GameSession
+    let layout: LayoutSize
+    @AppStorage("sound") var sound = true
+    @AppStorage("haptics") var haptics = true
+
+    var body: some View {
+        let w = layout.width
+        VStack {
+            TopBar(layout: layout, title: "Settings", back: session.home) { EmptyView() }
+            ScrollView {
+                VStack(spacing: w * 0.055) {
+                    VStack(spacing: 0) {
+                        Toggle(isOn: $sound) { Label("Sounds", systemImage: "speaker.wave.2") }
+                            .frame(minHeight: layout.actionHeight)
+                        Divider()
+                        Toggle(isOn: $haptics) { Label("Haptics", systemImage: "iphone.radiowaves.left.and.right") }
+                            .frame(minHeight: layout.actionHeight)
+                    }
+                    .padding(.horizontal, w * 0.055)
+                    .frame(width: layout.panel)
+                    .background(Block(color: .ivory, radius: w * 0.06, depth: 5))
+                    ActionKey(title: "Credits", icon: "chevron.right", layout: layout,
+                              color: .lilac, leading: "person.2", action: session.showCredits)
+                    ShareLink(item: "Play SOPA! https://sopaapp.com") {
+                        HStack {
+                            Label("Share SOPA", systemImage: "square.and.arrow.up")
+                            Spacer()
+                        }.padding(.horizontal, w * 0.06)
+                            .frame(width: layout.panel, height: layout.actionHeight)
+                    }.buttonStyle(BlockButton(radius: w * 0.06))
+                    Link("Follow @sopagame", destination: URL(string: "https://twitter.com/sopagame")!)
+                        .frame(minHeight: 44)
+                }
+                .padding(.top, w * (layout.wide ? 0.04 : 0.15))
+                .frame(maxWidth: .infinity)
+            }
+        }
+    }
+}
+
+struct CreditsView: View {
+    let session: GameSession
+    let layout: LayoutSize
+
+    var body: some View {
+        VStack {
+            TopBar(layout: layout, title: "Credits", back: session.showSettings) {
+                RoundButton("Main menu", "house", layout.key, action: session.home)
+            }
+            ScrollView {
+                VStack(spacing: layout.width * 0.075) {
+                    Image("Blocks").resizable().scaledToFit().frame(width: layout.width * 0.78)
+                        .accessibilityLabel("SOPA")
+                    credit("Development", "David Schilling · @schillda710\nRaphael Schilling · @ubuntius")
+                    credit("Design", "Raphael Schilling · @ubuntius")
+                    credit("Menu music", "axtoncrolley · opengameart.org")
+                    Link("sopaapp.com", destination: URL(string: "https://sopaapp.com")!)
+                        .frame(minHeight: 44)
+                }.frame(maxWidth: .infinity)
+            }
+        }
+    }
+
+    private func credit(_ role: String, _ people: String) -> some View {
+        VStack(spacing: 6) {
+            Text(role).font(.rounded(layout.width * 0.057, .heavy))
+            Text(people).font(.rounded(layout.width * 0.044, .semibold))
+                .foregroundStyle(Palette.secondary).multilineTextAlignment(.center)
+        }
+    }
+}

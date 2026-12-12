@@ -1,3 +1,4 @@
+import CoreData
 import XCTest
 @testable import SOPA
 
@@ -7,6 +8,16 @@ final class JustPlayHighscorePersistenceTest: XCTestCase {
     override func setUp() {
         super.setUp()
         let appDelegate = AppDelegate()
+        // Keep the synthetic score out of the simulator's real game database.
+        let container = NSPersistentContainer(name: "SOPA")
+        let store = NSPersistentStoreDescription()
+        store.type = NSInMemoryStoreType
+        store.shouldAddStoreAsynchronously = false
+        container.persistentStoreDescriptions = [store]
+        container.loadPersistentStores { _, error in
+            XCTAssertNil(error)
+        }
+        appDelegate.persistentContainer = container
         sut = LevelServiceImpl(appDelegate: appDelegate)
     }
 
