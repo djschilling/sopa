@@ -30,7 +30,7 @@ android {
         applicationId "com.sopaapp"
         minSdk 24
         targetSdk 36
-        versionCode 16
+        versionCode 17
         versionName "4.0.0"
     }
 
