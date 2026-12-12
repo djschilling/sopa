@@ -1,10 +1,10 @@
 import catalog from "../../../ios/SOPA/levels/daily.json";
-import { dailyPuzzle, dayNumber, hint, intro, shift, type Move, type Puzzle } from "./puzzle";
+import { dailyPuzzle, dayNumber, hint, intro, shift, starsFor, type Move, type Puzzle } from "./puzzle";
 import { renderer } from "./draw";
 
 function bindBoard(root: HTMLElement, daily: boolean) {
   const canvas = root.querySelector("canvas")!;
-  const draw = renderer(canvas, daily);
+  const draw = renderer(canvas);
   const controls = root.querySelector<HTMLElement>(".directions")!;
   const message = root.querySelector<HTMLElement>(daily ? ".message" : ".nudge span")!;
   const description = root.querySelector<HTMLElement>("[data-grid]")!;
@@ -18,6 +18,9 @@ function bindBoard(root: HTMLElement, daily: boolean) {
   const reset = root.querySelector<HTMLButtonElement>("[data-reset]");
   const help = root.querySelector<HTMLButtonElement>(daily ? "[data-hint]" : ".nudge")!;
   const history: string[] = [];
+  const hinted = new Set<string>();
+  const confirmHint = root.querySelector<HTMLDialogElement>(".hint-confirm");
+  let pending: Move | undefined;
   let puzzle: Puzzle, board: string;
   let cursor: number | null = null;
   let solved = false;
@@ -36,16 +39,30 @@ function bindBoard(root: HTMLElement, daily: boolean) {
     }
     root.querySelector("[data-moves]")!.textContent = String(count);
     undo!.disabled = !count;
-    reset!.disabled = !count;
+    reset!.disabled = !count && !hinted.size;
     help.disabled = solved;
-    help.querySelector("span")!.textContent = solved ? "Gelöst" : "Zug zeigen";
-    message.textContent = solved ? "Verbunden! " + count + (count === puzzle.target ? " Züge – perfekt!" : " Züge")
+    help.querySelector("span")!.textContent = solved ? "Gelöst" : "Tipp";
+
+    // An unfinished board needs at least one more move.
+    const stars = starsFor(count + (solved ? 0 : 1), puzzle.target, hinted.size);
+    const label = stars === 1 ? "1 Stern" : stars + " Sterne";
+    const rating = root.querySelector<HTMLElement>(".stars")!;
+    rating.setAttribute("aria-label", solved ? label : "Bis zu " + label);
+    rating.querySelectorAll("svg").forEach((star, index) => {
+      star.classList.toggle("earned", index < stars);
+    });
+    root.classList.toggle("won", solved);
+    message.textContent = solved ? (stars === 3 ? "Perfekt! " : "Verbunden! ") + label + " in " + count + " Zügen"
       : cursor !== null ? position(cursor) + " · " + shapes[board[cursor]]
+      : hinted.size ? "Mit Tipps höchstens " + label
       : "Wischen oder ein Feld antippen";
   }
 
   function start(next: Puzzle) {
     from = null;
+    pending = undefined;
+    confirmHint?.close();
+    hinted.clear();
     puzzle = next;
     board = puzzle.board;
     cursor = null;
@@ -74,6 +91,16 @@ function bindBoard(root: HTMLElement, daily: boolean) {
 
   undo?.addEventListener("click", back);
   reset?.addEventListener("click", () => start(puzzle));
+  function useHint(move: Move) {
+    // Undo preserves the penalty. Asking again on the same board is free.
+    hinted.add(board);
+    play(move);
+  }
+
+  confirmHint?.addEventListener("close", () => {
+    if (pending && confirmHint.returnValue === "confirm") useHint(pending);
+    pending = undefined;
+  });
   help.onclick = () => {
     if (!daily) {
       if (solved) start(intro);
@@ -82,8 +109,15 @@ function bindBoard(root: HTMLElement, daily: boolean) {
       return;
     }
     const next = hint(puzzle, board, puzzle.target - history.length);
-    if (next) play(next);
-    else message.textContent = "Das Zugziel ist so nicht erreichbar. Nimm einen Zug zurück oder starte neu.";
+    if (!next) {
+      message.textContent = "Kein Tipp im Zugziel möglich. Gehe zurück oder starte neu.";
+    } else if (hinted.size) {
+      useHint(next);
+    } else {
+      pending = next;
+      confirmHint!.returnValue = "";
+      confirmHint!.showModal();
+    }
   };
 
   function moveSelected(direction: number) {
@@ -164,7 +198,7 @@ function refresh() {
   time.textContent = now.toLocaleDateString("de-DE", { dateStyle: "full", timeZone: "UTC" });
   daily.querySelector("[data-number]")!.textContent = "Nr. " + day;
   daily.querySelector("[data-target]")!.textContent = String(puzzle.target);
-  daily.querySelector("[data-goal]")!.textContent = "Heute reichen " + puzzle.target + " Züge.";
+  daily.querySelector("[data-goal]")!.textContent = "Heute reichen " + puzzle.target + "\u00a0Züge.";
   loadPuzzle(puzzle);
 }
 refresh();

@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { intro, dayNumber, dailyPuzzle, shift, trace, hint } from "../src/game/puzzle.ts";
+import { intro, dayNumber, dailyPuzzle, shift, trace, hint, starsFor } from "../src/game/puzzle.ts";
 
 const catalog = JSON.parse(readFileSync("../ios/SOPA/levels/daily.json", "utf8"));
 
@@ -36,4 +36,12 @@ test("every daily board is reversible, with hints reaching the published target"
     }
     assert.equal(trace(puzzle, board).solved, true);
   }
+});
+
+test("iOS move thresholds and distinct hint limits", () => {
+  assert.deepEqual([3, 4, 5].map(moves => starsFor(moves, 3, 0)), [3, 2, 1]);
+  assert.deepEqual([5, 6, 8, 9].map(moves => starsFor(moves, 5, 0)), [3, 2, 2, 1]);
+  assert.deepEqual([0, 1, 2, 3].map(hints => starsFor(5, 5, hints)), [3, 2, 1, 1]);
+  assert.equal(starsFor(7, 5, 1), 2);
+  assert.equal(starsFor(10, 5, 1), 1);
 });

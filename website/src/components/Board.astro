@@ -6,7 +6,7 @@ import ArrowDown from "@lucide/astro/icons/arrow-down";
 const { daily = false } = Astro.props;
 const id = daily ? "daily" : "intro";
 ---
-<div class:list={["board", { flat: daily }]}>
+<div class="board">
   <canvas width="1260" height="1260" tabindex="0" role="application"
     aria-label={daily ? "Tagesrätsel" : "Einstiegsrätsel"}
     aria-describedby={id + "-help " + id + "-grid"}></canvas>

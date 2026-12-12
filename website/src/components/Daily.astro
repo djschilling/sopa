@@ -1,38 +1,48 @@
 ---
 import Board from "./Board.astro";
+import CalendarDays from "@lucide/astro/icons/calendar-days";
 import Lightbulb from "@lucide/astro/icons/lightbulb";
 import RotateCcw from "@lucide/astro/icons/rotate-ccw";
+import Star from "@lucide/astro/icons/star";
 import Undo2 from "@lucide/astro/icons/undo-2";
 ---
 <section id="tagesraetsel" class="daily" aria-labelledby="daily-title">
-  <div class="wrap">
-    <div class="issue flex items-center justify-between gap-2">
-      <time></time>
-      <span data-number></span>
+  <div class="wrap daily-layout">
+    <div class="daily-copy">
+      <div class="daily-date">
+        <span data-number></span>
+        <time></time>
+      </div>
+      <h2 id="daily-title">Rätsel <span>des Tages.</span></h2>
+      <p>Verbinde die beiden Tore mit allen Rohren. <span data-goal></span></p>
     </div>
-    <div class="spread">
-      <div>
-        <p class="eyebrow">4 × 4 Felder</p>
-        <h2 id="daily-title">Das Rätsel des Tages.</h2>
-        <p>Verbinde die beiden Tore. Jedes Rohr gehört zum Weg. <span data-goal></span></p>
+    <div class="daily-game">
+      <div class="stars" role="img" aria-label="Bis zu drei Sterne">
+        {[1, 2, 3].map(() => <Star aria-hidden="true" />)}
       </div>
-      <div>
-        <Board daily />
-        <p class="message" aria-live="polite"></p>
-      </div>
-      <div class="metrics">
-        <dl class="flex justify-between">
-          <div><dt>Züge</dt><dd data-moves>0</dd></div>
-          <div><dt>Ziel</dt><dd data-target></dd></div>
-        </dl>
-        <button data-hint><Lightbulb size={19}/> <span>Zug zeigen</span></button>
-        <button data-undo><Undo2 size={19}/> Zurück</button>
-        <button data-reset><RotateCcw size={17}/> Neustart</button>
-      </div>
+      <Board daily />
+      <p class="message" aria-live="polite"></p>
     </div>
-    <div class="edition flex flex-wrap justify-between items-center gap-3">
-      <span>Morgen gibt’s ein neues Rätsel.</span>
+    <div class="metrics">
+      <dl>
+        <div><dt>Züge</dt><dd data-moves>0</dd></div>
+        <div><dt>Ziel</dt><dd data-target></dd></div>
+      </dl>
+      <button class="key" data-hint><Lightbulb size={21}/> <span>Tipp</span></button>
+      <button class="key" data-undo><Undo2 size={21}/> Zurück</button>
+      <button class="key" data-reset><RotateCcw size={19}/> Neustart</button>
+    </div>
+    <div class="daily-next">
+      <span><CalendarDays size={20}/> Morgen gibt’s ein neues Rätsel.</span>
       <a href="#designs">SOPA auf dem iPhone entdecken ↓</a>
     </div>
   </div>
+  <dialog class="hint-confirm" aria-labelledby="hint-title" aria-describedby="hint-description">
+    <h3 id="hint-title">Tipp nutzen?</h3>
+    <p id="hint-description">Der Tipp führt den nächsten Zug aus. Mit einem Tipp bekommst du höchstens zwei Sterne, ab dem zweiten nur noch einen. Nach einem Neustart sind wieder drei Sterne möglich.</p>
+    <form method="dialog" class="flex flex-wrap gap-3">
+      <button class="key light" value="cancel">Abbrechen</button>
+      <button class="key primary" value="confirm">Tipp nutzen</button>
+    </form>
+  </dialog>
 </section>

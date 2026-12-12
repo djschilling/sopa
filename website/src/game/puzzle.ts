@@ -11,6 +11,12 @@ export const intro: Puzzle = {
   board: "acoooecouuageaag", start: [0, 0, 2], end: [3, 2, 0], target: 1,
 };
 
+// Match the iOS level rating. Exactly 60% efficiency earns one star.
+export function starsFor(moves: number, target: number, hintedPositions: number) {
+  const moveRating = moves <= target ? 3 : moves * 3 < target * 5 ? 2 : 1;
+  return Math.min(moveRating, Math.max(1, 3 - hintedPositions));
+}
+
 export function dayNumber(now: number) {
   return Math.floor((now - Date.UTC(2026, 0, 1)) / 86400000) + 1;
 }
